@@ -4,11 +4,14 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-SYTTZ%2FOZON4J-181717?logo=github)](https://github.com/SYTTZ/OZON4J)
 [![Gitee](https://img.shields.io/badge/Gitee-SYTTZ%2Fozon4j-c71d23?logo=gitee)](https://gitee.com/SYTTZ/ozon4j)
+[![Maven Central](https://img.shields.io/badge/Maven%20Central-0.1.0-success?logo=apachemaven&logoColor=white)](https://repo.maven.apache.org/maven2/io/github/syttz/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 覆盖官方 OpenAPI 文档的全部 **497 个接口**，自动生成 **2422 个强类型模型**。
 设计对齐 [WxJava](https://github.com/binarywang/WxJava)：同步调用、受检异常、门面 + 子 Service 分层。
 
+> 已发布到 Maven Central：`io.github.syttz:ozon4j-spring-boot-starter:0.1.0`
+>
 > 仓库双活：[GitHub](https://github.com/SYTTZ/OZON4J) 与 [Gitee](https://gitee.com/SYTTZ/ozon4j) 内容同步。
 
 ---
@@ -25,7 +28,7 @@
 </dependency>
 ```
 
-> 尚未发布到 Maven 仓库，需先 `mvn install` 到本地。
+> 已在 Maven Central 发布，无需配置额外仓库。
 
 ### 2. 配置凭据
 
@@ -186,7 +189,6 @@ ozon4j-parent
 - **2 个 multipart 接口**不支持直接调用，需用兜底自行构造请求。
 - **二进制响应**返回 Base64 字符串，而非 `byte[]`。
 - **无分页自动遍历**，列表接口需自行翻页。
-- **尚未发布**到 Maven Central，目前需 `mvn install` 到本地（发布步骤见 [publishing.md](docs/publishing.md)）。
 - 中文 Javadoc 由机器翻译，**关键描述建议对照官方文档**。
 
 ---
