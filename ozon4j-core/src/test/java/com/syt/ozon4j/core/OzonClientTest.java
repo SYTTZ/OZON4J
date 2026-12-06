@@ -214,28 +214,6 @@ class OzonClientTest {
                 () -> OzonClientConfig.builder().clientId("x").build());
     }
 
-    @ParameterizedTest
-    @EnumSource(HttpClientKind.class)
-    void responseHandlerReceivesParsedValue(HttpClientKind kind) throws Exception {
-        server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"company\":{\"name\":\"ACME\"}}"));
-
-        // 对应 WxJava 的 RequestExecutor.execute(uri, data, handler, type)
-        com.syt.ozon4j.core.http.OzonHttpClient executor = com.syt.ozon4j.core.http.OzonHttpClients
-                .create(OzonClientConfig.builder()
-                        .baseUrl(server.url("/").toString())
-                        .clientId("c").apiKey("k")
-                        .httpClientKind(kind).build());
-        try {
-            java.util.List<String> seen = new java.util.ArrayList<>();
-            executor.execute("/v1/seller/info", null, V1SellerInfoResponse.class,
-                    resp -> seen.add(resp.getCompany().getName()));
-            assertEquals(java.util.List.of("ACME"), seen);
-        } finally {
-            executor.close();
-        }
-    }
-
     @Test
     void retrySettingsAreRuntimeMutable() throws Exception {
         server.enqueue(new MockResponse().setResponseCode(429).setBody("{\"code\":8,\"message\":\"limit\"}"));

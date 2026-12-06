@@ -31,26 +31,6 @@ public interface OzonHttpClient extends AutoCloseable {
     /** 发送 GET（Ozon 只有 5 个 GET 接口，且都不带 query 参数）。 */
     <T> T get(String path, Class<T> responseType) throws OzonErrorException;
 
-    /**
-     * 发送 POST，解析后通过 {@link ResponseHandler} 回调处理（对应 WxJava 的
-     * {@code RequestExecutor.execute(uri, data, handler, type)}）。
-     *
-     * <pre>
-     * client.execute("/v1/posting/fbs/list", request, PostingListResponse.class,
-     *         resp -&gt; log.info("拿到 {} 条", resp.getResult().getPostings().size()));
-     * </pre>
-     */
-    default <T> void execute(String path, Object body, Class<T> responseType, ResponseHandler<T> handler)
-            throws OzonErrorException {
-        handler.handle(post(path, body, responseType));
-    }
-
-    /** GET 版本的回调重载。 */
-    default <T> void executeGet(String path, Class<T> responseType, ResponseHandler<T> handler)
-            throws OzonErrorException {
-        handler.handle(get(path, responseType));
-    }
-
     /** 当前使用的实现类型，便于排查问题。 */
     HttpClientKind kind();
 

@@ -28,10 +28,4 @@ public interface RequestExecutor<T, E> {
      */
     T execute(String path, E data) throws OzonErrorException, IOException;
 
-    /**
-     * 执行请求，解析后通过 {@link ResponseHandler} 回调处理。
-     */
-    default void execute(String path, E data, ResponseHandler<T> handler) throws OzonErrorException, IOException {
-        handler.handle(execute(path, data));
-    }
 }
