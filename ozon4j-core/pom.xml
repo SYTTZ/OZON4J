@@ -5,7 +5,7 @@
     <parent>
         <groupId>io.github.syttz</groupId>
         <artifactId>ozon4j-parent</artifactId>
-        <version>0.1.0</version>
+        <version>0.2.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -17,9 +17,7 @@
     <properties>
         <mockwebserver.version>4.12.0</mockwebserver.version>
         <httpclient5.version>5.3.1</httpclient5.version>
-        <httpclient4.version>4.5.14</httpclient4.version>
         <jodd.version>6.3.0</jodd.version>
-        <commons-logging.version>1.2</commons-logging.version>
     </properties>
 
     <dependencies>
@@ -55,22 +53,6 @@
             <groupId>org.apache.httpcomponents.client5</groupId>
             <artifactId>httpclient5</artifactId>
             <version>${httpclient5.version}</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <!-- Apache HttpClient 4.x 实现同样可选（WxJava 的 APACHE_HTTP） -->
-        <dependency>
-            <groupId>org.apache.httpcomponents</groupId>
-            <artifactId>httpclient</artifactId>
-            <version>${httpclient4.version}</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <!-- HC4 依赖的日志桥接（provided，运行时由使用方提供） -->
-        <dependency>
-            <groupId>commons-logging</groupId>
-            <artifactId>commons-logging</artifactId>
-            <version>${commons-logging.version}</version>
             <scope>provided</scope>
         </dependency>
 

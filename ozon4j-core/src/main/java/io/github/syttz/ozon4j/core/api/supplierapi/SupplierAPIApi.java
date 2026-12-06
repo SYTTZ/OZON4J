@@ -21,28 +21,28 @@ import java.io.IOException;
 public interface SupplierAPIApi {
 
     /**
-     * Создать или изменить счёт-фактуру
+     * 创建或更改账单
      *
      * POST /v2/invoice/create-or-update
      */
     V2InvoiceCreateOrUpdateV2Response invoiceCreateOrUpdateV2(V2InvoiceCreateOrUpdateV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Загрузка счёта-фактуры
+     * 查看账单
      *
      * POST /v1/invoice/file/upload
      */
     V1InvoiceFileUploadResponse upload(V1InvoiceFileUploadRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о счёте-фактуре
+     * 获取账单信息
      *
      * POST /v2/invoice/get
      */
     V2InvoiceGetV2Response getV2(V1InvoiceGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить ссылку на счёт-фактуру
+     * 删除账单链接
      *
      * POST /v1/invoice/delete
      */

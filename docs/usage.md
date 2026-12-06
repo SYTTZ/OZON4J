@@ -98,15 +98,53 @@ FbsApi fbs = client.fbsApi();        // 57 个访问器之一
 
 | 情况 | 说明 |
 | --- | --- |
-| 2 个 multipart 上传接口 | 不支持生成方法，会抛 `UNSUPPORTED`；需用兜底自行构造 |
-| 二进制响应（PDF/PNG） | 返回 Base64 `String`，自行 `Base64.getDecoder().decode()` |
+| 2 个 multipart 上传接口 | 用 `MultipartBody` 组装文件与文本分片 |
+| 二进制响应（PDF/PNG） | 直接返回 `byte[]`，原样写文件即可 |
 | 无响应体的接口 | 返回 `OzonHttpClient.Empty` |
 | 无请求参数的 POST | 自动发送 `{}` |
 
-## 二进制下载示例
+## multipart 上传
+
+Ozon 有 2 个接口需要 `multipart/form-data`（上传证书、上传收据），
+用 `MultipartBody` 组装：
 
 ```java
-String base64 = client.reportApiApi().reportInfo(request).getFile();
-byte[] pdf = Base64.getDecoder().decode(base64);
-Files.write(Path.of("report.pdf"), pdf);
+byte[] pdf = Files.readAllBytes(Path.of("cert.pdf"));
+
+MultipartBody form = MultipartBody.builder()
+        .text("name", "产品合格证")
+        .text("number", "CERT-001")
+        .text("type_code", "QUALITY")
+        .file("files", "cert.pdf", pdf)          // Content-Type 按扩展名推断
+        .build();
+
+client.certificationAPIApi().productCertificateCreate(form);
 ```
+
+多个文件用 `addFile`：
+
+```java
+MultipartBody.builder()
+        .text("receipt_number", "R-001")
+        .file("content", "receipt.pdf", receiptBytes, "application/pdf")
+        .build();
+```
+
+> 不要自己设置 `Content-Type` 头：boundary 由 `MultipartBody` 生成，SDK 会带上正确的值。
+
+## 二进制下载
+
+Ozon 有 10 个接口直接返回 PDF / PNG 二进制流。生成的方法是 `byte[]` 返回类型，
+拿到就是原始字节，直接写文件：
+
+```java
+byte[] label = client.fbsApi().postingFBSPackageLabel(
+        PostingPostingFBSPackageLabelRequest.builder()
+                .postingNumber(List.of("12345-0001-1"))
+                .build());
+
+Files.write(Path.of("label.pdf"), label);
+```
+
+> 底层 `OzonHttpResponse.body` 是 `byte[]` 而非 `String`，
+> 避免非 UTF-8 字节和 NUL 在字符串转换时损坏。

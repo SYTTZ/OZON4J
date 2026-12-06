@@ -19,21 +19,21 @@ import java.io.IOException;
 public interface BarcodeAPIApi {
 
     /**
-     * Привязать штрихкод к товару
+     * 将条码绑定到商品上
      *
      * POST /v1/barcode/add
      */
     V1AddBarcodeResponse addBarcode(V1AddBarcodeRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отвязать штрихкод от товара
+     * 关闭该条码
      *
      * POST /v1/barcode/delete
      */
     Barcodev1BarcodeDeleteResponse barcodeDelete(Barcodev1BarcodeDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать штрихкод для товара
+     * 创建一个商品的条码
      *
      * POST /v1/barcode/generate
      */

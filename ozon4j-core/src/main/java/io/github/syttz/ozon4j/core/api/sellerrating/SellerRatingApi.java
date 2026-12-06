@@ -20,28 +20,28 @@ import java.io.IOException;
 public interface SellerRatingApi {
 
     /**
-     * Получить информацию о текущих рейтингах продавца
+     * 获取卖家当前的评级信息
      *
      * POST /v1/rating/summary
      */
     V1RatingSummaryV1Response ratingSummaryV1(V1Empty request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о рейтингах продавца за период
+     * 获取该期的卖家评级信息
      *
      * POST /v1/rating/history
      */
     V1RatingHistoryV1Response ratingHistoryV1(V1RatingHistoryV1Request request) throws OzonErrorException, IOException;
 
     /**
-     * Получить индекс ошибок FBS и rFBS
+     * 获取FBS和rFBS错误指数
      *
      * POST /v1/rating/index/fbs/info
      */
     V1GetFBSRatingIndexInfoV1Response getFBSRatingIndexInfoV1() throws OzonErrorException, IOException;
 
     /**
-     * Список отправлений, которые повлияли на индекс ошибок FBS и rFBS
+     * 影响了FBS和rFBS错误指数的发送列表
      *
      * POST /v1/rating/index/fbs/posting/list
      */

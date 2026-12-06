@@ -57,13 +57,20 @@ public final class OkHttpOzonHttpClient extends AbstractOzonHttpClient
         if ("GET".equals(request.method())) {
             builder.get();
         } else {
-            String payload = request.body() == null ? "{}" : request.body();
-            builder.post(RequestBody.create(payload, JSON));
+            if (request.binaryBody() != null) {
+                // multipart：Content-Type 头里已有 boundary，这里只给字节
+                String ct = request.headers().get("Content-Type");
+                builder.post(RequestBody.create(request.binaryBody(),
+                        ct == null ? JSON : okhttp3.MediaType.parse(ct)));
+            } else {
+                String payload = request.body() == null ? "{}" : request.body();
+                builder.post(RequestBody.create(payload, JSON));
+            }
         }
 
         try (Response response = httpClient.newCall(builder.build()).execute()) {
             ResponseBody body = response.body();
-            return new OzonHttpResponse(response.code(), body == null ? "" : body.string());
+            return new OzonHttpResponse(response.code(), body == null ? new byte[0] : body.bytes());
         }
     }
 

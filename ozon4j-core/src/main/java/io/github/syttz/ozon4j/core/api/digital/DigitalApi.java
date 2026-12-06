@@ -19,21 +19,21 @@ import java.io.IOException;
 public interface DigitalApi {
 
     /**
-     * Загрузить коды цифровых товаров для отправления
+     * 输送数字商品的代码
      *
      * POST /v1/posting/digital/codes/upload
      */
     V1UploadPostingCodesResponse uploadPostingCodes(V1UploadPostingCodesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список отправлений
+     * 获取发送列表
      *
      * POST /v1/posting/digital/list
      */
     V1ListPostingCodesResponse listPostingCodes(V1ListPostingCodesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить количество цифровых товаров
+     * 更新数字商品数量
      *
      * POST /v1/product/digital/stocks/import
      */

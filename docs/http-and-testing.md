@@ -6,7 +6,6 @@
 | --- | --- | --- | --- |
 | `JDK_HTTP`（默认） | `JdkOzonHttpClient` | 无 | JDK 17 自带，**零第三方依赖** |
 | `JODD_HTTP` | `JoddOzonHttpClient` | `org.jodd:jodd-http` | 轻量 |
-| `APACHE_HTTP` | `ApacheHttpClient4OzonHttpClient` | `org.apache.httpcomponents:httpclient` | Apache HC4 |
 | `OK_HTTP` | `OkHttpOzonHttpClient` | `com.squareup.okhttp3:okhttp` | 生态最广 |
 | `HTTP_COMPONENTS` | `ApacheHttpClient5OzonHttpClient` | `org.apache.httpcomponents.client5:httpclient5` | Apache HC5 |
 
@@ -30,6 +29,14 @@
 
 > OkHttp 会间接引入 `kotlin-stdlib`。不想引入 Kotlin 就用 `JDK_HTTP` 或 `JODD_HTTP`。
 
+### 为什么没有 Apache HC4
+
+WxJava 同时提供 `APACHE_HTTP`（HC4）和 `HTTP_COMPONENTS`（HC5），是因为它需要照顾
+2016 年以来的存量用户 —— HC4 到 HC5 不是平滑升级，包名和 API 都变了。
+
+ozon4j 是新项目（JDK 17+），没有存量包袱，因此只保留 HC5。
+如果确实需要 HC4，可以用 `JDK_HTTP` 或自行实现 `AbstractOzonHttpClient`。
+
 未引入对应依赖却选了该实现，会得到明确报错（提示应添加哪个 artifact）。
 
 ### 取出底层客户端
@@ -52,7 +59,7 @@ HttpClientKind type = c.getRequestType();
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-test</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <scope>test</scope>
 </dependency>
 ```

@@ -10,6 +10,7 @@ import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.result.OzonError;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -43,12 +44,45 @@ public abstract class AbstractOzonHttpClient implements OzonHttpClient {
                 .configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
     }
 
-    /** 一次请求的输入，与具体 HTTP 库无关。 */
-    public record OzonHttpRequest(String url, String method, Map<String, String> headers, String body) {
+    /**
+     * 一次请求的输入，与具体 HTTP 库无关。
+     *
+     * <p>{@code body} 是文本（JSON）时用 {@code jsonBody}；
+     * multipart 等二进制请求体用 {@code binaryBody} —— 二者互斥。
+     * 之所以分开保存，是因为二进制不能经过 String（会损坏），
+     * 而 JSON 又需要保持字符串形态以免重复编码。</p>
+     */
+    public record OzonHttpRequest(String url, String method, Map<String, String> headers,
+                                  String jsonBody, byte[] binaryBody) {
+
+        /** 是否有请求体。 */
+        public boolean hasBody() {
+            return jsonBody != null || (binaryBody != null && binaryBody.length > 0);
+        }
+
+        /** 以文本形态取请求体（仅 JSON 请求）。 */
+        public String body() {
+            return jsonBody;
+        }
     }
 
-    /** 一次请求的响应，与具体 HTTP 库无关。 */
-    public record OzonHttpResponse(int status, String body) {
+    /**
+     * 一次请求的响应，与具体 HTTP 库无关。
+     *
+     * <p>{@code body} 用原始字节保存：Ozon 有 10 个接口直接返回 PDF/PNG 二进制流，
+     * 若先转成 String 会破坏数据（非 UTF-8 字节、NUL 截断）。由调用方按需解析。</p>
+     */
+    public record OzonHttpResponse(int status, byte[] body) {
+
+        /** 按 UTF-8 解码为文本（用于 JSON 响应）。 */
+        public String bodyAsString() {
+            return body == null ? "" : new String(body, StandardCharsets.UTF_8);
+        }
+
+        /** 是否为空响应体。 */
+        public boolean hasBody() {
+            return body != null && body.length > 0;
+        }
     }
 
     /** 由具体实现完成"真的把请求发出去"，同步阻塞直到拿到响应或抛 {@link IOException}。 */
@@ -140,10 +174,10 @@ public abstract class AbstractOzonHttpClient implements OzonHttpClient {
             }
 
             int status = response.status();
-            String text = response.body() == null ? "" : response.body();
+            String text = response.bodyAsString();
             if (status >= 200 && status < 300) {
                 try {
-                    return parse(type, text);
+                    return parse(type, response);
                 } catch (Exception e) {
                     throw new OzonErrorException(OzonError.builder()
                             .httpStatus(status)
@@ -183,31 +217,44 @@ public abstract class AbstractOzonHttpClient implements OzonHttpClient {
         headers.put("Api-Key", config.getApiKey());
         headers.put("Accept", "application/json");
         String payload = null;
+        byte[] binary = null;
         if (!"GET".equals(method)) {
-            headers.put("Content-Type", "application/json");
-            if (body == null) {
-                // Ozon 有 30 个接口无请求体但要求 POST
-                payload = "{}";
-            } else if (body instanceof String s) {
-                // 兜底调用允许直接传 JSON 字符串
-                payload = s;
+            if (body instanceof MultipartBody multipart) {
+                // multipart：整体是二进制，Content-Type 必须带上 boundary
+                headers.put("Content-Type", multipart.contentType());
+                binary = multipart.toByteArray();
             } else {
-                payload = mapper.writeValueAsString(body);
+                headers.put("Content-Type", "application/json");
+                if (body == null) {
+                    // Ozon 有 30 个接口无请求体但要求 POST
+                    payload = "{}";
+                } else if (body instanceof String s) {
+                    // 兜底调用允许直接传 JSON 字符串
+                    payload = s;
+                } else {
+                    payload = mapper.writeValueAsString(body);
+                }
             }
         }
-        return new OzonHttpRequest(url, method, headers, payload);
+        return new OzonHttpRequest(url, method, headers, payload, binary);
     }
 
     @SuppressWarnings("unchecked")
-    private <T> T parse(JavaType type, String text) throws IOException {
+    private <T> T parse(JavaType type, OzonHttpResponse response) throws IOException {
         Class<?> raw = type.getRawClass();
-        if (raw == String.class) {
-            return (T) text;
+        byte[] bytes = response.body();
+        // 二进制响应（PDF/PNG）：原样返回字节
+        if (raw == byte[].class) {
+            return (T) (bytes == null ? new byte[0] : bytes);
         }
         if (raw == Empty.class) {
             return (T) new Empty();
         }
-        if (text == null || text.isBlank() || "null".equals(text.strip())) {
+        String text = response.bodyAsString();
+        if (raw == String.class) {
+            return (T) text;
+        }
+        if (text.isBlank() || "null".equals(text.strip())) {
             return null;
         }
         return mapper.readValue(text, type);

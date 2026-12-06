@@ -9,7 +9,7 @@
 | 项 | 值 |
 | --- | --- |
 | groupId | `io.github.syttz` |
-| 版本 | `0.1.0` |
+| 当前版本 | `0.2.0` |
 
 ### 为什么用 `io.github.syttz`
 
@@ -105,12 +105,13 @@ GPG 会弹出密码输入框。成功后输出：
 
 ## 发布状态
 
-| 项 | 值 |
-| --- | --- |
-| 首次发布 | **2026-12-06** |
-| 版本 | `0.1.0` |
-| deploymentId | `e8629f8f-27d2-47a2-b3a4-eb74d959e5c2` |
-| 状态 | **PUBLISHED** |
+| 版本 | 发布日期 | 说明 | deploymentId |
+| --- | --- | --- | --- |
+| `0.1.0` | 2026-12-06 | 首次发布（含 HC4，5 种 HTTP 实现） | `e8629f8f-27d2-47a2-b3a4-eb74d959e5c2` |
+| `0.2.0` | 2026-12-06 | 移除 Apache HC4，保留 4 种实现 | 见 Portal |
+
+> **Maven Central 的版本不可变**：已发布的版本无法覆盖或删除，
+> 因此任何改动（包括删掉一个枚举常量）都必须发新版本。
 
 已发布并可下载：
 https://repo.maven.apache.org/maven2/io/github/syttz/
@@ -121,7 +122,7 @@ https://repo.maven.apache.org/maven2/io/github/syttz/
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-spring-boot-starter</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
 </dependency>
 ```
 

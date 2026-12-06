@@ -14,7 +14,7 @@ import java.io.IOException;
 public interface APIkeyApi {
 
     /**
-     * Получить список ролей и методов по API-ключу
+     * 获取API关键中的角色和方法列表
      *
      * POST /v1/roles
      */

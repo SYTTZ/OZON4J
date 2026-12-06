@@ -40,42 +40,42 @@ import java.io.IOException;
 public interface SellerActionsApi {
 
     /**
-     * Создать акцию с механикой «Скидка»
+     * 创建一个机械活动
      *
      * POST /v1/seller-actions/create/discount
      */
     V1SellerActionsCreateDiscountResponse sellerActionsCreateDiscount(V1SellerActionsCreateDiscountRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать акцию с механикой «Скидка от суммы заказа»
+     * 创建一个机械活动 订单额度降低
      *
      * POST /v1/seller-actions/create/discount-with-condition
      */
     V1SellerActionsCreateDiscountWithConditionResponse sellerActionsCreateDiscountWithCondition(V1SellerActionsCreateDiscountWithConditionRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать акцию с механикой «Беспроцентная рассрочка»
+     * 创建一个机械的行动 无利息分期
      *
      * POST /v1/seller-actions/create/installment
      */
     V1SellerActionsCreateInstallmentResponse sellerActionsCreateInstallment(V1SellerActionsCreateInstallmentRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать акцию с механикой «Многоуровневая скидка от суммы»
+     * 创建一个机械的动作 多层次的折扣
      *
      * POST /v1/seller-actions/create/multi-level-discount
      */
     V1SellerActionsCreateMultiLevelDiscountResponse sellerActionsCreateMultiLevelDiscount(V1SellerActionsCreateMultiLevelDiscountRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать акцию с механикой «Скидка по промокоду»
+     * 创建一个机械活动 促销码折扣
      *
      * POST /v1/seller-actions/create/voucher
      */
     V1SellerActionsCreateVoucherResponse sellerActionsCreateVoucher(V1SellerActionsCreateVoucherRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить акцию с механикой «Скидка»
+     * 更新一个动作的机械 下降
      *
      * POST /v1/seller-actions/update/discount
      *
@@ -84,7 +84,7 @@ public interface SellerActionsApi {
     OzonHttpClient.Empty sellerActionsUpdateDiscount(V1SellerActionsUpdateDiscountRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить акцию с механикой «Скидка от суммы заказа»
+     * 更新一个机械活动 订单额度降低
      *
      * POST /v1/seller-actions/update/discount-with-condition
      *
@@ -93,7 +93,7 @@ public interface SellerActionsApi {
     OzonHttpClient.Empty sellerActionsUpdateDiscountWithCondition(V1SellerActionsUpdateDiscountWithConditionRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить акцию с механикой «Беспроцентная рассрочка»
+     * 更新一个机械的股票 无利息分期
      *
      * POST /v1/seller-actions/update/installment
      *
@@ -102,7 +102,7 @@ public interface SellerActionsApi {
     OzonHttpClient.Empty sellerActionsUpdateInstallment(V1SellerActionsUpdateInstallmentRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить акцию с механикой «Многоуровневая скидка от суммы»
+     * 更新一个机械的股票 多层次的折扣
      *
      * POST /v1/seller-actions/update/multi-level-discount
      *
@@ -111,7 +111,7 @@ public interface SellerActionsApi {
     OzonHttpClient.Empty sellerActionsUpdateMultiLevelDiscount(V1SellerActionsUpdateMultiLevelDiscountRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить акцию с механикой «Скидка по промокоду»
+     * 更新一个活动的机械 促销码折扣
      *
      * POST /v1/seller-actions/update/voucher
      *
@@ -120,7 +120,7 @@ public interface SellerActionsApi {
     OzonHttpClient.Empty sellerActionsUpdateVoucher(V1SellerActionsUpdateVoucherRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Добавить товары в акцию
+     * 加入商品到股
      *
      * POST /v1/seller-actions/products/add
      *
@@ -129,14 +129,14 @@ public interface SellerActionsApi {
     OzonHttpClient.Empty sellerActionsProductsAdd(V1SellerActionsProductsAddRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список доступных для акции товаров
+     * 获取可供股票的商品列表
      *
      * POST /v1/seller-actions/products/candidates
      */
     V1SellerActionsProductsCandidatesResponse sellerActionsProductsCandidates(V1SellerActionsProductsCandidatesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить товары из акции
+     * 删除商品
      *
      * POST /v1/seller-actions/products/delete
      *
@@ -145,14 +145,14 @@ public interface SellerActionsApi {
     OzonHttpClient.Empty sellerActionsProductsDelete(V1SellerActionsProductsDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список участвующих в акции товаров
+     * 获取股票参与者的清单
      *
      * POST /v1/seller-actions/products/list
      */
     V1SellerActionsProductsListResponse sellerActionsProductsList(V1SellerActionsProductsListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Перенести акцию в архив
+     * 将该活动转移到档案中
      *
      * POST /v1/seller-actions/archive
      *
@@ -161,7 +161,7 @@ public interface SellerActionsApi {
     OzonHttpClient.Empty sellerActionsArchive(V1SellerActionsArchiveRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Включить или выключить акцию
+     * 启动或关闭操作
      *
      * POST /v1/seller-actions/change-activity
      *
@@ -170,14 +170,14 @@ public interface SellerActionsApi {
     OzonHttpClient.Empty sellerActionsChangeActivity(V1SellerActionsChangeActivityRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список акций
+     * 获取股票列表
      *
      * POST /v1/seller-actions/list
      */
     V1SellerActionsListResponse sellerActionsList(V1SellerActionsListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить файл с промокодами в формате CSV
+     * 获取 CSV 格式的促销码文件
      *
      * POST /v1/seller-actions/voucher/get
      */

@@ -32,84 +32,84 @@ import java.io.IOException;
 public interface PricingStrategyAPIApi {
 
     /**
-     * Список конкурентов
+     * 竞争对手的列表
      *
      * POST /v1/pricing-strategy/competitors/list
      */
     V1GetCompetitorsResponse competitors(V1GetCompetitorsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список стратегий
+     * 战略列表
      *
      * POST /v1/pricing-strategy/list
      */
     V1GetStrategyListResponse list(V1GetStrategyListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать стратегию
+     * 制定战略
      *
      * POST /v1/pricing-strategy/create
      */
     V1CreatePricingStrategyResponse create(V1CreatePricingStrategyRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Информация о стратегии
+     * 战略信息
      *
      * POST /v1/pricing-strategy/info
      */
     V1GetStrategyResponse info(V1StrategyRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить стратегию
+     * 更新战略
      *
      * POST /v1/pricing-strategy/update
      */
     V1Empty update(V1UpdatePricingStrategyRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Добавить товары в стратегию
+     * 增加商品到战略中
      *
      * POST /v1/pricing-strategy/products/add
      */
     V1AddStrategyItemsResponse itemsAdd(V1AddStrategyItemsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список идентификаторов стратегий
+     * 战略标识符列表
      *
      * POST /v1/pricing-strategy/strategy-ids-by-product-ids
      */
     V1GetStrategyIDsByItemIDsResponse ids(V1ItemIDsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список товаров в стратегии
+     * 战略中的商品列表
      *
      * POST /v1/pricing-strategy/products/list
      */
     V1GetStrategyItemsResponse itemsList(V1StrategyRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Цена товара у конкурента
+     * 竞争对手的商品价格
      *
      * POST /v1/pricing-strategy/product/info
      */
     V1GetStrategyItemInfoResponse itemsInfo(V1GetStrategyItemInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить товары из стратегии
+     * 删除产品
      *
      * POST /v1/pricing-strategy/products/delete
      */
     V1DeleteStrategyItemsResponse itemsDelete(V1ItemIDsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить статус стратегии
+     * 改变战略的状态
      *
      * POST /v1/pricing-strategy/status
      */
     V1Empty status(V1UpdateStatusStrategyRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить стратегию
+     * 删除策略
      *
      * POST /v1/pricing-strategy/delete
      */

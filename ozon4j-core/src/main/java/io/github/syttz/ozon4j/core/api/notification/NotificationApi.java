@@ -22,7 +22,7 @@ import java.io.IOException;
 public interface NotificationApi {
 
     /**
-     * Подключить URL-адрес для уведомлений
+     * 连接通知的URL
      *
      * POST /v1/notification/set
      *
@@ -31,7 +31,7 @@ public interface NotificationApi {
     OzonHttpClient.Empty setNotification(Notificationv1SetNotificationRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить URL-адрес для уведомлений
+     * 改变通知的URL
      *
      * POST /v1/notification/update
      *
@@ -40,7 +40,7 @@ public interface NotificationApi {
     OzonHttpClient.Empty updateNotification(Notificationv1UpdateNotificationRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить URL-адрес для уведомлений
+     * 删除通知的URL
      *
      * POST /v1/notification/delete
      *
@@ -49,14 +49,14 @@ public interface NotificationApi {
     OzonHttpClient.Empty deleteNotification(Notificationv1DeleteNotificationRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Проверить URL-адрес для уведомлений
+     * 检查通知的URL
      *
      * POST /v1/notification/check
      */
     Notificationv1CheckNotificationResponse checkNotification(Notificationv1CheckNotificationRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Включить или выключить уведомления на URL-адрес
+     * 启动或关闭 URL 通知
      *
      * POST /v1/notification/enable
      *
@@ -65,14 +65,14 @@ public interface NotificationApi {
     OzonHttpClient.Empty enableNotification(Notificationv1EnableNotificationRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию по подключённым URL-адресам
+     * 获取连接的URL信息
      *
      * POST /v1/notification/list
      */
     Notificationv1NotificationListResponse notificationList(Notificationv1NotificationListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить типы пуш-уведомлений
+     * 获取按通知类型
      *
      * POST /v1/notification/push-type/list
      */

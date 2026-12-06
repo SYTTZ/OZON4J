@@ -42,102 +42,98 @@ import java.io.IOException;
 public interface FBSWarehouseSetupApi {
 
     /**
-     * Получить список drop-off пунктов для создания склада
+     * 获取存储库的下载点列表
      *
      * POST /v1/warehouse/fbs/create/drop-off/list
      */
     V1ListDropOffPointsForCreateFBSWarehouseResponse listDropOffPointsForCreateFBSWarehouse(V1ListDropOffPointsForCreateFBSWarehouseRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список drop-off пунктов для изменения информации склада
+     * 获取仓库信息更改的下载点列表
      *
      * POST /v1/warehouse/fbs/update/drop-off/list
      */
     V1ListDropOffPointsForUpdateFBSWarehouseResponse listDropOffPointsForUpdateFBSWarehouse(V1ListDropOffPointsForUpdateFBSWarehouseRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список таймслотов для создания склада с отгрузкой drop-off
+     * 获取一个随机运输的时间段列表
      *
      * POST /v1/warehouse/fbs/create/drop-off/timeslot/list
      */
     V1WarehouseFbsCreateDropOffTimeslotListResponse warehouseFbsCreateDropOffTimeslotList(V1WarehouseFbsCreateDropOffTimeslotListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список таймслотов для обновления склада с отгрузкой drop-off
+     * 获取随着 drop- off 运输的库存更新时间段列表
      *
      * POST /v1/warehouse/fbs/update/drop-off/timeslot/list
      */
     V1WarehouseFbsUpdateDropOffTimeslotListResponse warehouseFbsUpdateDropOffTimeslotList(V1WarehouseFbsUpdateDropOffTimeslotListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список таймслотов для создания склада с отгрузкой pick-up
+     * 获取打开装载式货物仓库的时机单
      *
      * POST /v1/warehouse/fbs/create/pick-up/timeslot/list
      */
     V1WarehouseFbsCreatePickUpTimeslotListResponse warehouseFbsCreatePickUpTimeslotList(V1WarehouseFbsCreatePickUpTimeslotListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список таймслотов для обновления склада с отгрузкой pick-up
+     * 获取随着接货的仓库更新时机单
      *
      * POST /v1/warehouse/fbs/update/pick-up/timeslot/list
      */
     V1WarehouseFbsUpdatePickUpTimeslotListResponse warehouseFbsUpdatePickUpTimeslotList(V1WarehouseFbsUpdatePickUpTimeslotListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать склад
+     * 创建仓库
      *
      * POST /v1/warehouse/fbs/create
      */
     V1CreateWarehouseFBSResponse createWarehouseFBS(V1CreateWarehouseFBSRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить склад
+     * 更新仓库
      *
      * POST /v1/warehouse/fbs/update
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String updateWarehouseFBS(V1UpdateWarehouseFBSRequest request) throws OzonErrorException, IOException;
+    byte[] updateWarehouseFBS(V1UpdateWarehouseFBSRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить первую милю
+     * 更新第一英里
      *
      * POST /v1/warehouse/fbs/first-mile/update
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String updateWarehouseFBSFirstMile(V1UpdateWarehouseFBSFirstMileRequest request) throws OzonErrorException, IOException;
+    byte[] updateWarehouseFBSFirstMile(V1UpdateWarehouseFBSFirstMileRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список пунктов возврата для создания склада
+     * 获取仓库创建的回归点列表
      *
      * POST /v1/warehouse/fbs/create/return-point/list
      */
     V1WarehouseFBSCreateReturnPointListResponse warehouseFBSCreateReturnPointList(V1WarehouseFBSCreateReturnPointListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список пунктов возврата для обновления склада
+     * 获取收回点清单,更新仓库
      *
      * POST /v1/warehouse/fbs/update/return-point/list
      */
     V1WarehouseFBSUpdateReturnPointListResponse warehouseFBSUpdateReturnPointList(V1WarehouseFBSUpdateReturnPointListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о возвратной миле
+     * 获取回程信息
      *
      * POST /v1/warehouse/fbs/return-mile/info
      */
     V1WarehouseFBSReturnMileInfoResponse warehouseFBSReturnMileInfo(V1WarehouseFBSReturnMileInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Проверить необходимость установки возвратной мили на склад
+     * 检查将回收米安装到仓库的必要性
      *
      * POST /v1/warehouse/fbs/return-mile/check
      */
     V1WarehouseFbsReturnMileCheckResponse warehouseFbsReturnMileCheck(V1WarehouseFbsReturnMileCheckRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать вызов курьера на забор отгрузки pick-up
+     * 打造快递员的电话来接收收货物
      *
      * POST /v1/warehouse/fbs/pickup/courier/create
      *
@@ -146,7 +142,7 @@ public interface FBSWarehouseSetupApi {
     OzonHttpClient.Empty warehouseFbsPickUpCourierCreate(V1WarehouseFbsPickUpCourierCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отменить вызов курьера на забор отгрузки pick-up
+     * 取消快递员的取消取消取消取消取消取消货物
      *
      * POST /v1/warehouse/fbs/pickup/courier/cancel
      *
@@ -155,14 +151,14 @@ public interface FBSWarehouseSetupApi {
     OzonHttpClient.Empty warehouseFbsPickUpCourierCancel(V1WarehouseFbsPickUpCourierCancelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить историю отгрузок курьерам
+     * 获取邮寄货物历史
      *
      * POST /v1/warehouse/fbs/pickup/history/list
      */
     V1WarehouseFbsPickUpHistoryListResponse warehouseFbsPickUpHistoryList(V1WarehouseFbsPickUpHistoryListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список складов для планирования отгрузок курьеру
+     * 获取货运计划库存列表
      *
      * POST /v1/warehouse/fbs/pickup/planning/list
      */

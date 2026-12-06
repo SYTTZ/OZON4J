@@ -23,35 +23,35 @@ import java.io.IOException;
 public interface OrderDirectFBPApi {
 
     /**
-     * Отменить поставку
+     * 取消输送
      *
      * POST /v1/fbp/order/direct/cancel
      */
     V1FbpOrderDirectCancelResponse fbpOrderDirectCancel(V1FbpOrderDirectCancelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить информацию о доставке силами продавца
+     * 更新卖家的力量的交付信息
      *
      * POST /v1/fbp/order/direct/seller-dlv/edit
      */
     V1FbpOrderDirectSellerDlvEditResponse fbpOrderDirectSellerDlvEdit(V1FbpOrderDirectSellerDlvEditRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить информацию о доставке сторонней транспортной компанией
+     * 更新第三方交通公司的运输信息
      *
      * POST /v1/fbp/order/direct/tpl-dlv/edit
      */
     Fbpv1FbpOrderDirectTplDlvEditResponse fbpOrderDirectTplDlvEdit(Fbpv1FbpOrderDirectTplDlvEditRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отредактировать таймслот в заявке на поставку
+     * 在交付申请中删除时段
      *
      * POST /v1/fbp/order/direct/timeslot/edit
      */
     V1FbpEditTimeslotResponse fbpEditTimeslot(V1FbpEditTimeslotRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список таймслотов для поставки
+     * 获取时间段列表
      *
      * POST /v1/fbp/order/direct/timeslot/list
      */

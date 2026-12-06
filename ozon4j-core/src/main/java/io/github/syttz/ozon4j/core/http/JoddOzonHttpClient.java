@@ -5,6 +5,7 @@ import jodd.http.HttpRequest;
 import jodd.http.HttpResponse;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 /**
  * 基于 Jodd Http 的实现（对应 WxJava 的 {@code JODD_HTTP}）。
@@ -33,17 +34,28 @@ public final class JoddOzonHttpClient extends AbstractOzonHttpClient
                 : HttpRequest.post(request.url());
         joddRequest.timeout(timeoutMillis);
 
+        // Jodd 的 body(byte[], charset) 会把 charset 拼进 Content-Type，
+        // 因此二进制请求体设完后用 contentType() 整条覆盖回去（含 multipart 的 boundary）。
+        if (request.binaryBody() != null) {
+            joddRequest.body(request.binaryBody(), StandardCharsets.ISO_8859_1.name());
+        } else if (request.body() != null) {
+            joddRequest.body(request.body());
+        }
         for (var entry : request.headers().entrySet()) {
             joddRequest.header(entry.getKey(), entry.getValue());
         }
-        if (request.body() != null) {
-            joddRequest.body(request.body());
+        if (request.binaryBody() != null) {
+            String contentType = request.headers().get("Content-Type");
+            if (contentType != null) {
+                joddRequest.contentType(contentType);
+            }
         }
 
         try {
             HttpResponse response = joddRequest.send();
             try {
-                return new OzonHttpResponse(response.statusCode(), response.bodyText());
+                byte[] bytes = response.bodyBytes();
+                return new OzonHttpResponse(response.statusCode(), bytes == null ? new byte[0] : bytes);
             } finally {
                 response.close();
             }

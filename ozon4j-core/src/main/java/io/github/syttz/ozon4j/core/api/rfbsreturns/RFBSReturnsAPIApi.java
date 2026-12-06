@@ -18,21 +18,21 @@ import java.io.IOException;
 public interface RFBSReturnsAPIApi {
 
     /**
-     * Список заявок на возврат
+     * 返回申请列表
      *
      * POST /v2/returns/rfbs/list
      */
     V2ReturnsRfbsListResponse returnsRfbsListV2(V2ReturnsRfbsListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Информация о заявке на возврат
+     * 关于退货申请的信息
      *
      * POST /v2/returns/rfbs/get
      */
     V2ReturnsRfbsGetResponse returnsRfbsGetV2(V2ReturnsRfbsGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Передать доступные действия для rFBS возвратов
+     * 转发可用的 rFBS回复操作
      *
      * POST /v1/returns/rfbs/action/set
      *

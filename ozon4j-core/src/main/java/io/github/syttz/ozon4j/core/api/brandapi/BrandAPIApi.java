@@ -15,7 +15,7 @@ import java.io.IOException;
 public interface BrandAPIApi {
 
     /**
-     * Список сертифицируемых брендов
+     * 认证品牌的列表
      *
      * POST /v1/brand/company-certification/list
      */

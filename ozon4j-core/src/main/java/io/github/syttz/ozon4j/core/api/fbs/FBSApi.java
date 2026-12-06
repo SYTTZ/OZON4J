@@ -58,177 +58,175 @@ import java.io.IOException;
 public interface FBSApi {
 
     /**
-     * Список необработанных отправлений
+     * 未经过处理的发送列表
      *
      * POST /v3/posting/fbs/unfulfilled/list
      */
     Postingv3GetFbsPostingUnfulfilledListResponse getFbsPostingUnfulfilledList(Postingv3GetFbsPostingUnfulfilledListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список необработанных отправлений
+     * 获取未经处理的发送列表
      *
      * POST /v4/posting/fbs/unfulfilled/list
      */
     Postingv4PostingFbsUnfulfilledListResponse postingFbsUnfulfilledList(Postingv4PostingFbsUnfulfilledListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список отправлений
+     * 发送列表
      *
      * POST /v3/posting/fbs/list
      */
     V3GetFbsPostingListResponseV3 getFbsPostingListV3(Postingv3GetFbsPostingListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список отправлений
+     * 获取发送列表
      *
      * POST /v4/posting/fbs/list
      */
     Postingv4PostingFbsListResponse postingFbsList(Postingv4PostingFbsListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию об отправлении по идентификатору
+     * 通过身份标识符获取发送信息
      *
      * POST /v3/posting/fbs/get
      */
     V3GetFbsPostingResponseV3 getFbsPostingV3(Postingv3GetFbsPostingRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию об отправлении по штрихкоду
+     * 通过字符串发送信息
      *
      * POST /v2/posting/fbs/get-by-barcode
      */
     V2FbsPostingResponse getFbsPostingByBarcode(PostingGetFbsPostingByBarcodeRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Указать количество коробок для многокоробочных отправлений
+     * 显示多的箱数
      *
      * POST /v3/posting/multiboxqty/set
      */
     Postingv3PostingMultiBoxQtySetV3Response postingMultiBoxQtySetV3(Postingv3PostingMultiBoxQtySetV3Request request) throws OzonErrorException, IOException;
 
     /**
-     * Список доступных стран-изготовителей
+     * 可用的制造国列表
      *
      * POST /v2/posting/fbs/product/country/list
      */
     V2FbsPostingProductCountryListResponse listCountryProductFbsPostingV2(V2FbsPostingProductCountryListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Добавить информацию о стране-изготовителе товара
+     * 添加有关制造商国家的信息
      *
      * POST /v2/posting/fbs/product/country/set
      */
     V2FbsPostingProductCountrySetResponse setCountryProductFbsPostingV2(V2FbsPostingProductCountrySetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить ограничения пункта приёма
+     * 获取接收点的限制
      *
      * POST /v1/posting/fbs/restrictions
      */
     V1GetRestrictionsResponse getRestrictions(V1GetRestrictionsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Напечатать этикетку
+     * 打印标签
      *
      * POST /v2/posting/fbs/package-label
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String postingFBSPackageLabel(PostingPostingFBSPackageLabelRequest request) throws OzonErrorException, IOException;
+    byte[] postingFBSPackageLabel(PostingPostingFBSPackageLabelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать задание на выгрузку этикеток
+     * 创建一个下载标签的任务
      *
      * POST /v1/posting/fbs/package-label/create
      */
     V1CreateLabelBatchResponse createLabelBatch(V1CreateLabelBatchRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать задание на формирование этикеток
+     * 创建标签的任务
      *
      * POST /v2/posting/fbs/package-label/create
      */
     V2CreateLabelBatchResponse createLabelBatchV2(V1CreateLabelBatchRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать задание на формирование этикеток
+     * 创建标签的任务
      *
      * POST /v3/posting/fbs/package-label/create
      */
     Postingv3PostingFbsPackageLabelCreateResponse postingFbsPackageLabelCreate(Postingv3PostingFbsPackageLabelCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить файл с этикетками
+     * 获取标签文件
      *
      * POST /v1/posting/fbs/package-label/get
      */
     V1GetLabelBatchResponse getLabelBatch(V1GetLabelBatchRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить файл с этикетками
+     * 获取标签文件
      *
      * POST /v2/posting/fbs/package-label/get
      */
     Postingv2PostingFbsPackageLabelGetResponse postingFbsPackageLabelGet(Postingv2PostingFbsPackageLabelGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Причины отмены отправления
+     * 取消发送的原因
      *
      * POST /v1/posting/fbs/cancel-reason
      */
     PostingCancelReasonResponse getPostingFbsCancelReasonV1(PostingCancelReasonRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Причины отмены отправлений
+     * 取消发送的原因
      *
      * POST /v2/posting/fbs/cancel-reason/list
      */
     PostingCancelReasonListResponse getPostingFbsCancelReasonList() throws OzonErrorException, IOException;
 
     /**
-     * Отменить отправку некоторых товаров в отправлении
+     * 取消某些商品的发送
      *
      * POST /v2/posting/fbs/product/cancel
      */
     PostingPostingProductCancelResponse cancelFbsPostingProduct(PostingPostingProductCancelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отменить отправление
+     * 取消发送
      *
      * POST /v2/posting/fbs/cancel
      */
     PostingBooleanResponse cancelFbsPosting(PostingCancelFbsPostingRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Открыть спор по отправлению
+     * 打开发送的争议
      *
      * POST /v2/posting/fbs/arbitration
      */
     PostingBooleanResponse moveFbsPostingToArbitration(PostingMovePostingRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Передать отправление к отгрузке
+     * 转发到运输
      *
      * POST /v2/posting/fbs/awaiting-delivery
      */
     PostingBooleanResponse moveFbsPostingToAwaitingDelivery(V2MovePostingToAwaitingDeliveryRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Проверить код курьера
+     * 检查邮件代码
      *
      * POST /v1/posting/fbs/pick-up-code/verify
      */
     V1PostingFBSPickupCodeVerifyResponse postingFBSPickupCodeVerify(V1PostingFBSPickupCodeVerifyRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Таможенные декларации ETGB
+     * 欧元和人民币的海关申报
      *
      * POST /v1/posting/global/etgb
      */
     V1GetEtgbResponse getEtgb(V1GetEtgbRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список неоплаченных товаров, заказанных юридическими лицами
+     * 法律人订购的未付款商品列表
      *
      * POST /v1/posting/unpaid-legal/product/list
      */

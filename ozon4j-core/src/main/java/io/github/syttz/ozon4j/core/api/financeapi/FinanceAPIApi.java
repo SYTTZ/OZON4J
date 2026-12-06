@@ -31,70 +31,70 @@ import java.io.IOException;
 public interface FinanceAPIApi {
 
     /**
-     * Отчёт о реализации товаров (версия 2)
+     * 销售商品的报表 (2版本)
      *
      * POST /v2/finance/realization
      */
     V2GetRealizationReportResponseV2 getRealizationReportV2(V2GetRealizationReportRequestV2 request) throws OzonErrorException, IOException;
 
     /**
-     * Позаказный отчёт о реализации товаров
+     * 销售商品的订单后报表
      *
      * POST /v1/finance/realization/posting
      */
     V1GetRealizationReportPostingResponse getRealizationReportV1(V1GetRealizationReportPostingRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список транзакций
+     * 交易列表
      *
      * POST /v3/finance/transaction/list
      */
     Financev3FinanceTransactionListV3Response financeTransactionListV3(Financev3FinanceTransactionListV3Request request) throws OzonErrorException, IOException;
 
     /**
-     * Суммы транзакций
+     * 交易的总额
      *
      * POST /v3/finance/transaction/totals
      */
     Financev3FinanceTransactionTotalsV3Response financeTransactionTotalV3(Financev3FinanceTransactionTotalsV3Request request) throws OzonErrorException, IOException;
 
     /**
-     * Реестр продаж юридическим лицам
+     * 销售给法人注册表
      *
      * POST /v1/finance/document-b2b-sales
      */
     CommonCreateReportResponse createDocumentB2BSalesReport(V1CreateDocumentB2BSalesReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Реестр продаж юридическим лицам в JSON-формате
+     * 销售注册表为 JSON 格式的法人
      *
      * POST /v1/finance/document-b2b-sales/json
      */
     V1CreateDocumentB2BSalesJSONReportResponse createDocumentB2BSalesJSONReport(V1CreateDocumentB2BSalesJSONReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт о взаиморасчётах
+     * 互联结报表
      *
      * POST /v1/finance/mutual-settlement
      */
     CommonCreateReportResponse createMutualSettlementReport(V1CreateMutualSettlementReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт о выкупленных товарах
+     * 购买的商品报表
      *
      * POST /v1/finance/products/buyout
      */
     V1GetFinanceProductsBuyoutResponse getFinanceProductsBuyout(V1GetFinanceProductsBuyoutRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт о компенсациях
+     * 赔偿报表
      *
      * POST /v1/finance/compensation
      */
     CreateReportResponse getCompensationReport(V1GetCompensationReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт о декомпенсациях
+     * 退款报表
      *
      * POST /v1/finance/decompensation
      */

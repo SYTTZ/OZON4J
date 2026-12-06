@@ -23,35 +23,35 @@ import java.io.IOException;
 public interface DeliveryAPIApi {
 
     /**
-     * Проверить доступность доставки для покупателя
+     * 检查买方可供交付的情况
      *
      * POST /v1/delivery/check
      */
     V1DeliveryCheckResponse deliveryCheck(V1DeliveryCheckRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить доступные варианты доставки
+     * 获取可用的运输方式
      *
      * POST /v2/delivery/checkout
      */
     V1DeliveryCheckoutResponse deliveryCheckout(V1DeliveryCheckoutRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отрисовать точки на карте
+     * 删除地图上的点
      *
      * POST /v1/delivery/map
      */
     V1DeliveryMapResponse deliveryMap(V1DeliveryMapRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о точке самовывоза
+     * 获取自带点信息
      *
      * POST /v1/delivery/point/info
      */
     V1DeliveryPointInfoResponse deliveryPointInfo(V1DeliveryPointInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список точек самовывоза
+     * 获取自带出口点列表
      *
      * POST /v1/delivery/point/list
      */

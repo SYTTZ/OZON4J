@@ -27,49 +27,49 @@ import java.io.IOException;
 public interface RFBSWarehouseSetupApi {
 
     /**
-     * Создать склад с методом доставки «Партнёры Ozon»
+     * 建立一个配送方式的仓库 Ozon合作伙伴
      *
      * POST /v1/warehouse/erfbs/aggregator/create
      */
     V1WarehouseERFBSAggregatorCreateResponse warehouseERFBSAggregatorCreate(V1WarehouseERFBSAggregatorCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить склад
+     * 更新仓库
      *
      * POST /v1/warehouse/erfbs/update
      */
     V1WarehouseERFBSUpdateResponse warehouseERFBSUpdate(V1WarehouseERFBSUpdateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить метод доставки «Партнёры Ozon»
+     * 更新送货方式 Ozon合作伙伴
      *
      * POST /v1/warehouse/erfbs/aggregator/delivery-method/update
      */
     V1WarehouseERFBSAggregatorDeliveryMethodUpdateResponse warehouseERFBSAggregatorDeliveryMethodUpdate(V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать склад с методом доставки «Вы или сторонняя служба»
+     * 建立一个交货方式的仓库 你或第三方服务
      *
      * POST /v1/warehouse/erfbs/non-integrated/create
      */
     V1WarehouseERFBSNonIntegratedCreateResponse warehouseERFBSNonIntegratedCreate(V1WarehouseERFBSNonIntegratedCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить метод доставки «Вы или сторонняя служба»
+     * 更新送货方式 您或第三方服务
      *
      * POST /v1/warehouse/erfbs/non-integrated/delivery-method/update
      */
     V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateResponse warehouseERFBSNonIntegratedDeliveryMethodUpdate(V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Поставить rFBS-склад на паузу
+     * 暂停 rFBS存储器
      *
      * POST /v1/warehouse/rfbs/pause
      */
     Warehousev1WarehouseRfbsPauseResponse warehouseRfbsPause(Warehousev1WarehouseRfbsPauseRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Снять rFBS-склад с паузы
+     * 暂停 rFBS 存储器
      *
      * POST /v1/warehouse/rfbs/unpause
      */

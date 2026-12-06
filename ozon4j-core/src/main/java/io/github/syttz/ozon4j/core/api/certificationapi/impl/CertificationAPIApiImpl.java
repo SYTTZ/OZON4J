@@ -2,6 +2,7 @@ package io.github.syttz.ozon4j.core.api.certificationapi.impl;
 
 import io.github.syttz.ozon4j.core.api.certificationapi.CertificationAPIApi;
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
+import io.github.syttz.ozon4j.core.http.MultipartBody;
 import io.github.syttz.ozon4j.core.http.OzonHttpClient;
 import io.github.syttz.ozon4j.core.impl.OzonClientImplSupport;
 import io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateCreateRequest;
@@ -87,8 +88,8 @@ public class CertificationAPIApiImpl implements CertificationAPIApi {
     }
 
     @Override
-    public OzonHttpClient.Empty productCertificateCreate() throws OzonErrorException, IOException {
-        return OzonClientImplSupport.unsupported("POST /v1/product/certificate/create");
+    public OzonHttpClient.Empty productCertificateCreate(MultipartBody request) throws OzonErrorException, IOException {
+        return newRequestExecutor(OzonHttpClient.Empty.class).execute("/v1/product/certificate/create", request);
     }
 
     @Override

@@ -24,49 +24,49 @@ import java.io.IOException;
 public interface DeliveryrFBSApi {
 
     /**
-     * Добавить трек-номера
+     * 添加轨迹号码
      *
      * POST /v2/fbs/posting/tracking-number/set
      */
     PostingFbsPostingMoveStatusResponse fbsPostingTrackingNumberSet(PostingFbsPostingTrackingNumberSetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить статус на «Доставляется»
+     * 转换到 可供货单
      *
      * POST /v2/fbs/posting/delivering
      */
     PostingFbsPostingMoveStatusResponse fbsPostingDelivering(PostingFbsPostingDeliveringRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить статус на «Последняя миля»
+     * 改变状态为 最后一英里
      *
      * POST /v2/fbs/posting/last-mile
      */
     PostingFbsPostingMoveStatusResponse fbsPostingLastMile(PostingFbsPostingLastMileRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить статус на «Доставлено»
+     * 转换到 已供货单
      *
      * POST /v2/fbs/posting/delivered
      */
     PostingFbsPostingMoveStatusResponse fbsPostingDelivered(PostingFbsPostingDeliveredRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Доступные даты для переноса доставки
+     * 延迟交付的可用日期
      *
      * POST /v1/posting/fbs/timeslot/change-restrictions
      */
     V1PostingFbsTimeslotChangeRestrictionsResponse postingTimeslotChangeRestrictions(V1PostingFbsTimeslotChangeRestrictionsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Перенести дату доставки
+     * 延迟到到达日期
      *
      * POST /v1/posting/fbs/timeslot/set
      */
     V1PostingFbsTimeslotSetResponse setPostingTimeslot(V1PostingFbsTimeslotSetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Уточнить дату отгрузки отправления
+     * 指定发送日期
      *
      * POST /v1/posting/cutoff/set
      */

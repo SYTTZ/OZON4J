@@ -35,77 +35,77 @@ import java.io.IOException;
 public interface DeliveryFBPApi {
 
     /**
-     * Сгенерировать акт приёмки
+     * 创建接收文件
      *
      * POST /v1/fbp/act-from/create
      */
     V1FbpCreateActResponse fbpCreateAct(V1FbpCreateActRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус генерации акта приёмки
+     * 获取接收行为生成状态
      *
      * POST /v1/fbp/act-from/get
      */
     V1FbpCheckActStateResponse fbpCheckActState(V1FbpCheckActStateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Сгенерировать транспортную накладную
+     * 生成交通上传单
      *
      * POST /v1/fbp/act-to/create
      */
     V1FbpCreateConsignmentNoteResponse fbpCreateConsignmentNote(V1FbpCreateConsignmentNoteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус генерации транспортной накладной
+     * 获得交通上发行地位
      *
      * POST /v1/fbp/act-to/get
      */
     V1FbpCheckConsignmentNoteStateResponse fbpCheckConsignmentNoteState(V1FbpCheckConsignmentNoteStateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о завершённой поставке
+     * 获取完成的交付信息
      *
      * POST /v1/fbp/archive/get
      */
     V1FbpArchiveGetResponse fbpArchiveGet(V1FbpArchiveGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список завершённых поставок
+     * 获取完成的输送列表
      *
      * POST /v1/fbp/archive/list
      */
     V1FbpArchiveListResponse fbpArchiveList(V1FbpArchiveListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Cоздать задание на генерацию этикеток
+     * 给一个代码生成任务
      *
      * POST /v1/fbp/label/create
      */
     V1FbpCreateLabelResponse fbpCreateLabel(V1FbpCreateLabelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус задания на генерацию этикеток
+     * 获取标签生成任务状态
      *
      * POST /v1/fbp/label/get
      */
     V1FbpGetLabelResponse fbpGetLabel(V1FbpGetLabelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о конкретной поставке
+     * 获取具体的供应信息
      *
      * POST /v1/fbp/order/get
      */
     V1FbpOrderGetResponse fbpOrderGet(V1FbpOrderGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список поставок
+     * 获取输送列表
      *
      * POST /v1/fbp/order/list
      */
     V1FbpOrderListResponse fbpOrderList(V1FbpOrderListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список отправлений
+     * 获取发送列表
      *
      * POST /v1/posting/fbp/list
      */

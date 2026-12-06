@@ -23,21 +23,21 @@ import java.io.IOException;
 public interface PassApi {
 
     /**
-     * Список пропусков
+     * 允许的列表
      *
      * POST /v1/pass/list
      */
     ArrivalpassArrivalPassListResponse passList(ArrivalpassArrivalPassListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать пропуск
+     * 创建一个通行证
      *
      * POST /v1/carriage/pass/create
      */
     SellerSellerAPIArrivalPassCreateResponse carriagePassCreate(SellerSellerAPIArrivalPassCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить пропуск
+     * 更新过口号
      *
      * POST /v1/carriage/pass/update
      *
@@ -46,7 +46,7 @@ public interface PassApi {
     OzonHttpClient.Empty carriagePassUpdate(SellerSellerAPIArrivalPassUpdateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить пропуск
+     * 删除错误
      *
      * POST /v1/carriage/pass/delete
      *
@@ -55,14 +55,14 @@ public interface PassApi {
     OzonHttpClient.Empty carriagePassDelete(SellerSellerAPIArrivalPassDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать пропуск для возврата
+     * 创建回归通行证
      *
      * POST /v1/return/pass/create
      */
     ArrivalpassArrivalPassCreateResponse returnPassCreate(ArrivalpassArrivalPassCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить пропуск для возврата
+     * 更新返回的通行
      *
      * POST /v1/return/pass/update
      *
@@ -71,7 +71,7 @@ public interface PassApi {
     OzonHttpClient.Empty returnPassUpdate(ArrivalpassArrivalPassUpdateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить пропуск для возврата
+     * 删除返回的通行
      *
      * POST /v1/return/pass/delete
      *

@@ -57,18 +57,18 @@ public class ReturnAPIApiImpl implements ReturnAPIApi {
     }
 
     @Override
-    public String giveoutGetPDF(V1Empty request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v1/return/giveout/get-pdf", request);
+    public byte[] giveoutGetPDF(V1Empty request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v1/return/giveout/get-pdf", request);
     }
 
     @Override
-    public String giveoutGetPNG(V1Empty request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v1/return/giveout/get-png", request);
+    public byte[] giveoutGetPNG(V1Empty request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v1/return/giveout/get-png", request);
     }
 
     @Override
-    public String giveoutBarcodeReset(V1Empty request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v1/return/giveout/barcode-reset", request);
+    public byte[] giveoutBarcodeReset(V1Empty request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v1/return/giveout/barcode-reset", request);
     }
 
 }

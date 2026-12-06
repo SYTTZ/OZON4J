@@ -26,14 +26,14 @@ import java.io.IOException;
 public interface QuestionsAnswersApi {
 
     /**
-     * Создать ответ на вопрос
+     * 创建一个答案
      *
      * POST /v1/question/answer/create
      */
     V1QuestionAnswerCreateResponse create(V1QuestionAnswerCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить ответ на вопрос
+     * 删除问题答案
      *
      * POST /v1/question/answer/delete
      *
@@ -42,14 +42,14 @@ public interface QuestionsAnswersApi {
     OzonHttpClient.Empty delete(V1QuestionAnswerDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список ответов на вопрос
+     * 答案列表
      *
      * POST /v1/question/answer/list
      */
     V1QuestionAnswerListResponse list(V1QuestionAnswerListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить статус вопросов
+     * 修改问题状态
      *
      * POST /v1/question/change-status
      *
@@ -58,28 +58,28 @@ public interface QuestionsAnswersApi {
     OzonHttpClient.Empty changeStatus(V1QuestionChangeStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Количество вопросов по статусам
+     * 身份问题数量
      *
      * POST /v1/question/count
      */
     V1QuestionCountResponse count() throws OzonErrorException, IOException;
 
     /**
-     * Информация о вопросе
+     * 问题信息
      *
      * POST /v1/question/info
      */
     V1QuestionInfoResponse info(V1QuestionInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список вопросов
+     * 问题列表
      *
      * POST /v1/question/list
      */
     V1QuestionListResponse list2(V1QuestionListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Товары с наибольшим количеством вопросов
+     * 问题最多的商品
      *
      * POST /v1/question/top-sku
      */

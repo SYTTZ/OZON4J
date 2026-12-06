@@ -32,70 +32,70 @@ import java.io.IOException;
 public interface WarehouseAPIApi {
 
     /**
-     * Список складов
+     * 仓库列表
      *
      * POST /v1/warehouse/list
      */
     WarehouseWarehouseListResponse warehouseList(V1WarehouseListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список методов доставки склада
+     * 仓库运送方法列表
      *
      * POST /v1/delivery-method/list
      */
     WarehouseDeliveryMethodListResponse deliveryMethodList(WarehouseDeliveryMethodListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список методов доставки realFBS-склада
+     * realFBS仓库的交付方式列表
      *
      * POST /v2/delivery-method/list
      */
     V2DeliveryMethodListV2Response deliveryMethodListV2(V2DeliveryMethodListV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию по возвратным настройкам rFBS и rFBS Express
+     * 获取 rFBS 和 rFBS Express 返回设置信息
      *
      * POST /v1/delivery-method/return/settings/get
      */
     V1GetDeliveryMethodReturnSettingsV1Response getDeliveryMethodReturnSettingsV1(V1GetDeliveryMethodReturnSettingsV1Request request) throws OzonErrorException, IOException;
 
     /**
-     * Список складов
+     * 仓库列表
      *
      * POST /v2/warehouse/list
      */
     V2WarehouseListV2Response warehouseListV2(V2WarehouseListV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус операции
+     * 获取操作状态
      *
      * POST /v1/warehouse/operation/status
      */
     V1GetWarehouseFBSOperationStatusResponse getWarehouseFBSOperationStatus(V1GetWarehouseFBSOperationStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Перенести склад в архив
+     * 将仓库转移到档案库
      *
      * POST /v1/warehouse/archive
      */
     V1ArchiveWarehouseFBSResponse archiveWarehouseFBS(V1ArchiveWarehouseFBSRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Перенести склад из архива
+     * 将仓库从档案中移动
      *
      * POST /v1/warehouse/unarchive
      */
     V1UnarchiveWarehouseFBSResponse unarchiveWarehouseFBS(V1UnarchiveWarehouseFBSRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список товаров с ограничениями по доставке
+     * 获取货物出货限制的清单
      *
      * POST /v1/warehouse/invalid-products/get
      */
     V1WarehouseInvalidProductsGetResponse warehouseInvalidProductsGet(V1WarehouseInvalidProductsGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список складов с ограниченными для доставки товарами
+     * 获取货物运输有限的仓仓库名称单
      *
      * POST /v1/warehouse/warehouses-with-invalid-products
      */

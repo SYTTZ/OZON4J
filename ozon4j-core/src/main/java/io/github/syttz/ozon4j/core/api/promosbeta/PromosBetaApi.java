@@ -21,28 +21,28 @@ import java.io.IOException;
 public interface PromosBetaApi {
 
     /**
-     * Получить список товаров из автодобавления в акцию
+     * 从汽车添加到股票中获取商品清单
      *
      * POST /v1/actions/auto-add/products/list
      */
     Actionsv1ActionsAutoAddProductsListResponse actionsAutoAddProductsList(Actionsv1ActionsAutoAddProductsListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список доступных товаров для автодобавления в акцию
+     * 获取可用商品列表,以添加汽车到股票
      *
      * POST /v1/actions/auto-add/products/candidates
      */
     Actionsv1ActionsAutoAddProductsCandidatesResponse actionsAutoAddProductsCandidates(Actionsv1ActionsAutoAddProductsCandidatesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить товары из автодобавления в акцию
+     * 从汽车补充到股份中删除货物
      *
      * POST /v1/actions/auto-add/products/delete
      */
     Actionsv1ActionsAutoAddProductsDeleteResponse actionsAutoAddProductsDelete(Actionsv1ActionsAutoAddProductsDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Добавить или обновить товары в автодобавлении в акцию
+     * 加入或更新汽车添加到股票中的商品
      *
      * POST /v1/actions/auto-add/products/update
      */

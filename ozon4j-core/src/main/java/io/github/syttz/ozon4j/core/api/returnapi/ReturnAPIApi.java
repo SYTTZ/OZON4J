@@ -22,65 +22,59 @@ import java.io.IOException;
 public interface ReturnAPIApi {
 
     /**
-     * Количество возвратов FBS
+     * 收回的数量
      *
      * POST /v1/returns/company/fbs/info
      */
     V1ReturnsCompanyFbsInfoResponse returnsCompanyFBSInfo(V1ReturnsCompanyFbsInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Проверить возможность получения возвратных отгрузок по штрихкоду
+     * 检查通过条码获得回运的可能性
      *
      * POST /v1/return/giveout/is-enabled
      */
     V1GiveoutIsEnabledResponse giveoutIsEnabled(V1Empty request) throws OzonErrorException, IOException;
 
     /**
-     * Список возвратных отгрузок
+     * 返回货物列表
      *
      * POST /v1/return/giveout/list
      */
     V1GiveoutListResponse giveoutList(V1GiveoutListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Информация о возвратной отгрузке
+     * 返回货物的信息
      *
      * POST /v1/return/giveout/info
      */
     V1GiveoutInfoResponse giveoutInfo(V1GiveoutInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Значение штрихкода для возвратных отгрузок
+     * 返回发货的条码值
      *
      * POST /v1/return/giveout/barcode
      */
     V1GiveoutGetBarcodeResponse giveoutGetBarcode(V1Empty request) throws OzonErrorException, IOException;
 
     /**
-     * Штрихкод для получения возвратной отгрузки в формате PDF
+     * 获取返回货物的编码
      *
      * POST /v1/return/giveout/get-pdf
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String giveoutGetPDF(V1Empty request) throws OzonErrorException, IOException;
+    byte[] giveoutGetPDF(V1Empty request) throws OzonErrorException, IOException;
 
     /**
-     * Штрихкод для получения возвратной отгрузки в формате PNG
+     * 获取返回 PNG 格式的条码
      *
      * POST /v1/return/giveout/get-png
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String giveoutGetPNG(V1Empty request) throws OzonErrorException, IOException;
+    byte[] giveoutGetPNG(V1Empty request) throws OzonErrorException, IOException;
 
     /**
-     * Сгенерировать новый штрихкод
+     * 创建新的字符串
      *
      * POST /v1/return/giveout/barcode-reset
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String giveoutBarcodeReset(V1Empty request) throws OzonErrorException, IOException;
+    byte[] giveoutBarcodeReset(V1Empty request) throws OzonErrorException, IOException;
 
 }

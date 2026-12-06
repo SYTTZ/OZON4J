@@ -23,35 +23,35 @@ import java.io.IOException;
 public interface OrderAPIApi {
 
     /**
-     * Отменить заказ
+     * 取消订单
      *
      * POST /v1/order/cancel
      */
     V1OrderCancelResponse orderCancel(V1OrderCancelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Проверить возможность отмены заказа
+     * 检查取消订单的可能性
      *
      * POST /v1/order/cancel/check
      */
     V1OrderCancelCheckResponse orderCancelCheck(V1OrderCancelCheckRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус отмены заказа
+     * 获取取取消订单的状态
      *
      * POST /v1/order/cancel/status
      */
     V1OrderCancelStatusResponse orderCancelStatus(V1OrderCancelStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать заказ
+     * 创建订单
      *
      * POST /v2/order/create
      */
     V1OrderCreateResponse orderCreate(V1OrderCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить код выдачи заказа
+     * 获取订单发行代码
      *
      * POST /v1/order/code/get
      */

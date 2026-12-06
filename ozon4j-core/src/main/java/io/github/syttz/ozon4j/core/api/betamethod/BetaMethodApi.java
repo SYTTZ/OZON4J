@@ -67,196 +67,196 @@ import java.io.IOException;
 public interface BetaMethodApi {
 
     /**
-     * Управление остатками
+     * 剩余管理
      *
      * POST /v1/analytics/manage/stocks
      */
     V1AnalyticsManageStocksResponse manageStocks(V1AnalyticsManageStocksRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить отчёт о списанных товарах
+     * 获取已扣除的商品报表
      *
      * POST /v1/analytics/decommissioned-goods
      */
     Analyticsv1AnalyticsDecommissionedGoodsResponse analyticsDecommissionedGoods(Analyticsv1AnalyticsDecommissionedGoodsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о сравнении категорий
+     * 获取类目比较信息
      *
      * POST /v1/analytics/category/comparison
      */
     Analyticsv1AnalyticsCategoryComparisonResponse analyticsCategoryComparison(Analyticsv1AnalyticsCategoryComparisonRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт по вывозу и утилизации с поставки FBO
+     * 输出和利用的FBO报表
      *
      * POST /v1/removal/from-supply/list
      */
     V1GetSupplyReturnsSummaryReportResponse getSupplyReturnsSummaryReport(V1GetSupplyReturnsSummaryReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт по вывозу и утилизации со стока FBO
+     * 关于从FBO流出和利用的报表
      *
      * POST /v1/removal/from-stock/list
      */
     V1GetSupplierReturnsSummaryReportResponse getSupplierReturnsSummaryReport(V1GetSupplierReturnsSummaryReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Управлять скидкой от количества
+     * 管理数量折扣
      *
      * POST /v1/product/stairway-discount/by-quantity/set
      */
     V1SetProductStairwayDiscountByQuantityResponse setProductStairwayDiscountByQuantity(V1SetProductStairwayDiscountByQuantityRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о скидке от количества
+     * 获取数量折扣信息
      *
      * POST /v1/product/stairway-discount/by-quantity/get
      */
     V1GetProductStairwayDiscountByQuantityResponse getProductStairwayDiscountByQuantity(V1GetProductStairwayDiscountByQuantityRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить отчёт о балансе
+     * 获得平衡报表
      *
      * POST /v1/finance/balance
      */
     V1GetFinanceBalanceV1Response getFinanceBalanceV1(V1GetFinanceBalanceV1Request request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список заявок на скидку
+     * 获取折扣申请名单
      *
      * POST /v2/actions/discounts-task/list
      */
     V2GetDiscountTaskListV2Response getDiscountTaskListV2(V2GetDiscountTaskListV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Настроить видимость товара на витрине Ozon и Ozon Селект
+     * 调整 Ozon 和 Ozon Select 窗口上的商品可见性
      *
      * POST /v1/product/visibility/set
      */
     Productv1ProductVisibilitySetResponse productVisibilitySet(Productv1ProductVisibilitySetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список отправлений
+     * 获取发送列表
      *
      * POST /v2/posting/digital/list
      */
     Postingv2PostingDigitalListResponse postingDigitalList(Postingv2PostingDigitalListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить начисления по отправлениям
+     * 收到发送费
      *
      * POST /v1/finance/accrual/postings
      */
     Financev1GetFinanceAccrualPostingsResponse getFinanceAccrualPostings(Financev1GetFinanceAccrualPostingsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить справочник начислений
+     * 获取计算指南
      *
      * POST /v1/finance/accrual/types
      */
     Financev1GetFinanceAccrualTypesResponse getFinanceAccrualTypes() throws OzonErrorException, IOException;
 
     /**
-     * Получить начисления за день
+     * 获得一天的账单
      *
      * POST /v1/finance/accrual/by-day
      */
     Financev1GetFinanceAccrualByDayResponse getFinanceAccrualByDay(Financev1GetFinanceAccrualByDayRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о видимости товара
+     * 获取商品可见性信息
      *
      * POST /v1/product/visibility/info
      */
     Productv1ProductVisibilityInfoResponse productVisibilityInfo(Productv1ProductVisibilityInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию об отправлении по идентификатору
+     * 通过身份标识符获取发送信息
      *
      * POST /v1/posting/fbp/get
      */
     Postingv1GetFbpPostingResponse getFbpPosting(Postingv1GetFbpPostingRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить зависимые характеристики
+     * 获取依赖的特性
      *
      * POST /v1/description-category/dependent-attributes
      */
     Categorydescriptionv1DescriptionCategoryDependentAttributesResponse descriptionCategoryDependentAttributes(Categorydescriptionv1DescriptionCategoryDependentAttributesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить возможные значения дочерней характеристики
+     * 获取子女特征的可能值
      *
      * POST /v1/description-category/dependent-attributes/values
      */
     Categorydescriptionv1DescriptionCategoryDependentAttributesValuesResponse descriptionCategoryDependentAttributesValues(Categorydescriptionv1DescriptionCategoryDependentAttributesValuesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить общую информацию о локальности продаж
+     * 获取销售本地情况的总体信息
      *
      * POST /v1/analytics/local-sale/total
      */
     Analyticsv1AnalyticsLocalSaleTotalResponse analyticsLocalSaleTotal(Analyticsv1AnalyticsLocalSaleTotalRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о локальности продаж по кластерам
+     * 获取有关集群销售地点的信息
      *
      * POST /v1/analytics/local-sale/clusters-items/info
      */
     Analyticsv1AnalyticsLocalSaleClustersItemsInfoResponse analyticsLocalSaleClustersItemsInfo(Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о локальности продаж товара по кластерам
+     * 获取有关产品销售地点的信息
      *
      * POST /v1/analytics/local-sale/items-clusters/info
      */
     Analyticsv1AnalyticsLocalSaleItemsClustersInfoResponse analyticsLocalSaleItemsClustersInfo(Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список пунктов возврата для склада rFBS
+     * 获取 rFBS仓库返回点列表
      *
      * POST /v1/warehouse/rfbs/return-point/list
      */
     V1WarehouseRfbsReturnPointListResponse warehouseRfbsReturnPointList(V1WarehouseRfbsReturnPointListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о выполнении плана отгрузок
+     * 获取有关发货计划的执行信息
      *
      * POST /v1/supply-order/shipment-plan-compliance/get
      */
     Supplyorderv1SupplyOrderShipmentPlanComplianceGetResponse supplyOrderShipmentPlanComplianceGet() throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о возвратных коробках по штрихкоду с этикетки
+     * 从标签中获取回复盒的信息
      *
      * POST /v1/return/box/get-by-barcode
      */
     Returnv1BoxGetByBarcodeResponse boxGetByBarcode(Returnv1BoxGetByBarcodeRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить несоответствия характеристик товаров
+     * 获取商品的特征不符合
      *
      * POST /v1/product/mismatches/list
      */
     Productv1ProductMismatchesListResponse productMismatchesList(Productv1ProductMismatchesListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список номеров отчётов о реализации товаров
+     * 获取销售商品报表号码的清单
      *
      * POST /v1/report/finance/realization/list
      */
     Reportv1ReportFinanceRealizationListResponse reportFinanceRealizationList(Reportv1ReportFinanceRealizationListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить идентификатор отчёта о реализации товаров по номеру
+     * 获取销售商品的报表识别符
      *
      * POST /v1/report/finance/realization/number/create
      */
     Reportv1CreateFinanceRealizationNumberReportResponse createFinanceRealizationNumberReport(Reportv1CreateFinanceRealizationNumberReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить идентификатор позаказного отчёта о реализации товаров по номеру
+     * 获取按号码销售的商品后订单报表的标识符
      *
      * POST /v1/report/finance/realization/number/posting/create
      */

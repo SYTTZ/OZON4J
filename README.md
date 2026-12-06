@@ -4,13 +4,13 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-SYTTZ%2FOZON4J-181717?logo=github)](https://github.com/SYTTZ/OZON4J)
 [![Gitee](https://img.shields.io/badge/Gitee-SYTTZ%2Fozon4j-c71d23?logo=gitee)](https://gitee.com/SYTTZ/ozon4j)
-[![Maven Central](https://img.shields.io/badge/Maven%20Central-0.1.0-success?logo=apachemaven&logoColor=white)](https://repo.maven.apache.org/maven2/io/github/syttz/)
+[![Maven Central](https://img.shields.io/badge/Maven%20Central-0.2.0-success?logo=apachemaven&logoColor=white)](https://repo.maven.apache.org/maven2/io/github/syttz/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 覆盖官方 OpenAPI 文档的全部 **497 个接口**，自动生成 **2422 个强类型模型**。
 设计对齐 [WxJava](https://github.com/binarywang/WxJava)：同步调用、受检异常、门面 + 子 Service 分层。
 
-> 已发布到 Maven Central：`io.github.syttz:ozon4j-spring-boot-starter:0.1.0`
+> 已发布到 Maven Central：`io.github.syttz:ozon4j-spring-boot-starter:0.2.0`
 >
 > 仓库双活：[GitHub](https://github.com/SYTTZ/OZON4J) 与 [Gitee](https://gitee.com/SYTTZ/ozon4j) 内容同步。
 
@@ -24,7 +24,7 @@
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-spring-boot-starter</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
 </dependency>
 ```
 
@@ -131,7 +131,6 @@ try {
 | --- | --- | --- |
 | `JDK_HTTP`（默认） | 无 | 零第三方依赖 |
 | `JODD_HTTP` | `jodd-http` | 轻量 |
-| `APACHE_HTTP` | `httpclient` | Apache HC4 |
 | `OK_HTTP` | `okhttp` | 生态最广 |
 | `HTTP_COMPONENTS` | `httpclient5` | Apache HC5 |
 
@@ -178,7 +177,7 @@ ozon4j-parent
 | `WxMpErrorMsgEnum` | `OzonErrorCode` |
 | `RequestExecutor<T,E>`（内部执行器） | 同名同义，业务方法只返回结果 |
 | `RequestHttp<H,P>` | 同名同义（5 种实现都实现了） |
-| `HttpClientType`（4 种） | `HttpClientKind`（5 种，多一个 `JDK_HTTP`） |
+| `HttpClientType`（4 种） | `HttpClientKind`（4 种：多 `JDK_HTTP`，少 `APACHE_HTTP`） |
 | `setMaxRetryTimes` / `setRetrySleepMillis` | 同名方法 |
 | 同步阻塞，无异步 API | 同 |
 
@@ -187,8 +186,6 @@ ozon4j-parent
 ## 限制
 
 - **未在真实 Ozon 环境验证**：测试基于模拟服务器。首次接入请先调用 `sellerInfoApi().sellerInfo()` 冒烟。
-- **2 个 multipart 接口**不支持直接调用，需用兜底自行构造请求。
-- **二进制响应**返回 Base64 字符串，而非 `byte[]`。
 - **无分页自动遍历**，列表接口需自行翻页。
 - 中文 Javadoc 由机器翻译，**关键描述建议对照官方文档**。
 

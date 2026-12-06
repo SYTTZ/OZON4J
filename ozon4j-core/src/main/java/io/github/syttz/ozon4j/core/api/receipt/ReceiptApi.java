@@ -1,6 +1,7 @@
 package io.github.syttz.ozon4j.core.api.receipt;
 
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
+import io.github.syttz.ozon4j.core.http.MultipartBody;
 import io.github.syttz.ozon4j.core.http.OzonHttpClient;
 import io.github.syttz.ozon4j.core.http.OzonHttpClients;
 import io.github.syttz.ozon4j.model.receipt.V1GetReceiptRequest;
@@ -18,27 +19,26 @@ import java.io.IOException;
 public interface ReceiptApi {
 
     /**
-     * Получить чек в формате PDF
+     * 获取PDF格式的支票
      *
      * POST /v1/receipts/get
      */
     V1GetReceiptResponse getReceipt(V1GetReceiptRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список чеков продавца
+     * 获取卖家的支票列表
      *
      * POST /v1/receipts/seller/list
      */
     V1ReceiptsSellerListResponse receiptsSellerList(V1ReceiptsSellerListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Загрузить чек
+     * 查询中
      *
      * POST /v1/receipts/upload
      *
-     * 注意：该接口请求体是 multipart/form-data，本 SDK 暂不支持，调用固定返回失败。请用通用兜底自行组装。
+     * 请求体是 multipart/form-data，用 {@code MultipartBody} 组装文件与文本分片。
      */
-    @Deprecated
-    V1UploadReceiptResponse uploadReceipt() throws OzonErrorException, IOException;
+    V1UploadReceiptResponse uploadReceipt(MultipartBody request) throws OzonErrorException, IOException;
 
 }

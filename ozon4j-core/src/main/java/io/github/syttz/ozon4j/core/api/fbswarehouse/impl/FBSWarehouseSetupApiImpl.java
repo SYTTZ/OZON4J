@@ -87,13 +87,13 @@ public class FBSWarehouseSetupApiImpl implements FBSWarehouseSetupApi {
     }
 
     @Override
-    public String updateWarehouseFBS(V1UpdateWarehouseFBSRequest request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v1/warehouse/fbs/update", request);
+    public byte[] updateWarehouseFBS(V1UpdateWarehouseFBSRequest request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v1/warehouse/fbs/update", request);
     }
 
     @Override
-    public String updateWarehouseFBSFirstMile(V1UpdateWarehouseFBSFirstMileRequest request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v1/warehouse/fbs/first-mile/update", request);
+    public byte[] updateWarehouseFBSFirstMile(V1UpdateWarehouseFBSFirstMileRequest request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v1/warehouse/fbs/first-mile/update", request);
     }
 
     @Override

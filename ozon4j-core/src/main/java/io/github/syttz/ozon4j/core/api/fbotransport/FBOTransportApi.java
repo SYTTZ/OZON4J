@@ -35,77 +35,77 @@ import java.io.IOException;
 public interface FBOTransportApi {
 
     /**
-     * Включить или отключить транспортные грузоместа в поставке
+     * 关闭或启动输送中的运输货物座位
      *
      * POST /v1/cargoes/transport/activate
      */
     Cargoesv1CargoesTransportActivateResponse cargoesTransportActivate(Cargoesv1CargoesTransportActivateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус включения или отключения транспортных грузомест
+     * 获得交通运输货物位置的启动或关闭状态
      *
      * POST /v1/cargoes/transport/activate/status
      */
     Cargoesv1CargoesTransportActivateStatusResponse cargoesTransportActivateStatus(Cargoesv1CargoesTransportActivateStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать транспортное грузоместо
+     * 建立交通运输货物站
      *
      * POST /v1/cargoes/transport/create
      */
     Cargoesv1CargoesTransportCreateResponse cargoesTransportCreate(Cargoesv1CargoesTransportCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус создания транспортного грузоместа
+     * 获得交通运输货物站的建立地位
      *
      * POST /v1/cargoes/transport/create/status
      */
     Cargoesv1CargoesTransportCreateStatusResponse cargoesTransportCreateStatus(Cargoesv1CargoesTransportCreateStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Связать или отвязать грузоместа и транспортные грузоместа
+     * 连接或脱的货物座位和运输货物座位
      *
      * POST /v1/cargoes/transport/bind
      */
     Cargoesv1CargoesTransportBindResponse cargoesTransportBind(Cargoesv1CargoesTransportBindRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус связывания или отвязывания грузомест и транспортных грузомест
+     * 获得连接或脱的货物位置和交通货物位置的地位
      *
      * POST /v1/cargoes/transport/bind/status
      */
     Cargoesv1CargoesTransportBindStatusResponse cargoesTransportBindStatus(Cargoesv1CargoesTransportBindStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о грузоместах в поставках
+     * 获取有关供应中的货物位置的信息
      *
      * POST /v1/cargoes/supplies/get
      */
     Cargoesv1CargoesSuppliesGetResponse cargoesSuppliesGet(Cargoesv1CargoesSuppliesGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Сгенерировать этикетки для транспортных грузомест по идентификатору поставки
+     * 生成出货标识符的运输货物位置标签
      *
      * POST /v1/cargoes/label/transport-by-order/create
      */
     Cargoesv1CargoesLabelTransportByOrderCreateResponse cargoesLabelTransportByOrderCreate(Cargoesv1CargoesLabelTransportByOrderCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус генерации этикеток для транспортных грузомеcт по идентификатору поставки
+     * 获得交付标识符的交通货物标签生成状态
      *
      * POST /v1/cargoes/label/transport-by-order/status
      */
     Cargoesv1CargoesLabelTransportByOrderStatusResponse cargoesLabelTransportByOrderStatus(Cargoesv1CargoesLabelTransportByOrderStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Сгенерировать этикетки транспортных грузомест по идентификатору грузоместа
+     * 根据货物位置标识符生成运输货物位置标签
      *
      * POST /v1/cargoes/label/transport/create
      */
     Cargoesv1CargoesLabelTransportCreateResponse cargoesLabelTransportCreate(Cargoesv1CargoesLabelTransportCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус генерации этикеток транспортных грузомест по идентификатору грузоместа
+     * 获得货物位置标识符的运输货物位置标签生成状态
      *
      * POST /v1/cargoes/label/transport/status
      */

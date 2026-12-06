@@ -15,7 +15,7 @@ import java.io.IOException;
 public interface FBOWarehouseApi {
 
     /**
-     * Получить список складов Ozon
+     * 获取Ozon库存列表
      *
      * POST /v1/warehouse/ozon/list
      */

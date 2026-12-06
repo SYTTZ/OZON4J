@@ -19,21 +19,21 @@ import java.io.IOException;
 public interface OrderDropOffFBPApi {
 
     /**
-     * Отменить поставку drop-off
+     * 取消下载
      *
      * POST /v1/fbp/order/drop-off/cancel
      */
     V1FbpOrderDropOffCancelResponse fbpOrderDropOffCancel(V1FbpOrderDropOffCancelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отредактировать информацию о поставке на drop-off пункт
+     * 转换到下降点的输送信息
      *
      * POST /v1/fbp/order/drop-off/dlv/edit
      */
     V1FbpOrderDropOffDlvEditResponse fbpOrderDropOffDlvEdit(V1FbpOrderDropOffDlvEditRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить график работы drop-off пункта
+     * 获取一个点的下降工作时间表
      *
      * POST /v1/fbp/order/drop-off/timetable
      */

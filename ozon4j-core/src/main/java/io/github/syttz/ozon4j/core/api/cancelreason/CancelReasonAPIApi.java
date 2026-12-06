@@ -18,21 +18,21 @@ import java.io.IOException;
 public interface CancelReasonAPIApi {
 
     /**
-     * Причины отмены отправлений
+     * 取消发送的原因
      *
      * POST /v1/cancel-reason/list
      */
     V1CancelReasonListResponse cancelReasonList() throws OzonErrorException, IOException;
 
     /**
-     * Причины отмены заказа
+     * 订单取消的原因
      *
      * POST /v1/cancel-reason/list-by-order
      */
     V1CancelReasonListByOrderResponse cancelReasonListByOrder(V1CancelReasonListByOrderRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Причины отмены отправления
+     * 取消发送的原因
      *
      * POST /v1/cancel-reason/list-by-posting
      */

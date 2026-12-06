@@ -18,28 +18,28 @@ import java.io.IOException;
 public interface ReturnsAPIApi {
 
     /**
-     * Информация о возвратах FBO и FBS
+     * 关于FBO和FBS回报的信息
      *
      * POST /v1/returns/list
      */
     V1GetReturnsListResponse returnsList(V1GetReturnsListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить историю изменений автоутилизации
+     * 获取自动利用变更历史
      *
      * POST /v1/returns/settings/utilization/history
      */
     V1ReturnsSettingsUtilizationHistoryResponse utilizationHistory() throws OzonErrorException, IOException;
 
     /**
-     * Получить настройки автоутилизации
+     * 获取自动使用设置
      *
      * POST /v1/returns/settings/utilization/info
      */
     V1ReturnsSettingsUtilizationInfoResponse utilizationInfo() throws OzonErrorException, IOException;
 
     /**
-     * Обновить настройки автоутилизации
+     * 更新自动使用设置
      *
      * POST /v1/returns/settings/utilization/update
      *

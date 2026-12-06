@@ -19,21 +19,21 @@ import java.io.IOException;
 public interface AnalyticsAPIApi {
 
     /**
-     * Отчёт по остаткам и товарам
+     * 剩余和商品报表
      *
      * POST /v2/analytics/stock_on_warehouses
      */
     AnalyticsStockOnWarehouseResponse analyticsGetStockOnWarehousesV2(AnalyticsStockOnWarehouseRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Оборачиваемость товара
+     * 商品的收获性
      *
      * POST /v1/analytics/turnover/stocks
      */
     V1AnalyticsTurnoverStocksResponse stocksTurnover(V1AnalyticsTurnoverStocksRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить аналитику по остаткам
+     * 获取剩余分析
      *
      * POST /v1/analytics/stocks
      */

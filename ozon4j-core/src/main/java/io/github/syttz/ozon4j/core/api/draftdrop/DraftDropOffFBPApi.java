@@ -29,56 +29,56 @@ import java.io.IOException;
 public interface DraftDropOffFBPApi {
 
     /**
-     * Создать черновик для доставки в drop-off пункт
+     * 创建一个图案,送到下降点
      *
      * POST /v1/fbp/draft/drop-off/create
      */
     V1FbpDraftDropOffCreateResponse fbpDraftDropOffCreate(V1FbpDraftDropOffCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить черновик для доставки в drop-off пункт
+     * 删除到达下降点的图案
      *
      * POST /v1/fbp/draft/drop-off/delete
      */
     V1FbpDraftDropOffDeleteResponse fbpDraftDropOffDelete(V1FbpDraftDropOffDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отредактировать детали доставки для drop-off черновика
+     * 删除输送细节,以下载图
      *
      * POST /v1/fbp/draft/drop-off/dlv/edit
      */
     V1FbpDraftDropOffDlvEditResponse fbpDraftDropOffDlvEdit(V1FbpDraftDropOffDlvEditRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Перевести черновик в действующую поставку
+     * 将图案转换为现行供应
      *
      * POST /v1/fbp/draft/drop-off/registrate
      */
     V1FbpDraftDropOffRegistrateResponse fbpDraftDropOffRegistrate(V1FbpDraftDropOffRegistrateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список провинций
+     * 获取省份名单
      *
      * POST /v1/fbp/draft/drop-off/province/list
      */
     V1FbpDraftDropOffProvinceListResponse fbpDraftDropOffProvinceList(V1FbpDraftDropOffProvinceListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список drop-off пунктов в провинции
+     * 获取省份的停机点列表
      *
      * POST /v1/fbp/draft/drop-off/point/list
      */
     V1FbpDraftDropOffPointListResponse fbpDraftDropOffPointList(V1FbpDraftDropOffPointListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить расписание работы drop-off пункта
+     * 获取点的工作日程
      *
      * POST /v1/fbp/draft/drop-off/point/timetable
      */
     V1FbpDraftDropOffPointTimetableResponse fbpDraftDropOffPointTimetable(V1FbpDraftDropOffPointTimetableRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Проверить список товаров, которые склад партнёра может принять
+     * 查看合伙人仓库可以接受的商品列表
      *
      * POST /v1/fbp/draft/drop-off/product/validate
      */

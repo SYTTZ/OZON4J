@@ -23,21 +23,21 @@ import java.io.IOException;
 public interface PolygonAPIApi {
 
     /**
-     * Создайте полигон доставки
+     * 建立一个送货场
      *
      * POST /v1/polygon/create
      */
     Polygonv1PolygonCreateResponse createPolygon(Polygonv1PolygonCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Свяжите метод доставки с полигоном доставки
+     * 联系送货方式与送货场
      *
      * POST /v1/polygon/bind
      */
     Polygonv1Empty bindPolygon(Polygonv1PolygonBindRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Связать метод доставки с полигоном
+     * 将运输方式与试验场联系起来
      *
      * POST /v2/polygon/bind
      *
@@ -46,7 +46,7 @@ public interface PolygonAPIApi {
     OzonHttpClient.Empty polygonBind(V2PolygonBindRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить полигон из области доставки
+     * 从运输区删除试验场
      *
      * POST /v1/polygon/delete
      *
@@ -55,14 +55,14 @@ public interface PolygonAPIApi {
     OzonHttpClient.Empty polygonDelete(V1PolygonDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список установленных полигонов на метод доставки
+     * 获取出货方式的已设置的试验场名单
      *
      * POST /v1/polygon/list
      */
     V1PolygonListResponse polygonList(V1PolygonListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить координаты полигона доставки
+     * 更新送货场的坐标
      *
      * POST /v1/polygon/time/coordinates/update
      *
@@ -71,7 +71,7 @@ public interface PolygonAPIApi {
     OzonHttpClient.Empty polygonTimeCoordinatesUpdate(V1PolygonTimeCoordinatesUpdateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Установить новое время доставки в полигоне
+     * 设定新时间在试验室送货
      *
      * POST /v1/polygon/time/set
      *

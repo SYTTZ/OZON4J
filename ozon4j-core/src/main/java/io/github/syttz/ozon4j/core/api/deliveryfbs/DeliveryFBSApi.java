@@ -64,70 +64,70 @@ import java.io.IOException;
 public interface DeliveryFBSApi {
 
     /**
-     * Создание отгрузки
+     * 创建出货
      *
      * POST /v1/carriage/create
      */
     V1CarriageCreateResponse carriageCreate(V1CarriageCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Подтверждение отгрузки
+     * 确认发货
      *
      * POST /v1/carriage/approve
      */
     V1CarriageApproveResponse carriageApprove(V1CarriageApproveRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменение состава отгрузки
+     * 转载组件的变化
      *
      * POST /v1/carriage/set-postings
      */
     V1SetPostingsResponse setPostings(V1SetPostingsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удаление отгрузки
+     * 删除发货
      *
      * POST /v1/carriage/cancel
      */
     V1CarriageCancelResponse carriageCancel(V1CarriageCancelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список методов доставки и отгрузок
+     * 送货和发货方式列表
      *
      * POST /v1/carriage/delivery/list
      */
     V1CarriageDeliveryListResponse carriageDeliveryList(V1CarriageDeliveryListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список методов доставки и отгрузок
+     * 送货和发货方式列表
      *
      * POST /v2/carriage/delivery/list
      */
     V2CarriageDeliveryListV2Response carriageDeliveryListV2(V2CarriageDeliveryListV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Подтвердить отгрузку и создать документы
+     * 确认发货和创建文件
      *
      * POST /v2/posting/fbs/act/create
      */
     PostingPostingFBSActCreateResponse postingFBSActCreate(PostingPostingFBSActCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список доступных перевозок
+     * 可用的运输列表
      *
      * POST /v1/posting/carriage-available/list
      */
     Postingv1GetCarriageAvailableListResponse getCarriageAvailableList(Postingv1GetCarriageAvailableListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Информация о перевозке
+     * 运输的信息
      *
      * POST /v1/carriage/get
      */
     CarriageCarriageGetResponse carriageGet(CarriageCarriageGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Добавить или обновить контактные данные продавца для курьера
+     * 添加或更新卖家的邮寄联系方式
      *
      * POST /v1/carriage/courier-contact/set
      *
@@ -136,141 +136,133 @@ public interface DeliveryFBSApi {
     OzonHttpClient.Empty carriageCourierContactSet(V1CarriageCourierContactSetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить контактные данные продавца для курьера
+     * 获取卖家的联系方式
      *
      * POST /v1/carriage/courier-contact/get
      */
     V1CarriageCourierContactGetResponse carriageCourierContactGet(V1CarriageCourierContactGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Разделить заказ на отправления без сборки
+     * 单单分为没有装配的发货
      *
      * POST /v1/posting/fbs/split
      */
     V1PostingFbsSplitResponse fbsSplit() throws OzonErrorException, IOException;
 
     /**
-     * Список отправлений в акте
+     * 文件中的发送列表
      *
      * POST /v2/posting/fbs/act/get-postings
      */
     V2PostingFBSActGetPostingsResponse actPostingList(V2PostingFBSActGetPostingsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Этикетки для грузового места
+     * 货物位置的标签
      *
      * POST /v2/posting/fbs/act/get-container-labels
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String postingFBSActGetContainerLabels(PostingPostingFBSActGetContainerLabelsRequest request) throws OzonErrorException, IOException;
+    byte[] postingFBSActGetContainerLabels(PostingPostingFBSActGetContainerLabelsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Штрихкод для отгрузки отправления
+     * 发送的行程码
      *
      * POST /v2/posting/fbs/act/get-barcode
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String postingFBSGetBarcode(V2PostingFBSGetBarcodeRequest request) throws OzonErrorException, IOException;
+    byte[] postingFBSGetBarcode(V2PostingFBSGetBarcodeRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Значение штрихкода для отгрузки отправления
+     * 发送的条码值
      *
      * POST /v2/posting/fbs/act/get-barcode/text
      */
     V2PostingFBSGetBarcodeTextResponse postingFBSGetBarcodeText(V2PostingFBSGetBarcodeRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Статус формирования накладной
+     * 按形成的状态
      *
      * POST /v2/posting/fbs/digital/act/check-status
      */
     V2PostingFBSDigitalActCheckStatusResponse postingFBSDigitalActCheckStatus(V2PostingFBSDigitalActCheckStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить PDF c документами
+     * 获取文件中的PDF
      *
      * POST /v2/posting/fbs/act/get-pdf
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String postingFBSGetAct(PostingPostingFBSGetActRequest request) throws OzonErrorException, IOException;
+    byte[] postingFBSGetAct(PostingPostingFBSGetActRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить акт о расхождениях по отгрузке FBS
+     * 获得FBS发货差异的证明
      *
      * POST /v1/carriage/act-discrepancy/pdf
      */
     V1CarriageActDiscrepancyPDFResponse carriageActDiscrepancyPDF(V1CarriageActDiscrepancyPDFRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список актов по отгрузкам
+     * 发货行为列表
      *
      * POST /v2/posting/fbs/act/list
      */
     V2PostingFBSActListResponse fbsActList(V2PostingFBSActListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить лист отгрузки по перевозке
+     * 获取运输的发货单
      *
      * POST /v2/posting/fbs/digital/act/get-pdf
-     *
-     * 二进制响应（如 PDF/PNG），以 Base64 文本返回。
      */
-    String postingFBSGetDigitalAct(V2PostingFBSGetDigitalActRequest request) throws OzonErrorException, IOException;
+    byte[] postingFBSGetDigitalAct(V2PostingFBSGetDigitalActRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Статус отгрузки и документов
+     * 发货的状态和文件
      *
      * POST /v2/posting/fbs/act/check-status
      */
     PostingPostingFBSActCheckStatusResponse postingFBSActCheckStatus(PostingPostingFBSActCheckStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Разделить отправление с прослеживаемыми товарами
+     * 分开可追踪的货物
      *
      * POST /v1/posting/fbs/traceable/split
      */
     V1PostingFbsTraceableSplitResponse postingFbsTraceableSplit(V1PostingFbsTraceableSplitRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список незаполненных атрибутов для прослеживаемых товаров
+     * 获取跟踪商品未填写的属性列表
      *
      * POST /v1/posting/fbs/product/traceable/attribute
      */
     V1PostingFbsProductTraceableAttributeResponse postingFbsProductTraceableAttribute(V1PostingFbsProductTraceableAttributeRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус проверки электронной ТТН на прослеживаемой перевозке FBS
+     * 在FBS追踪的运输中获得电子TTN检查状态
      *
      * POST /v1/carriage/ettn/status
      */
     V1CarriageEttnStatusResponse carriageEttnStatus(V1CarriageEttnStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список отправлений в отгрузке
+     * 获取发货列表
      *
      * POST /v1/assembly/carriage/posting/list
      */
     V1AssemblyCarriagePostingListResponse assemblyCarriagePostingList(V1AssemblyCarriagePostingListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список товаров в отгрузке
+     * 获取出货物清单
      *
      * POST /v1/assembly/carriage/product/list
      */
     V1AssemblyCarriageProductListResponse assemblyCarriageProductList(V1AssemblyCarriageProductListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список отправлений
+     * 获取发送列表
      *
      * POST /v1/assembly/fbs/posting/list
      */
     V1AssemblyFbsPostingListResponse assemblyFbsPostingList(V1AssemblyFbsPostingListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список товаров в отправлениях
+     * 获取出货物清单
      *
      * POST /v1/assembly/fbs/product/list
      */

@@ -19,21 +19,21 @@ import java.io.IOException;
 public interface ChatAPIApi {
 
     /**
-     * Отправить файл
+     * 发送文件
      *
      * POST /v1/chat/send/file
      */
     ChatChatSendFileResponse chatSendFile(ChatChatSendFileRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список чатов
+     * 聊天列表
      *
      * POST /v3/chat/list
      */
     V3ChatListResponse chatListV3(V3ChatList request) throws OzonErrorException, IOException;
 
     /**
-     * История чата
+     * 聊天的历史
      *
      * POST /v3/chat/history
      */

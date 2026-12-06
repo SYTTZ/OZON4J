@@ -42,112 +42,112 @@ import java.io.IOException;
 public interface FBOApi {
 
     /**
-     * Список отправлений
+     * 发送列表
      *
      * POST /v2/posting/fbo/list
      */
     V2FboPostingListResponse getFboPostingList(PostingGetFboPostingListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список отправлений
+     * 获取发送列表
      *
      * POST /v3/posting/fbo/list
      */
     Postingv3PostingFboListResponse postingFboList(Postingv3PostingFboListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Информация об отправлении
+     * 发送信息
      *
      * POST /v2/posting/fbo/get
      */
     V2FboPostingResponse getFboPosting(PostingGetFboPostingRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Причины отмены отправлений по схеме FBO
+     * 根据FBO方案取消发送的原因
      *
      * POST /v1/posting/fbo/cancel-reason/list
      */
     V1CancelReasonListResponseFbo getPostingFboCancelReasonList() throws OzonErrorException, IOException;
 
     /**
-     * Количество заявок по статусам
+     * 身份申请数量
      *
      * POST /v1/supply-order/status/counter
      */
     V1SupplyOrderStatusCounterResponse supplyOrderStatusCounter() throws OzonErrorException, IOException;
 
     /**
-     * Состав поставки или заявки на поставку
+     * 供应或供应申请的组成
      *
      * POST /v1/supply-order/bundle
      */
     V1GetSupplyOrderBundleResponse supplyOrderBundle(V1GetSupplyOrderBundleRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список заявок на поставку на склад Ozon
+     * 送到Ozon仓库的申请列表
      *
      * POST /v3/supply-order/list
      */
     V3SupplyOrderListResponse supplyOrderList(V3SupplyOrderListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Информация о заявке на поставку
+     * 关于供应申请的信息
      *
      * POST /v3/supply-order/get
      */
     V3SupplyOrderGetResponse supplyOrderGet(V3SupplyOrderGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Интервалы поставки
+     * 交付间隔
      *
      * POST /v1/supply-order/timeslot/get
      */
     V1GetSupplyOrderTimeslotsResponse getSupplyOrderTimeslots(V1GetSupplyOrderTimeslotsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список доступных интервалов поставки
+     * 获取可用的交付间隔列表
      *
      * POST /v2/supply-order/timeslot/list
      */
     Supplyorderv2SupplyOrderTimeslotListResponse supplyOrderTimeslotList(Supplyorderv2SupplyOrderTimeslotListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить интервал поставки
+     * 更新输送间隔
      *
      * POST /v1/supply-order/timeslot/update
      */
     V1UpdateSupplyOrderTimeslotResponse updateSupplyOrderTimeslot(V1UpdateSupplyOrderTimeslotRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Статус интервала поставки
+     * 供应间隔状态
      *
      * POST /v1/supply-order/timeslot/status
      */
     V1GetSupplyOrderTimeslotStatusResponse getSupplyOrderTimeslotStatus(V1GetSupplyOrderTimeslotStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Указать данные о водителе и автомобиле
+     * 显示车手和车辆的数据
      *
      * POST /v1/supply-order/pass/create
      */
     V1SupplyOrderPassCreateResponse supplyOrderPassCreate(V1SupplyOrderPassCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Статус ввода данных о водителе и автомобиле
+     * 输入关于司机和汽车的数据状态
      *
      * POST /v1/supply-order/pass/status
      */
     V1SupplyOrderPassStatusResponse supplyOrderPassStatus(V1SupplyOrderPassStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить подробную информацию о заявке на поставку
+     * 获取有关供应申请的详细信息
      *
      * POST /v1/supply-order/details
      */
     V1SupplyOrderDetailsResponse supplyOrderDetails(V1SupplyOrderDetailsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Загруженность складов Ozon
+     * 臭氧库的装载量
      *
      * GET /v1/supplier/available_warehouses
      */

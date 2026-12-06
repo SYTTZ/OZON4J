@@ -212,7 +212,8 @@ public final class ClientRenderer {
         RawSchema ok = op.responses.get("200");
         String responseType;
         if (op.binaryResponse) {
-            responseType = "String";
+            // 直接返回原始字节（PDF/PNG），不做 Base64 转换，避免 33% 膨胀和二次解码
+            responseType = "byte[]";
         } else if (ok == null || ok.isRef() == false && ok.properties.isEmpty()) {
             responseType = "OzonHttpClient.Empty";
         } else if (ok.isRef()) {
@@ -227,6 +228,11 @@ public final class ClientRenderer {
         // 请求
         RawSchema body = op.requestBody;
         if (op.requestMediaType != null && !op.requestMediaType.contains("json")) {
+            // multipart/form-data：由 MultipartBody 承载，使用者自己组装文件与文本分片
+            if (op.requestMediaType.contains("multipart")) {
+                return new Signature(responseType,
+                        "io.github.syttz.ozon4j.core.http.MultipartBody", true, false);
+            }
             return new Signature(responseType, null, false, true);
         }
         if (body == null) {
@@ -310,7 +316,11 @@ public final class ClientRenderer {
         List<String> lines = new ArrayList<>();
         lines.add(op.method + " " + op.path);
         if (op.requestMediaType != null && !op.requestMediaType.contains("json")) {
-            lines.add("注意：该接口请求体是 " + op.requestMediaType + "，本 SDK 暂不支持，调用固定返回失败。请用通用兜底自行组装。");
+            if (op.requestMediaType.contains("multipart")) {
+                lines.add("请求体是 multipart/form-data，用 {@code MultipartBody} 组装文件与文本分片。");
+            } else {
+                lines.add("注意：该接口请求体是 " + op.requestMediaType + "，本 SDK 暂不支持，调用固定返回失败。请用通用兜底自行组装。");
+            }
         }
         lines.addAll(sig.requestType() != null && sig.requestType().contains("<Map")
                 ? List.of("请求体在文档中是内联对象（未在 components 中声明），以 Map 传入。") : List.of());

@@ -15,14 +15,14 @@ import java.io.IOException;
 public interface CancellationAPIApi {
 
     /**
-     * Получить список заявок на отмену rFBS
+     * 获取取取消rFBS申请列表
      *
      * POST /v2/conditional-cancellation/list
      */
     V2GetConditionalCancellationListV2Response getConditionalCancellationListV2(V2GetConditionalCancellationListV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Подтвердить заявку на отмену rFBS
+     * 确认取消rFBS的申请
      *
      * POST /v2/conditional-cancellation/approve
      *
@@ -31,7 +31,7 @@ public interface CancellationAPIApi {
     OzonHttpClient.Empty conditionalCancellationApproveV2() throws OzonErrorException, IOException;
 
     /**
-     * Отклонить заявку на отмену rFBS
+     * 拒绝取消 rFBS的申请
      *
      * POST /v2/conditional-cancellation/reject
      *

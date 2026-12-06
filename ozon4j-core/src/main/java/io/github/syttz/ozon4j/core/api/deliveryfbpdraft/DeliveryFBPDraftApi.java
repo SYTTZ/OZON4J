@@ -18,21 +18,21 @@ import java.io.IOException;
 public interface DeliveryFBPDraftApi {
 
     /**
-     * Получить список партнёрских складов
+     * 获取合作仓库的列表
      *
      * POST /v1/fbp/warehouse/list
      */
     V1FbpWarehouseListResponse fbpWarehouseList() throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о черновике поставки
+     * 获取有关供应的图案信息
      *
      * POST /v1/fbp/draft/get
      */
     V1FbpDraftGetResponse fbpDraftGet(V1FbpDraftGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список черновиков поставки
+     * 供应图表
      *
      * POST /v1/fbp/draft/list
      */

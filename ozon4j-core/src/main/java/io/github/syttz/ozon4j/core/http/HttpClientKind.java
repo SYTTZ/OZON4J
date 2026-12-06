@@ -1,7 +1,11 @@
 package io.github.syttz.ozon4j.core.http;
 
 /**
- * HTTP 实现类型，与 WxJava 的 {@code HttpClientType} 一一对应。
+ * HTTP 实现类型，与 WxJava 的 {@code HttpClientType} 对应。
+ *
+ * <p>差异：WxJava 同时提供 {@code APACHE_HTTP}（HC4）与 {@code HTTP_COMPONENTS}（HC5），
+ * 是因为它需要照顾 2016 年以来的存量用户。ozon4j 是新项目（JDK 17+），
+ * 没有存量包袱，因此只保留 HC5，避免同时维护两套 Apache 实现。</p>
  *
  * <pre>
  * new OzonClientImpl(OzonClientConfig.builder()
@@ -20,9 +24,6 @@ public enum HttpClientKind {
 
     /** Jodd Http（对应 WxJava 的 {@code JODD_HTTP}）：轻量，需引入 {@code org.jodd:jodd-http}。 */
     JODD_HTTP,
-
-    /** Apache HttpClient 4.x（对应 WxJava 的 {@code APACHE_HTTP}）：需引入 {@code org.apache.httpcomponents:httpclient}。 */
-    APACHE_HTTP,
 
     /** OkHttp 4（对应 WxJava 的 {@code OK_HTTP}）：需引入 {@code com.squareup.okhttp3:okhttp}。 */
     OK_HTTP,

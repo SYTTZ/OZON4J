@@ -21,28 +21,28 @@ import java.io.IOException;
 public interface SupplyOrderAPIApi {
 
     /**
-     * Получить информацию об акте
+     * 获取有关文件的信息
      *
      * POST /v1/supply-order/act/summary/get
      */
     Supplyorderv1SupplyOrderActSummaryGetResponse supplyOrderActSummaryGet(Supplyorderv1SupplyOrderActSummaryGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о товарах в акте
+     * 在文件中获取有关商品的信息
      *
      * POST /v1/supply-order/act/product/get
      */
     Supplyorderv1SupplyOrderActProductGetResponse supplyOrderActProductGet(Supplyorderv1SupplyOrderActProductGetRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Согласовать акт
+     * 同意一个行为
      *
      * POST /v1/supply-order/act/accept
      */
     Supplyorderv1SupplyOrderActAcceptResponse supplyOrderActAccept(Supplyorderv1SupplyOrderActAcceptRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус согласования акта
+     * 获得协议状态
      *
      * POST /v1/supply-order/act/accept/status
      */

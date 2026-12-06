@@ -36,56 +36,56 @@ import java.io.IOException;
 public interface PricesStocksAPIApi {
 
     /**
-     * Обновить количество товаров на складах
+     * 更新仓库中的商品数量
      *
      * POST /v2/products/stocks
      */
     Productv2ProductsStocksResponse productsStocksV2(Productv2ProductsStocksRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Информация о количестве товаров
+     * 关于货物数量的信息
      *
      * POST /v4/product/info/stocks
      */
     V4GetProductInfoStocksResponse getProductInfoStocks(V4GetProductInfoStocksRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию об остатках на складах FBO
+     * 获取FBO仓库剩余信息
      *
      * POST /v1/product/info/stocks-by-warehouse/fbo
      */
     Productv1GetProductInfoStocksByWarehouseFboResponse getProductInfoStocksByWarehouseFbo(Productv1GetProductInfoStocksByWarehouseFboRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию по остаткам на складе FBS и rFBS
+     * 获取FBS和rFBS仓库剩余信息
      *
      * POST /v1/product/info/warehouse/stocks
      */
     V1ProductInfoWarehouseStocksResponse productInfoWarehouseStocks(V1ProductInfoWarehouseStocksRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Информация об остатках на складах продавца (FBS и rFBS)
+     * 卖家仓库剩余的信息 (FBS和rFBS)
      *
      * POST /v1/product/info/stocks-by-warehouse/fbs
      */
     Productsv1GetProductInfoStocksByWarehouseFbsResponse productStocksByWarehouseFbs(Productsv1GetProductInfoStocksByWarehouseFbsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию об остатках на складах продавца
+     * 获取卖家仓库剩余的信息
      *
      * POST /v2/product/info/stocks-by-warehouse/fbs
      */
     V2GetProductInfoStocksByWarehouseFbsResponseV2 getProductInfoStocksByWarehouseFbsV2(V2GetProductInfoStocksByWarehouseFbsRequestV2 request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить цену
+     * 更新价格
      *
      * POST /v1/product/import/prices
      */
     ProductImportProductsPricesResponse importProductsPrices(ProductImportProductsPricesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновление таймера актуальности минимальной цены
+     * 最低价格的相关性计时器更新
      *
      * POST /v1/product/action/timer/update
      *
@@ -94,28 +94,28 @@ public interface PricesStocksAPIApi {
     OzonHttpClient.Empty actionTimerUpdate(V1ProductActionTimerUpdateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус установленного таймера
+     * 获得已设置的计时器状态
      *
      * POST /v1/product/action/timer/status
      */
     V1ProductActionTimerStatusResponse actionTimerStatus(V1ProductActionTimerStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о цене товара
+     * 获取商品价格信息
      *
      * POST /v5/product/info/prices
      */
     Productv5GetProductInfoPricesV5Response getProductInfoPrices(Productv5GetProductInfoPricesV5Request request) throws OzonErrorException, IOException;
 
     /**
-     * Узнать информацию об уценке и основном товаре по SKU уценённого товара
+     * 了解价格估值和价格估值商品的 SKU 基本商品信息
      *
      * POST /v1/product/info/discounted
      */
     V1GetProductInfoDiscountedResponse getProductInfoDiscounted(V1GetProductInfoDiscountedRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Установить скидку на уценённый товар
+     * 设定价格价格的商品的折扣
      *
      * POST /v1/product/update/discount
      */

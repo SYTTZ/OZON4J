@@ -33,70 +33,70 @@ import java.io.IOException;
 public interface DraftDirectFBPApi {
 
     /**
-     * Создать черновик с доставкой силами продавца
+     * 通过卖家的力量制作图案
      *
      * POST /v1/fbp/draft/direct/seller-dlv/create
      */
     V1FbpDraftDirectSellerDlvCreateResponse fbpDraftDirectSellerDlvCreate(V1FbpDraftDirectSellerDlvCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить информацию о доставке силами продавца в черновике
+     * 更新图中卖家的力量送货信息
      *
      * POST /v1/fbp/draft/direct/seller-dlv/edit
      */
     V1FbpDraftDirectSellerDlvEditResponse fbpDraftDirectSellerDlvEdit(V1FbpDraftDirectSellerDlvEditRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отредактировать таймслот в черновике
+     * 编辑时间表
      *
      * POST /v1/fbp/draft/direct/timeslot/edit
      */
     V1FbpDraftDirectTimeslotEditResponse fbpDraftDirectTimeslotEdit(V1FbpDraftDirectTimeslotEditRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список таймслотов для прямой поставки
+     * 获取时间段列表
      *
      * POST /v1/fbp/draft/direct/timeslot/get
      */
     V1FbpDraftDirectGetTimeslotResponse fbpDraftDirectGetTimeslot(V1FbpDraftDirectGetTimeslotRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать черновик заявки на поставку без указания способа доставки
+     * 没有说明出货方式的交付申请草案
      *
      * POST /v1/fbp/draft/direct/create
      */
     V1FbpDraftDirectCreateResponse fbpDraftDirectCreate(V1FbpDraftDirectCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить черновик заявки на поставку
+     * 删除出货申请的图案
      *
      * POST /v1/fbp/draft/direct/delete
      */
     V1FbpDraftDirectDeleteResponse fbpDraftDirectDelete(V1FbpDraftDirectDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Проверить список товаров для склада партнёра
+     * 查看合作伙伴仓库的商品列表
      *
      * POST /v1/fbp/draft/direct/product/validate
      */
     V1FbpDraftDirectProductValidateResponse fbpDraftDirectProductValidate(V1FbpDraftDirectProductValidateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Перевести черновик в действующую поставку
+     * 将图案转换为现行供应
      *
      * POST /v1/fbp/draft/direct/registrate
      */
     V1FbpDraftDirectRegistrateResponse fbpDraftDirectRegistrate(V1FbpDraftDirectRegistrateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать черновик заявки на доставку сторонней транспортной компанией
+     * 制订第三方交通公司交付的申请草案
      *
      * POST /v1/fbp/draft/direct/tpl-dlv/create
      */
     V1FbpDraftDirectTplDlvCreateResponse fbpDraftDirectTplDlvCreate(V1FbpDraftDirectTplDlvCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Редактировать черновик поставки со способом доставки сторонней транспортной компанией
+     * 编辑出货的样本,以外部运输公司的出货方式
      *
      * POST /v1/fbp/draft/direct/tpl-dlv/edit
      */

@@ -23,35 +23,35 @@ import java.io.IOException;
 public interface DraftPickupFBPApi {
 
     /**
-     * Создать черновик заявки на pick-up поставку
+     * 制作取货申请的图案
      *
      * POST /v1/fbp/draft/pick-up/create
      */
     V1FbpDraftPickupCreateResponse fbpDraftPickupCreate(V1FbpDraftPickupCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отменить черновик заявки на pick-up поставку
+     * 取消取货申请的图案
      *
      * POST /v1/fbp/draft/pick-up/delete
      */
     V1FbpDraftPickUpDeleteResponse fbpDraftPickUpDelete(V1FbpDraftPickUpDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить черновик заявки на pick-up поставку
+     * 改变接送申请的图案
      *
      * POST /v1/fbp/draft/pick-up/dlv/edit
      */
     V1FbpDraftPickupDlvEditResponse fbpDraftPickupDlvEdit(V1FbpDraftPickupDlvEditRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Провалидировать список товаров для pick-up поставки
+     * 验证供应接货物清单
      *
      * POST /v1/fbp/draft/pick-up/product/validate
      */
     V1FbpDraftPickUpProductValidateResponse fbpDraftPickUpProductValidate(V1FbpDraftPickUpProductValidateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Перевести черновик в действующую поставку
+     * 将图案转换为现行供应
      *
      * POST /v1/fbp/draft/pick-up/registrate
      */

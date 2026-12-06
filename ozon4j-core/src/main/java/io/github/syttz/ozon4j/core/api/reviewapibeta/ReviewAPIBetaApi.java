@@ -29,56 +29,56 @@ import java.io.IOException;
 public interface ReviewAPIBetaApi {
 
     /**
-     * Запустить запланированный сбор отзывов
+     * 启动计划的回复收集
      *
      * POST /v1/review/first-reviews-collection/planned-product/activate
      */
     Reviewv1ReviewFirstReviewsCollectionPlannedProductActivateResponse reviewFirstReviewsCollectionPlannedProductActivate(Reviewv1ReviewFirstReviewsCollectionPlannedProductActivateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Добавить товары в сбор отзывов
+     * 添加商品到回复集中
      *
      * POST /v1/review/first-reviews-collection/product/add
      */
     Reviewv1ReviewFirstReviewsCollectionProductAddResponse reviewFirstReviewsCollectionProductAdd(Reviewv1ReviewFirstReviewsCollectionProductAddRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить товары из сбора отзывов
+     * 从回顾集中删除
      *
      * POST /v1/review/first-reviews-collection/product/delete
      */
     Reviewv1ReviewFirstReviewsCollectionProductDeleteResponse reviewFirstReviewsCollectionProductDelete(Reviewv1ReviewFirstReviewsCollectionProductDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список товаров, которые участвуют в сборе отзывов
+     * 获取参与回复收集的商品列表
      *
      * POST /v1/review/first-reviews-collection/product/list
      */
     Reviewv1ReviewFirstReviewsCollectionProductListResponse reviewFirstReviewsCollectionProductList(Reviewv1ReviewFirstReviewsCollectionProductListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о товарах в сборе отзывов
+     * 在回顾收集中获取有关商品的信息
      *
      * POST /v1/review/first-reviews-collection/product/list-detailed
      */
     Reviewv1ReviewFirstReviewsCollectionProductListDetailedResponse reviewFirstReviewsCollectionProductListDetailed(Reviewv1ReviewFirstReviewsCollectionProductListDetailedRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Повторить сбор отзывов
+     * 复制回复收集
      *
      * POST /v1/review/first-reviews-collection/product/repeat
      */
     Reviewv1ReviewFirstReviewsCollectionProductRepeatResponse reviewFirstReviewsCollectionProductRepeat(Reviewv1ReviewFirstReviewsCollectionProductRepeatRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Остановить или продолжить сбор отзывов
+     * 停止或继续收集反
      *
      * POST /v1/review/first-reviews-collection/product/toggle
      */
     Reviewv1ReviewFirstReviewsCollectionProductToggleResponse reviewFirstReviewsCollectionProductToggle(Reviewv1ReviewFirstReviewsCollectionProductToggleRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить цель по отзывам
+     * 改变评论的目标
      *
      * POST /v1/review/first-reviews-collection/product/update-target
      */

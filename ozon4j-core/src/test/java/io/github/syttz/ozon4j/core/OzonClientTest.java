@@ -20,6 +20,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import java.time.Duration;
 import java.util.Map;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -259,8 +260,9 @@ class OzonClientTest {
                 assertEquals(kind, executor.kind(), "实现类型应为 " + kind);
             }
         }
-        // JDK_HTTP + JODD_HTTP + APACHE_HTTP + OK_HTTP + HTTP_COMPONENTS
-        assertEquals(5, HttpClientKind.values().length);
+        // JDK_HTTP + JODD_HTTP + OK_HTTP + HTTP_COMPONENTS
+        // （不提供 APACHE_HTTP：HC4 已老旧，新项目无存量包袱，与 WxJava 的差异见 HttpClientKind 注释）
+        assertEquals(4, HttpClientKind.values().length);
     }
 
     @Test
@@ -270,5 +272,118 @@ class OzonClientTest {
         assertEquals(400, e.getHttpStatus());
         assertEquals(3, e.getCode());
         assertEquals(error, e.getError());
+    }
+
+    // ------------------------------------------------------------------ 二进制响应
+
+    /**
+     * Ozon 有 10 个接口直接返回 PDF/PNG 二进制流。
+     * 必须原样拿到字节，不能被字符串化（否则非 UTF-8 数据会损坏）。
+     */
+    @ParameterizedTest
+    @EnumSource(HttpClientKind.class)
+    void binaryResponseReturnsRawBytes(HttpClientKind kind) throws Exception {
+        // 含非 UTF-8 字节和 NUL 的"PDF"，字符串化必定损坏
+        byte[] pdf = new byte[] {'%', 'P', 'D', 'F', '-', '1', '.', '4', 0x00, (byte) 0xFF, (byte) 0xD8, 0x00, 0x7F};
+        server.enqueue(new MockResponse().setResponseCode(200)
+                .setHeader("Content-Type", "application/pdf")
+                .setBody(new okio.Buffer().write(pdf)));
+
+        try (var executor = io.github.syttz.ozon4j.core.http.OzonHttpClients.create(
+                OzonClientConfig.builder()
+                        .baseUrl(server.url("/").toString())
+                        .clientId("c").apiKey("k")
+                        .httpClientKind(kind).build())) {
+            byte[] actual = executor.post("/v2/posting/fbs/act/get-pdf", null, byte[].class);
+            assertArrayEquals(pdf, actual, "二进制字节必须原样返回，不能损坏");
+        }
+    }
+
+    @Test
+    void binaryContentTypeIsPreservedAsBytes() throws Exception {
+        // PNG 魔数 + 非 UTF-8 数据
+        byte[] png = new byte[] {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0x00, (byte) 0xC3, (byte) 0x28};
+        server.enqueue(new MockResponse().setResponseCode(200)
+                .setHeader("Content-Type", "image/png")
+                .setBody(new okio.Buffer().write(png)));
+
+        byte[] actual = client(HttpClientKind.JDK_HTTP, 0)
+                .post("/v2/posting/fbs/act/get-barcode", null, byte[].class);
+        assertArrayEquals(png, actual);
+    }
+
+    // ------------------------------------------------------------------ multipart 请求
+
+    /** multipart 请求要把文件字节原样发出，并带上正确的 boundary。 */
+    @ParameterizedTest
+    @EnumSource(HttpClientKind.class)
+    void multipartRequestIsSentCorrectly(HttpClientKind kind) throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(200).setBody("{}"));
+
+        byte[] pdf = new byte[] {'%', 'P', 'D', 'F', 0x00, (byte) 0xFF, 0x7F};
+        var form = io.github.syttz.ozon4j.core.http.MultipartBody.builder()
+                .text("name", "产品合格证")
+                .text("number", "CERT-001")
+                .file("files", "cert.pdf", pdf, "application/pdf")
+                .build();
+
+        try (var executor = io.github.syttz.ozon4j.core.http.OzonHttpClients.create(
+                OzonClientConfig.builder()
+                        .baseUrl(server.url("/").toString())
+                        .clientId("c").apiKey("k")
+                        .httpClientKind(kind).build())) {
+            executor.post("/v1/product/certificate/create", form);
+        }
+
+        RecordedRequest sent = server.takeRequest();
+        String contentType = sent.getHeader("Content-Type");
+        assertNotNull(contentType, "必须设置 Content-Type");
+        assertTrue(contentType.startsWith("multipart/form-data; boundary="), contentType);
+        String boundary = contentType.substring(contentType.indexOf("boundary=") + 9);
+        assertEquals(form.boundary(), boundary, "boundary 应与 MultipartBody 一致");
+
+        byte[] body = readAllBytes(sent);
+        String text = new String(body, java.nio.charset.StandardCharsets.ISO_8859_1);
+        assertTrue(text.contains("Content-Disposition: form-data; name=\"name\""), "应有文本分片 name");
+        assertTrue(text.contains("Content-Disposition: form-data; name=\"files\"; filename=\"cert.pdf\""),
+                "应有文件分片并带 filename");
+        assertTrue(text.contains("Content-Type: application/pdf"), "文件分片应有 Content-Type");
+        assertTrue(text.endsWith("--" + boundary + "--\r\n"), "应以结束 boundary 收尾");
+
+        // 文件字节必须原样出现（含 NUL 和非 UTF-8 字节）
+        assertTrue(indexOf(body, pdf) >= 0, "PDF 原始字节必须完整发送");
+    }
+
+    @Test
+    void multipartBodySerializesCorrectly() throws Exception {
+        byte[] content = new byte[] {1, 2, 0x00, (byte) 0xFF};
+        var form = io.github.syttz.ozon4j.core.http.MultipartBody.builder()
+                .text("k", "v")
+                .file("f", "a.png", content)
+                .build();
+        assertEquals("image/png", form.parts().get(1).contentType(), "按扩展名推断类型");
+
+        byte[] bytes = form.toByteArray();
+        assertTrue(indexOf(bytes, content) >= 0, "原始字节应出现在序列化结果中");
+        assertTrue(new String(bytes, java.nio.charset.StandardCharsets.ISO_8859_1)
+                .contains("boundary".replace("boundary", "name=\"k\"")));
+    }
+
+    private static byte[] readAllBytes(RecordedRequest request) throws Exception {
+        var in = request.getBody();
+        return in.readByteArray();
+    }
+
+    private static int indexOf(byte[] haystack, byte[] needle) {
+        outer:
+        for (int i = 0; i <= haystack.length - needle.length; i++) {
+            for (int j = 0; j < needle.length; j++) {
+                if (haystack[i + j] != needle[j]) {
+                    continue outer;
+                }
+            }
+            return i;
+        }
+        return -1;
     }
 }

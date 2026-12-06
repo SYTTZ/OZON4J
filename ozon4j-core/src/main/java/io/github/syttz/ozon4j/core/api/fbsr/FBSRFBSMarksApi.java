@@ -25,21 +25,21 @@ import java.io.IOException;
 public interface FBSRFBSMarksApi {
 
     /**
-     * Собрать заказ (версия 4)
+     * 收集订单 (4 版本)
      *
      * POST /v4/posting/fbs/ship
      */
     Fbsv4FbsPostingShipV4Response shipFbsPostingV4(Fbsv4FbsPostingShipV4Request request) throws OzonErrorException, IOException;
 
     /**
-     * Частичная сборка отправления (версия 4)
+     * 部分组装发送 (4 版本)
      *
      * POST /v4/posting/fbs/ship/package
      */
     V4FbsPostingShipPackageV4Response shipFbsPostingPackage(V4FbsPostingShipPackageV4Request request) throws OzonErrorException, IOException;
 
     /**
-     * Проверить и сохранить данные экземпляров
+     * 检查和保存这些副本的数据
      *
      * POST /v6/fbs/posting/product/exemplar/set
      *
@@ -48,28 +48,28 @@ public interface FBSRFBSMarksApi {
     OzonHttpClient.Empty fbsPostingProductExemplarSetV6(V6FbsPostingProductExemplarSetV6Request request) throws OzonErrorException, IOException;
 
     /**
-     * Получить данные созданных экземпляров
+     * 获取创建的副本数据
      *
      * POST /v6/fbs/posting/product/exemplar/create-or-get
      */
     V6FbsPostingProductExemplarCreateOrGetV6Response fbsPostingProductExemplarCreateOrGetV6(V6FbsPostingProductExemplarCreateOrGetV6Request request) throws OzonErrorException, IOException;
 
     /**
-     * Получить статус добавления экземпляров
+     * 获得添加副本的身份
      *
      * POST /v5/fbs/posting/product/exemplar/status
      */
     V5FbsPostingProductExemplarStatusV5Response fbsPostingProductExemplarStatusV5(V5FbsPostingProductExemplarStatusV5Request request) throws OzonErrorException, IOException;
 
     /**
-     * Валидация кодов маркировки
+     * 标记码的验证
      *
      * POST /v5/fbs/posting/product/exemplar/validate
      */
     V5FbsPostingProductExemplarValidateV5Response fbsPostingProductExemplarValidateV5(V5FbsPostingProductExemplarValidateV5Request request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить данные экземпляров
+     * 更新本数据
      *
      * POST /v1/fbs/posting/product/exemplar/update
      *

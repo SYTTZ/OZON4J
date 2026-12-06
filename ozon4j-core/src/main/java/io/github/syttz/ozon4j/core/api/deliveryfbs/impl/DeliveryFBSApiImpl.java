@@ -139,13 +139,13 @@ public class DeliveryFBSApiImpl implements DeliveryFBSApi {
     }
 
     @Override
-    public String postingFBSActGetContainerLabels(PostingPostingFBSActGetContainerLabelsRequest request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v2/posting/fbs/act/get-container-labels", request);
+    public byte[] postingFBSActGetContainerLabels(PostingPostingFBSActGetContainerLabelsRequest request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v2/posting/fbs/act/get-container-labels", request);
     }
 
     @Override
-    public String postingFBSGetBarcode(V2PostingFBSGetBarcodeRequest request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v2/posting/fbs/act/get-barcode", request);
+    public byte[] postingFBSGetBarcode(V2PostingFBSGetBarcodeRequest request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v2/posting/fbs/act/get-barcode", request);
     }
 
     @Override
@@ -159,8 +159,8 @@ public class DeliveryFBSApiImpl implements DeliveryFBSApi {
     }
 
     @Override
-    public String postingFBSGetAct(PostingPostingFBSGetActRequest request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v2/posting/fbs/act/get-pdf", request);
+    public byte[] postingFBSGetAct(PostingPostingFBSGetActRequest request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v2/posting/fbs/act/get-pdf", request);
     }
 
     @Override
@@ -174,8 +174,8 @@ public class DeliveryFBSApiImpl implements DeliveryFBSApi {
     }
 
     @Override
-    public String postingFBSGetDigitalAct(V2PostingFBSGetDigitalActRequest request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v2/posting/fbs/digital/act/get-pdf", request);
+    public byte[] postingFBSGetDigitalAct(V2PostingFBSGetDigitalActRequest request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v2/posting/fbs/digital/act/get-pdf", request);
     }
 
     @Override

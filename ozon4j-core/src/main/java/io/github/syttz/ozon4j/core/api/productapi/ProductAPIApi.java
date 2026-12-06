@@ -51,140 +51,140 @@ import java.io.IOException;
 public interface ProductAPIApi {
 
     /**
-     * Создать или обновить товар
+     * 创建或更新商品
      *
      * POST /v3/product/import
      */
     V3ImportProductsResponse importProductsV3(V3ImportProductsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Узнать статус добавления или обновления товара
+     * 了解添加或更新商品的状态
      *
      * POST /v1/product/import/info
      */
     ProductGetImportProductsInfoResponse getImportProductsInfo(ProductGetImportProductsInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать товар по SKU
+     * 根据 SKU 创建商品
      *
      * POST /v1/product/import-by-sku
      */
     ProductImportProductsBySKUResponse importProductsBySKU(ProductImportProductsBySKURequest request) throws OzonErrorException, IOException;
 
     /**
-     * Обновить характеристики товара
+     * 更新商品的特征
      *
      * POST /v1/product/attributes/update
      */
     V1ProductUpdateAttributesResponse productUpdateAttributes(V1ProductUpdateAttributesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Загрузить или обновить изображения товара
+     * 装载或更新商品图像
      *
      * POST /v1/product/pictures/import
      */
     Productv1ProductInfoPicturesResponse productImportPictures(Productv1ProductImportPicturesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Загрузить или обновить изображения товара
+     * 装载或更新商品图像
      *
      * POST /v2/product/pictures/import
      */
     Productv2ProductInfoPicturesV2Response productImportPicturesV2(Productv2ProductImportPicturesV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Список товаров
+     * 商品列表
      *
      * POST /v3/product/list
      */
     Productv3GetProductListResponse getProductList(Productv3GetProductListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить контент-рейтинг товаров по SKU
+     * 获取商品内容评级
      *
      * POST /v1/product/rating-by-sku
      */
     V1GetProductRatingBySkuResponse getProductRatingBySku(V1GetProductRatingBySkuRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о товарах по идентификаторам
+     * 获取标识符的商品信息
      *
      * POST /v3/product/info/list
      */
     V3GetProductInfoListResponse getProductInfoList(V3GetProductInfoListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить описание характеристик товара
+     * 获取商品的特征描述
      *
      * POST /v4/product/info/attributes
      */
     Productv4GetProductAttributesV4Response getProductAttributesV4(Productv4GetProductAttributesV4Request request) throws OzonErrorException, IOException;
 
     /**
-     * Получить описание товара
+     * 获取商品描述
      *
      * POST /v1/product/info/description
      */
     ProductGetProductInfoDescriptionResponse getProductInfoDescription(ProductGetProductInfoDescriptionRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Лимиты на ассортимент, создание и обновление товаров
+     * 产品种类,创建和更新的限制
      *
      * POST /v4/product/info/limit
      */
     V4GetUploadQuotaResponse getUploadQuota() throws OzonErrorException, IOException;
 
     /**
-     * Изменить артикулы товаров из системы продавца
+     * 改变卖家系统中的商品条款
      *
      * POST /v1/product/update/offer-id
      */
     V1ProductUpdateOfferIdResponse productUpdateOfferID(V1ProductUpdateOfferIdRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Перенести товар в архив
+     * 将货物转移到档案馆
      *
      * POST /v1/product/archive
      */
     ProductBooleanResponse productArchive(ProductProductArchiveRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Вернуть товар из архива
+     * 从档案中恢复商品
      *
      * POST /v1/product/unarchive
      */
     ProductBooleanResponse productUnarchive(ProductProductUnarchiveRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить товар без SKU из архива
+     * 删除没有 SKU 的商品
      *
      * POST /v2/products/delete
      */
     Productv2DeleteProductsResponse deleteProducts(Productv2DeleteProductsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Количество подписавшихся на товар пользователей
+     * 签订商品的用户数量
      *
      * POST /v1/product/info/subscription
      */
     V1GetProductInfoSubscriptionResponse getProductInfoSubscription(V1GetProductInfoSubscriptionRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить связанные SKU
+     * 获取相关的 SKU
      *
      * POST /v1/product/related-sku/get
      */
     V1ProductGetRelatedSKUResponse productGetRelatedSKU(V1ProductGetRelatedSKURequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить изображения товаров
+     * 获取商品的图像
      *
      * POST /v2/product/pictures/info
      */
     V2ProductInfoPicturesResponse productInfoPicturesV2(V2ProductInfoPicturesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список товаров с некорректными ОВХ
+     * 没有正确的染物物品列表
      *
      * POST /v1/product/info/wrong-volume
      */

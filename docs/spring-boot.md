@@ -6,7 +6,7 @@
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-spring-boot-starter</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
 </dependency>
 ```
 
@@ -18,7 +18,7 @@
 | `ozon.api-key` | — | **必填**，Api-Key |
 | `ozon.base-url` | `https://api-seller.ozon.ru` | 服务地址 |
 | `ozon.enabled` | `true` | 设为 `false` 关闭自动配置 |
-| `ozon.http-client` | `JDK_HTTP` | `JDK_HTTP` / `JODD_HTTP` / `APACHE_HTTP` / `OK_HTTP` / `HTTP_COMPONENTS` |
+| `ozon.http-client` | `JDK_HTTP` | `JDK_HTTP` / `JODD_HTTP` / `OK_HTTP` / `HTTP_COMPONENTS` |
 | `ozon.call-timeout` | `60s` | 单次请求超时 |
 | `ozon.max-retries` | `0` | 429/5xx 自动重试次数 |
 | `ozon.retry-base-millis` | `500` | 重试退避基数（毫秒） |

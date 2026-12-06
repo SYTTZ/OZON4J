@@ -17,14 +17,14 @@ import java.io.IOException;
 public interface OrderPickupFBPApi {
 
     /**
-     * Отменить pick-up поставку
+     * 取消接送
      *
      * POST /v1/fbp/order/pick-up/cancel
      */
     V1FbpOrderPickUpCancelResponse fbpOrderPickUpCancel(V1FbpOrderPickUpCancelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить данные о точке забора
+     * 修改关口数据
      *
      * POST /v1/fbp/order/pick-up/dlv/edit
      */

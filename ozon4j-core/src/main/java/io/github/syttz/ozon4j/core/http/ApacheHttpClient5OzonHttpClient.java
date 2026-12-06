@@ -82,7 +82,8 @@ public final class ApacheHttpClient5OzonHttpClient extends AbstractOzonHttpClien
         });
         // execute 会把响应体读完交给回调，避免连接泄漏
         return httpClient.execute(httpRequest, response -> new OzonHttpResponse(
-                response.getCode(), EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8)));
+                response.getCode(),
+                response.getEntity() == null ? new byte[0] : EntityUtils.toByteArray(response.getEntity())));
     }
 
     private static ClassicHttpRequest buildHttpRequest(OzonHttpRequest request) {
@@ -90,8 +91,15 @@ public final class ApacheHttpClient5OzonHttpClient extends AbstractOzonHttpClien
             return new HttpGet(request.url());
         }
         HttpPost post = new HttpPost(request.url());
-        String payload = request.body() == null ? "{}" : request.body();
-        post.setEntity(new StringEntity(payload, ContentType.APPLICATION_JSON));
+        if (request.binaryBody() != null) {
+            // multipart：Content-Type 由请求头提供（含 boundary），这里不要覆盖
+            post.setEntity(new org.apache.hc.core5.http.io.entity.ByteArrayEntity(
+                    request.binaryBody(), org.apache.hc.core5.http.ContentType.parse(
+                    request.headers().getOrDefault("Content-Type", "application/octet-stream"))));
+        } else {
+            String payload = request.body() == null ? "{}" : request.body();
+            post.setEntity(new StringEntity(payload, ContentType.APPLICATION_JSON));
+        }
         return post;
     }
 

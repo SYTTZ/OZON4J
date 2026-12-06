@@ -35,84 +35,84 @@ import java.io.IOException;
 public interface ReportAPIApi {
 
     /**
-     * Информация об отчёте
+     * 报表信息
      *
      * POST /v1/report/info
      */
     ReportReportInfoResponse reportInfo(ReportReportInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список отчётов
+     * 报表列表
      *
      * POST /v1/report/list
      */
     ReportReportListResponse reportList(ReportReportListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт по товарам
+     * 商品报表
      *
      * POST /v1/report/products/create
      */
     ReportCreateReportResponse createCompanyProductsReport(ReportCreateCompanyProductsReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт о возвратах
+     * 返回报表
      *
      * POST /v2/report/returns/create
      */
     V2ReportReturnsCreateResponse reportReturnsCreate(V2ReportReturnsCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт об отправлениях
+     * 发送报表
      *
      * POST /v1/report/postings/create
      */
     ReportCreateReportResponse createCompanyPostingsReport(ReportCreateCompanyPostingsReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Финансовый отчёт
+     * 财务报表
      *
      * POST /v1/finance/cash-flow-statement/list
      */
     V3FinanceCashFlowStatementListResponse financeCashFlowStatementList(V3FinanceCashFlowStatementListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт об уценённых товарах
+     * 估值的商品报表
      *
      * POST /v1/report/discounted/create
      */
     ReportCreateDiscountedResponse createDiscountedReport(ReportCreateDiscountedRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт об остатках на FBS-складе
+     * 关于FBS仓库剩余情况的报表
      *
      * POST /v1/report/warehouse/stock
      */
     CommonCreateReportResponse createStockByWarehouseReport(V1CreateStockByWarehouseReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить отчёт о стоимости размещения по товарам
+     * 获得关于货物放置价值的报表
      *
      * POST /v1/report/placement/by-products/create
      */
     V1CreatePlacementByProductsReportResponse createPlacementByProductsReport(V1CreatePlacementByProductsReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить отчёт о стоимости размещения по поставкам
+     * 获取出货的定位成本报表
      *
      * POST /v1/report/placement/by-supplies/create
      */
     V1CreatePlacementBySuppliesReportResponse createPlacementBySuppliesReport(V1CreatePlacementBySuppliesReportRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Сгенерировать отчёт по продажам товаров с маркировкой
+     * 创建标记的商品销售报表
      *
      * POST /v1/report/marked-products-sales/create
      */
     CommonCreateReportResponse createCompanyMarkedProductsSalesReport(V1ReportMarkedProductsSalesCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить позаказный отчёт о реализации товаров
+     * 获取销售后的商品报表
      *
      * POST /v1/report/realization/posting/create
      */

@@ -33,70 +33,70 @@ import java.io.IOException;
 public interface PremiumApi {
 
     /**
-     * Отправить сообщение
+     * 发送消息
      *
      * POST /v1/chat/send/message
      */
     ChatChatSendMessageResponse chatSendMessage(ChatChatSendMessageRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Создать новый чат
+     * 创建新的聊天
      *
      * POST /v1/chat/start
      */
     ChatChatStartResponse chatStart(ChatChatStartRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отметить сообщения как прочитанные
+     * 标记消息为已读
      *
      * POST /v2/chat/read
      */
     V2ChatReadResponse chatReadV2(ChatRead request) throws OzonErrorException, IOException;
 
     /**
-     * Данные аналитики
+     * 分析数据
      *
      * POST /v1/analytics/data
      */
     AnalyticsAnalyticsGetDataResponse analyticsGetData(AnalyticsAnalyticsGetDataRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию о запросах моих товаров
+     * 获取有关我商品的请求信息
      *
      * POST /v1/analytics/product-queries
      */
     V1AnalyticsProductQueriesResponse analyticsProductQueries(V1AnalyticsProductQueriesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить детализацию запросов по товару
+     * 获取商品查询的详细信息
      *
      * POST /v1/analytics/product-queries/details
      */
     V1AnalyticsProductQueriesDetailsResponse analyticsProductQueriesDetails(V1AnalyticsProductQueriesDetailsRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Отчёт о реализации товаров за день
+     * 销售商品的日期报表
      *
      * POST /v1/finance/realization/by-day
      */
     GetRealizationReportByDayResponse getRealizationByDayReportV1(V1GetRealizationReportByDayRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список поисковых запросов по тексту
+     * 获取文本搜索列表
      *
      * POST /v1/search-queries/text
      */
     V1SearchQueriesTextResponse searchQueriesText(V1SearchQueriesTextRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список популярных поисковых запросов
+     * 获取流行搜索查询列表
      *
      * POST /v1/search-queries/top
      */
     V1SearchQueriesTopResponse searchQueriesTop(V1SearchQueriesTopRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить подробную информацию о ценах товаров
+     * 获取有关商品价格的详细信息
      *
      * POST /v1/product/prices/details
      */

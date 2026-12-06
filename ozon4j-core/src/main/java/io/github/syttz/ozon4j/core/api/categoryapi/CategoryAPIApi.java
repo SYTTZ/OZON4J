@@ -23,35 +23,35 @@ import java.io.IOException;
 public interface CategoryAPIApi {
 
     /**
-     * Дерево категорий и типов товаров
+     * 商品类型和类型的树
      *
      * POST /v1/description-category/tree
      */
     V1GetTreeResponse getTree(V1GetTreeRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Список характеристик категории
+     * 类目的特性列表
      *
      * POST /v1/description-category/attribute
      */
     V1GetAttributesResponse getAttributes(V1GetAttributesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Справочник значений характеристики
+     * 标志值指南
      *
      * POST /v1/description-category/attribute/values
      */
     V1GetAttributeValuesResponse getAttributeValues(V1GetAttributeValuesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Поиск по справочным значениям характеристики
+     * 根据描述的参考值搜索
      *
      * POST /v1/description-category/attribute/values/search
      */
     V1SearchAttributeValuesResponse searchAttributeValues(V1SearchAttributeValuesRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить зоны размещения товаров по SKU перед поставкой
+     * 在交付前获得 SKU 货物放置区
      *
      * POST /v1/product/placement-zone/info
      */

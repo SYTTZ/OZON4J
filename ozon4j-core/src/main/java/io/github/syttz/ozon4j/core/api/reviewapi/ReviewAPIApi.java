@@ -31,14 +31,14 @@ import java.io.IOException;
 public interface ReviewAPIApi {
 
     /**
-     * Оставить комментарий на отзыв
+     * 留言评论
      *
      * POST /v1/review/comment/create
      */
     V1CommentCreateResponse commentCreate(V1CommentCreateRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить комментарий на отзыв
+     * 删除评论评论
      *
      * POST /v1/review/comment/delete
      *
@@ -47,7 +47,7 @@ public interface ReviewAPIApi {
     OzonHttpClient.Empty commentDelete(V1CommentDeleteRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Удалить комментарий на отзыв
+     * 删除评论评论
      *
      * POST /v2/review/comment/delete
      *
@@ -56,14 +56,14 @@ public interface ReviewAPIApi {
     OzonHttpClient.Empty reviewCommentDeleteV2(Reviewv2ReviewCommentDeleteV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список комментариев на отзыв
+     * 获取评论列表
      *
      * POST /v1/review/comment/list
      */
     V1CommentListResponse commentList(V1CommentListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить статус отзывов
+     * 修改回复的状态
      *
      * POST /v1/review/change-status
      *
@@ -72,7 +72,7 @@ public interface ReviewAPIApi {
     OzonHttpClient.Empty reviewChangeStatus(V1ReviewChangeStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Изменить статус отзывов
+     * 修改回复的状态
      *
      * POST /v2/review/change-status
      *
@@ -81,42 +81,42 @@ public interface ReviewAPIApi {
     OzonHttpClient.Empty reviewChangeStatusV2(Reviewv2ReviewChangeStatusV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Количество отзывов по статусам
+     * 评价的数量
      *
      * POST /v1/review/count
      */
     V1ReviewCountResponse reviewCount() throws OzonErrorException, IOException;
 
     /**
-     * Получить количество отзывов по статусам
+     * 获取状态回复数量
      *
      * POST /v2/review/count
      */
     Reviewv2ReviewCountV2Response reviewCountV2() throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию об отзыве
+     * 获取回复信息
      *
      * POST /v1/review/info
      */
     V1ReviewInfoResponse reviewInfo(V1ReviewInfoRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить информацию по отзыву
+     * 获取回复信息
      *
      * POST /v2/review/info
      */
     Reviewv2ReviewInfoV2Response reviewInfoV2(Reviewv2ReviewInfoV2Request request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список отзывов
+     * 获取回复列表
      *
      * POST /v1/review/list
      */
     V1ReviewListResponse reviewList(V1ReviewListRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить список отзывов
+     * 获取回复列表
      *
      * POST /v2/review/list
      */

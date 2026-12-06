@@ -118,8 +118,8 @@ public class FBSApiImpl implements FBSApi {
     }
 
     @Override
-    public String postingFBSPackageLabel(PostingPostingFBSPackageLabelRequest request) throws OzonErrorException, IOException {
-        return newRequestExecutor(String.class).execute("/v2/posting/fbs/package-label", request);
+    public byte[] postingFBSPackageLabel(PostingPostingFBSPackageLabelRequest request) throws OzonErrorException, IOException {
+        return newRequestExecutor(byte[].class).execute("/v2/posting/fbs/package-label", request);
     }
 
     @Override

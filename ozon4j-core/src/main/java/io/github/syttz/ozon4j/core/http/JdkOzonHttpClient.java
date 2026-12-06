@@ -73,13 +73,19 @@ public final class JdkOzonHttpClient extends AbstractOzonHttpClient
         }
         builder.timeout(config.getCallTimeout());
         request.headers().forEach(builder::header);
-        HttpRequest.BodyPublisher publisher = request.body() == null
-                ? HttpRequest.BodyPublishers.noBody()
-                : HttpRequest.BodyPublishers.ofString(request.body());
+        HttpRequest.BodyPublisher publisher;
+        if (request.binaryBody() != null) {
+            publisher = HttpRequest.BodyPublishers.ofByteArray(request.binaryBody());
+        } else if (request.body() == null) {
+            publisher = HttpRequest.BodyPublishers.noBody();
+        } else {
+            publisher = HttpRequest.BodyPublishers.ofString(request.body());
+        }
         builder.method(request.method(), publisher);
 
         try {
-            HttpResponse<String> response = httpClient.send(builder.build(), HttpResponse.BodyHandlers.ofString());
+            // 用字节读取：二进制接口（PDF/PNG）不能被字符串化
+            HttpResponse<byte[]> response = httpClient.send(builder.build(), HttpResponse.BodyHandlers.ofByteArray());
             return new OzonHttpResponse(response.statusCode(), response.body());
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

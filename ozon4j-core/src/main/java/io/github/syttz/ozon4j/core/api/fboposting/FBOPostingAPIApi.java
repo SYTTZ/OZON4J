@@ -19,21 +19,21 @@ import java.io.IOException;
 public interface FBOPostingAPIApi {
 
     /**
-     * Отменить отправление из заказа
+     * 取消订单中的发送
      *
      * POST /v1/posting/cancel
      */
     V1PostingCancelResponse postingCancel(V1PostingCancelRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Проверить статус отмены отправления
+     * 检查取消发送状态
      *
      * POST /v1/posting/cancel/status
      */
     V1PostingCancelStatusResponse postingCancelStatus(V1PostingCancelStatusRequest request) throws OzonErrorException, IOException;
 
     /**
-     * Получить маркировки экземпляров из отправления
+     * 收到出货的标记
      *
      * POST /v1/posting/marks
      */

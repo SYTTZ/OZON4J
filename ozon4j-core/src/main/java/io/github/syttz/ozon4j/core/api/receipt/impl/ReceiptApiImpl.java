@@ -2,6 +2,7 @@ package io.github.syttz.ozon4j.core.api.receipt.impl;
 
 import io.github.syttz.ozon4j.core.api.receipt.ReceiptApi;
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
+import io.github.syttz.ozon4j.core.http.MultipartBody;
 import io.github.syttz.ozon4j.core.http.OzonHttpClient;
 import io.github.syttz.ozon4j.core.impl.OzonClientImplSupport;
 import io.github.syttz.ozon4j.model.receipt.V1GetReceiptRequest;
@@ -38,8 +39,8 @@ public class ReceiptApiImpl implements ReceiptApi {
     }
 
     @Override
-    public V1UploadReceiptResponse uploadReceipt() throws OzonErrorException, IOException {
-        return OzonClientImplSupport.unsupported("POST /v1/receipts/upload");
+    public V1UploadReceiptResponse uploadReceipt(MultipartBody request) throws OzonErrorException, IOException {
+        return newRequestExecutor(io.github.syttz.ozon4j.model.receipt.V1UploadReceiptResponse.class).execute("/v1/receipts/upload", request);
     }
 
 }

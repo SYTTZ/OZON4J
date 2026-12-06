@@ -20,8 +20,6 @@ public final class OzonHttpClients {
             case JDK_HTTP -> new JdkOzonHttpClient(config);
             case JODD_HTTP -> createOptional("io.github.syttz.ozon4j.core.http.JoddOzonHttpClient", config,
                     "jodd-http", "org.jodd:jodd-http");
-            case APACHE_HTTP -> createOptional("io.github.syttz.ozon4j.core.http.ApacheHttpClient4OzonHttpClient", config,
-                    "httpclient", "org.apache.httpcomponents:httpclient");
             case OK_HTTP -> createOptional("io.github.syttz.ozon4j.core.http.OkHttpOzonHttpClient", config,
                     "okhttp", "com.squareup.okhttp3:okhttp");
             case HTTP_COMPONENTS -> createOptional("io.github.syttz.ozon4j.core.http.ApacheHttpClient5OzonHttpClient", config,

@@ -15,14 +15,14 @@ import java.io.IOException;
 public interface SellerInfoApi {
 
     /**
-     * Информация о кабинете продавца
+     * 卖家办公室的信息
      *
      * POST /v1/seller/info
      */
     V1SellerInfoResponse sellerInfo() throws OzonErrorException, IOException;
 
     /**
-     * Информация о подключении Ozon Доставки
+     * 关于连接Ozon的信息
      *
      * POST /v1/seller/ozon-logistics/info
      */
