@@ -101,6 +101,18 @@ GPG 会弹出密码输入框。成功后输出：
 2. 找到刚上传的 deployment，点击 **Publish**
 3. 约 10~30 分钟后可在 https://repo1.maven.org/maven2/io/github/syttz/ 看到
 
+## 发布状态
+
+| 项 | 值 |
+| --- | --- |
+| 首次发布 | **2026-12-06** |
+| 版本 | `0.1.0` |
+| deploymentId | `e8629f8f-27d2-47a2-b3a4-eb74d959e5c2` |
+| 状态 | **PUBLISHED** |
+
+已发布并可下载：
+https://repo.maven.apache.org/maven2/io/github/syttz/
+
 ## 用户如何使用
 
 ```xml

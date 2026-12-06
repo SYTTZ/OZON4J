@@ -10,6 +10,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>ozon4j-model</artifactId>
+    <name>ozon4j-model</name>
+    <description>Ozon Seller API 请求/响应模型（2422 个 POJO 与枚举）</description>
     <packaging>jar</packaging>
 
     <dependencies>

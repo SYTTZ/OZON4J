@@ -10,6 +10,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>ozon4j-core</artifactId>
+    <name>ozon4j-core</name>
+    <description>Ozon SDK 核心：门面、子 Service、错误类型与 HTTP 抽象</description>
     <packaging>jar</packaging>
 
     <properties>
