@@ -68,6 +68,8 @@ gpg --list-keys --keyid-format short
 
 输出里 `rsa4096/ABCD1234` 中的 `ABCD1234` 就是 key id。
 
+> 🔑 **密钥备份很重要**：私钥丢失后无法再发布新版本。见 [gpg-key-backup.md](gpg-key-backup.md)。
+
 ### 上传公钥（必须，否则发布会失败）
 
 ```bash

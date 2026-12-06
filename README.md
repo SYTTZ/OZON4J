@@ -164,6 +164,7 @@ ozon4j-parent
 | [HTTP 实现与测试](docs/http-and-testing.md) | 5 种 HTTP 实现、在测试中模拟 Ozon |
 | [开发与代码生成](docs/development.md) | 类型映射、重新生成、翻译、测试 |
 | [发布到 Maven Central](docs/publishing.md) | namespace 验证、GPG 签名、发布流程 |
+| [GPG 密钥备份](docs/gpg-key-backup.md) | 签名密钥的备份、恢复与吊销 |
 
 ---
 
