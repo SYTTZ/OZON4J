@@ -1,0 +1,37 @@
+package com.syt.ozon4j.model.betamethod;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * 收取的费用.
+ */
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class Postingv1GetFbpPostingResponsePostingFinancialDataProductsPostingCommission {
+
+    /**
+     * 金额.
+     */
+    @JsonProperty("amount")
+    private Double amount;
+
+    /**
+     * 现在我们还要付钱.
+     */
+    @JsonProperty("payout")
+    private Double payout;
+
+    /**
+     * 百分比的佣金.
+     */
+    @JsonProperty("percent")
+    private Double percent;
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.syt</groupId>
+        <artifactId>ozon4j-parent</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>ozon4j-test</artifactId>
+    <packaging>jar</packaging>
+    <name>ozon4j-test</name>
+    <description>
+        Ozon SDK 的测试支持：内置一个假 Ozon 服务器，可在自己的单元测试里模拟接口响应。
+        零第三方依赖（使用 JDK 自带 HttpServer），不依赖 OkHttp/kotlin。
+    </description>
+
+    <dependencies>
+        <!-- 只需要 core 的类型（OzonClient / OzonClientConfig），不引入任何 HTTP 库 -->
+        <dependency>
+            <groupId>com.syt</groupId>
+            <artifactId>ozon4j-core</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

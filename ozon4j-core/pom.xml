@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.syt</groupId>
+        <artifactId>ozon4j-parent</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>ozon4j-core</artifactId>
+    <packaging>jar</packaging>
+
+    <properties>
+        <mockwebserver.version>4.12.0</mockwebserver.version>
+        <httpclient5.version>5.3.1</httpclient5.version>
+        <httpclient4.version>4.5.14</httpclient4.version>
+        <jodd.version>6.3.0</jodd.version>
+        <commons-logging.version>1.2</commons-logging.version>
+    </properties>
+
+    <dependencies>
+        <!-- 依赖你的 Model 模块 -->
+        <dependency>
+            <groupId>com.syt</groupId>
+            <artifactId>ozon4j-model</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- 同时需要编译期用到 Jackson 重新序列化请求体 -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+        </dependency>
+
+        <!-- OkHttp 实现是可选的：默认用 JDK 自带 HttpClient（零第三方依赖）。
+             用 provided 而不是 optional：optional 会让它从本模块的编译 classpath 消失，
+             OkHttpOzonHttpClient 就无法编译；provided 则"本模块可编译，但不传给使用者"。
+             需要复用企业代理/拦截器时，使用者自行引入 okhttp。 -->
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>okhttp</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Apache HttpClient 5 实现同样可选（WxJava 的 HTTP_COMPONENTS） -->
+        <dependency>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5</artifactId>
+            <version>${httpclient5.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Apache HttpClient 4.x 实现同样可选（WxJava 的 APACHE_HTTP） -->
+        <dependency>
+            <groupId>org.apache.httpcomponents</groupId>
+            <artifactId>httpclient</artifactId>
+            <version>${httpclient4.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- HC4 依赖的日志桥接（provided，运行时由使用方提供） -->
+        <dependency>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+            <version>${commons-logging.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Jodd Http 实现同样可选（WxJava 的 JODD_HTTP） -->
+        <dependency>
+            <groupId>org.jodd</groupId>
+            <artifactId>jodd-http</artifactId>
+            <version>${jodd.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- 日志 (注意：SDK 核心模块只依赖 slf4j-api，不引入具体实现) -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+
+        <!-- OzonError / OzonResult 用了 Lombok 注解 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
+
+        <!-- 测试用依赖 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>mockwebserver</artifactId>
+            <version>${mockwebserver.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- 仅在测试环境引入日志实现，方便看输出 -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,28 @@
+package com.syt.ozon4j.model.productapi;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class V1GetProductInfoSubscriptionResponseResult {
+
+    /**
+     * 已签订用户数量
+     */
+    @JsonProperty("count")
+    private Long count;
+
+    /**
+     * 产品标识符在Ozon系统中, SKU.
+     */
+    @JsonProperty("sku")
+    private Long sku;
+}

@@ -1,0 +1,31 @@
+package com.syt.ozon4j.model.draftdrop;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+/**
+ * 时间是休息.
+ */
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class V1FbpDraftDropOffPointTimetableResponseCalendarCalendarItemTimeslotWithTime {
+
+    /**
+     * 时间结束.
+     */
+    @JsonProperty("timeslot_end")
+    private String timeslotEnd;
+
+    /**
+     * 时间开始时刻.
+     */
+    @JsonProperty("timeslot_start")
+    private String timeslotStart;
+}
