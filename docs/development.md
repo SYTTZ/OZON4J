@@ -122,7 +122,7 @@ mvn test
 | 模块 | 测试数 | 覆盖 |
 | --- | ---: | --- |
 | `ozon4j-generator` | 65 | 命名、schema 归一化、分包、Javadoc、真实文档生成、翻译、接口文档 |
-| `ozon4j-core` | 55 | 5 种 HTTP 实现 × 12 个场景、错误码、重试 |
+| `ozon4j-core` | 55 | 4 种 HTTP 实现 × 12 个场景（48）+ 7 个单例：错误码、重试、multipart、二进制 |
 | `ozon4j-spring-boot-starter` | 6 | 自动装配、属性绑定、缺省凭据报错 |
 | `ozon4j-test` | 13 | 假服务器自身行为 |
 

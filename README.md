@@ -160,7 +160,7 @@ ozon4j-parent
 | [Spring Boot 集成](docs/spring-boot.md) | 完整配置、自定义 Bean、脱离 Spring 使用 |
 | [错误处理与重试](docs/error-handling.md) | 异常体系、18 个错误码、自动/手动重试 |
 | [常见用法](docs/usage.md) | 时间处理、分页、回调、兜底、特殊接口 |
-| [HTTP 实现与测试](docs/http-and-testing.md) | 5 种 HTTP 实现、在测试中模拟 Ozon |
+| [HTTP 实现与测试](docs/http-and-testing.md) | 4 种 HTTP 实现、在测试中模拟 Ozon |
 | [开发与代码生成](docs/development.md) | 类型映射、重新生成、翻译、测试 |
 | [发布到 Maven Central](docs/publishing.md) | namespace 验证、GPG 签名、发布流程 |
 | [GPG 密钥备份](docs/gpg-key-backup.md) | 签名密钥的备份、恢复与吊销 |
@@ -176,7 +176,7 @@ ozon4j-parent
 | `WxErrorException` / `WxError` | `OzonErrorException` / `OzonError` |
 | `WxMpErrorMsgEnum` | `OzonErrorCode` |
 | `RequestExecutor<T,E>`（内部执行器） | 同名同义，业务方法只返回结果 |
-| `RequestHttp<H,P>` | 同名同义（5 种实现都实现了） |
+| `RequestHttp<H,P>` | 同名同义（4 种实现都实现了） |
 | `HttpClientType`（4 种） | `HttpClientKind`（4 种：多 `JDK_HTTP`，少 `APACHE_HTTP`） |
 | `setMaxRetryTimes` / `setRetrySleepMillis` | 同名方法 |
 | 同步阻塞，无异步 API | 同 |
