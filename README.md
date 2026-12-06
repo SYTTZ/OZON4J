@@ -2,8 +2,14 @@
 
 **Ozon Seller API 的非官方 Java SDK**，Spring Boot 开箱即用。
 
+[![GitHub](https://img.shields.io/badge/GitHub-SYTTZ%2FOZON4J-181717?logo=github)](https://github.com/SYTTZ/OZON4J)
+[![Gitee](https://img.shields.io/badge/Gitee-SYTTZ%2Fozon4j-c71d23?logo=gitee)](https://gitee.com/SYTTZ/ozon4j)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 覆盖官方 OpenAPI 文档的全部 **497 个接口**，自动生成 **2422 个强类型模型**。
 设计对齐 [WxJava](https://github.com/binarywang/WxJava)：同步调用、受检异常、门面 + 子 Service 分层。
+
+> 仓库双活：[GitHub](https://github.com/SYTTZ/OZON4J) 与 [Gitee](https://gitee.com/SYTTZ/ozon4j) 内容同步。
 
 ---
 
