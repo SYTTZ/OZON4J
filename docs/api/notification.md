@@ -35,7 +35,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.notification.Notificationv1SetNotificationRequest request = com.syt.ozon4j.model.notification.Notificationv1SetNotificationRequest.builder()
+io.github.syttz.ozon4j.model.notification.Notificationv1SetNotificationRequest request = io.github.syttz.ozon4j.model.notification.Notificationv1SetNotificationRequest.builder()
         .types(List.of())
         .url("示例值")
         .build();
@@ -51,11 +51,11 @@ OzonHttpClient.Empty response = client.notificationApi().setNotification(request
 
 ### 请求参数
 
-`com.syt.ozon4j.model.notification.Notificationv1SetNotificationRequest`
+`io.github.syttz.ozon4j.model.notification.Notificationv1SetNotificationRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `types` | `types` | List<com.syt.ozon4j.model.notification.Notificationv1SetNotificationRequestTypeEnum> | 是 | 通知类型: - `TYPE_NEW_MESSAGE` 聊天中新消息; - `TYPE_UPDATE_MESSAGE` 聊天中消息的变化; - `TYPE_MESSAGE_READ` 您的消息被买家或支持阅读; - `TYPE_CHAT... |
+| `types` | `types` | List<io.github.syttz.ozon4j.model.notification.Notificationv1SetNotificationRequestTypeEnum> | 是 | 通知类型: - `TYPE_NEW_MESSAGE` 聊天中新消息; - `TYPE_UPDATE_MESSAGE` 聊天中消息的变化; - `TYPE_MESSAGE_READ` 您的消息被买家或支持阅读; - `TYPE_CHAT... |
 | `url` | `url` | String | 是 | 现在,我们可以找到一个. |
 
 ### 错误响应
@@ -88,7 +88,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.notification.Notificationv1UpdateNotificationRequest request = com.syt.ozon4j.model.notification.Notificationv1UpdateNotificationRequest.builder()
+io.github.syttz.ozon4j.model.notification.Notificationv1UpdateNotificationRequest request = io.github.syttz.ozon4j.model.notification.Notificationv1UpdateNotificationRequest.builder()
         .id(123L)
         .types(List.of())
         .url("示例值")
@@ -105,12 +105,12 @@ OzonHttpClient.Empty response = client.notificationApi().updateNotification(requ
 
 ### 请求参数
 
-`com.syt.ozon4j.model.notification.Notificationv1UpdateNotificationRequest`
+`io.github.syttz.ozon4j.model.notification.Notificationv1UpdateNotificationRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `id` | `id` | Long | 是 | 查看一个 URL 标识符. |
-| `types` | `types` | List<com.syt.ozon4j.model.notification.Notificationv1UpdateNotificationRequestTypeEnum> |  | 通知类型: - `TYPE_NEW_MESSAGE` 聊天中新消息; - `TYPE_UPDATE_MESSAGE` 聊天中消息的变化; - `TYPE_MESSAGE_READ` 您的消息被买家或支持阅读; - `TYPE_CHAT... |
+| `types` | `types` | List<io.github.syttz.ozon4j.model.notification.Notificationv1UpdateNotificationRequestTypeEnum> |  | 通知类型: - `TYPE_NEW_MESSAGE` 聊天中新消息; - `TYPE_UPDATE_MESSAGE` 聊天中消息的变化; - `TYPE_MESSAGE_READ` 您的消息被买家或支持阅读; - `TYPE_CHAT... |
 | `url` | `url` | String |  | 现在,我们要把它带到一个新的URL. |
 
 ### 错误响应
@@ -143,7 +143,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.notification.Notificationv1DeleteNotificationRequest request = com.syt.ozon4j.model.notification.Notificationv1DeleteNotificationRequest.builder()
+io.github.syttz.ozon4j.model.notification.Notificationv1DeleteNotificationRequest request = io.github.syttz.ozon4j.model.notification.Notificationv1DeleteNotificationRequest.builder()
         .id(123L)
         .build();
 
@@ -158,7 +158,7 @@ OzonHttpClient.Empty response = client.notificationApi().deleteNotification(requ
 
 ### 请求参数
 
-`com.syt.ozon4j.model.notification.Notificationv1DeleteNotificationRequest`
+`io.github.syttz.ozon4j.model.notification.Notificationv1DeleteNotificationRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -194,12 +194,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.notification.Notificationv1CheckNotificationRequest request = com.syt.ozon4j.model.notification.Notificationv1CheckNotificationRequest.builder()
+io.github.syttz.ozon4j.model.notification.Notificationv1CheckNotificationRequest request = io.github.syttz.ozon4j.model.notification.Notificationv1CheckNotificationRequest.builder()
         .url("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.notification.Notificationv1CheckNotificationResponse response = client.notificationApi().checkNotification(request);
+io.github.syttz.ozon4j.model.notification.Notificationv1CheckNotificationResponse response = client.notificationApi().checkNotification(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -209,7 +209,7 @@ com.syt.ozon4j.model.notification.Notificationv1CheckNotificationResponse respon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.notification.Notificationv1CheckNotificationRequest`
+`io.github.syttz.ozon4j.model.notification.Notificationv1CheckNotificationRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -217,7 +217,7 @@ com.syt.ozon4j.model.notification.Notificationv1CheckNotificationResponse respon
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.notification.Notificationv1CheckNotificationResponse`
+返回类型：`io.github.syttz.ozon4j.model.notification.Notificationv1CheckNotificationResponse`
 
 ### 错误响应
 
@@ -249,7 +249,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.notification.Notificationv1EnableNotificationRequest request = com.syt.ozon4j.model.notification.Notificationv1EnableNotificationRequest.builder()
+io.github.syttz.ozon4j.model.notification.Notificationv1EnableNotificationRequest request = io.github.syttz.ozon4j.model.notification.Notificationv1EnableNotificationRequest.builder()
         .enabled(true)
         .id(123L)
         .build();
@@ -265,7 +265,7 @@ OzonHttpClient.Empty response = client.notificationApi().enableNotification(requ
 
 ### 请求参数
 
-`com.syt.ozon4j.model.notification.Notificationv1EnableNotificationRequest`
+`io.github.syttz.ozon4j.model.notification.Notificationv1EnableNotificationRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -302,7 +302,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.notification.Notificationv1NotificationListRequest request = com.syt.ozon4j.model.notification.Notificationv1NotificationListRequest.builder()
+io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListRequest request = io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListRequest.builder()
         .availability_statuses(List.of())
         .limit(123L)
         .offset(123L)
@@ -310,7 +310,7 @@ com.syt.ozon4j.model.notification.Notificationv1NotificationListRequest request 
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.notification.Notificationv1NotificationListResponse response = client.notificationApi().notificationList(request);
+io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListResponse response = client.notificationApi().notificationList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -320,18 +320,18 @@ com.syt.ozon4j.model.notification.Notificationv1NotificationListResponse respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.notification.Notificationv1NotificationListRequest`
+`io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `availability_statuses` | `availability_statuses` | List<com.syt.ozon4j.model.notification.Notificationv1NotificationListRequestAvailabilityStatusEnum> |  | 访问 URL 信息: - `GREEN` 活跃; - `YELLOW` 不稳定; - `RED` 无法访问. |
+| `availability_statuses` | `availability_statuses` | List<io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListRequestAvailabilityStatusEnum> |  | 访问 URL 信息: - `GREEN` 活跃; - `YELLOW` 不稳定; - `RED` 无法访问. |
 | `limit` | `limit` | Long |  | 答案中的元素数量. |
 | `offset` | `offset` | Long |  | 如果答案中错过的元素数量,例如,如果 `offset = 10`,答案将从第11个发现的元素开始. |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.notification.Notificationv1NotificationListRequestSortDirEnum |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListRequestSortDirEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.notification.Notificationv1NotificationListResponse`
+返回类型：`io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListResponse`
 
 ### 错误响应
 
@@ -363,7 +363,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.notification.Notificationv1GetNotificationPushTypeListResponse response = client.notificationApi().getNotificationPushTypeList();
+io.github.syttz.ozon4j.model.notification.Notificationv1GetNotificationPushTypeListResponse response = client.notificationApi().getNotificationPushTypeList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -373,7 +373,7 @@ com.syt.ozon4j.model.notification.Notificationv1GetNotificationPushTypeListRespo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.notification.Notificationv1GetNotificationPushTypeListResponse`
+返回类型：`io.github.syttz.ozon4j.model.notification.Notificationv1GetNotificationPushTypeListResponse`
 
 ### 错误响应
 

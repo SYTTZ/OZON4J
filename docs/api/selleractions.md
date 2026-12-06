@@ -46,7 +46,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountRequest.builder()
         .date_end(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .date_start(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .min_action_percent(0.0)
@@ -54,7 +54,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountRequest request 
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountResponse response = client.sellerActionsApi().sellerActionsCreateDiscount(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountResponse response = client.sellerActionsApi().sellerActionsCreateDiscount(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -64,7 +64,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountResponse respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -75,7 +75,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountResponse respons
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountResponse`
+返回类型：`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountResponse`
 
 ### 错误响应
 
@@ -103,7 +103,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionRequest.builder()
         .date_end(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .date_start(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .discount_type(V1SellerActionsCreateDiscountWithConditionRequestDiscountTypeEnum.builder().build())
@@ -111,7 +111,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionReq
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionResponse response = client.sellerActionsApi().sellerActionsCreateDiscountWithCondition(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionResponse response = client.sellerActionsApi().sellerActionsCreateDiscountWithCondition(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -121,20 +121,20 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionRes
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `date_end` | `date_end` | OffsetDateTime | 是 | 活动结束日期和时间. |
 | `date_start` | `date_start` | OffsetDateTime | 是 | 活动开始日期和时间. |
-| `discount_type` | `discount_type` | com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionRequestDiscountTypeEnum | 是 |  |
+| `discount_type` | `discount_type` | io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionRequestDiscountTypeEnum | 是 |  |
 | `discount_value` | `discount_value` | Double | 是 | 价格的比例. |
 | `min_order_amount` | `min_order_amount` | Double | 是 | 订单的价格. |
 | `title` | `title` | String |  | 股票的名称. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionResponse`
+返回类型：`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionResponse`
 
 ### 错误响应
 
@@ -162,13 +162,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentRequest.builder()
         .date_start(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .title("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentResponse response = client.sellerActionsApi().sellerActionsCreateInstallment(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentResponse response = client.sellerActionsApi().sellerActionsCreateInstallment(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -178,7 +178,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentResponse resp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -187,7 +187,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentResponse resp
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentResponse`
+返回类型：`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentResponse`
 
 ### 错误响应
 
@@ -215,7 +215,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequest.builder()
         .date_end(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .date_start(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .discount_levels(List.of())
@@ -223,7 +223,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountReques
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountResponse response = client.sellerActionsApi().sellerActionsCreateMultiLevelDiscount(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountResponse response = client.sellerActionsApi().sellerActionsCreateMultiLevelDiscount(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -233,20 +233,20 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRespon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `date_end` | `date_end` | OffsetDateTime | 是 | 活动结束日期和时间. |
 | `date_start` | `date_start` | OffsetDateTime | 是 | 活动开始日期和时间. |
-| `discount_levels` | `discount_levels` | List<com.syt.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequestDiscountLevel> | 是 | 现在,我们有很多优惠. |
-| `discount_type` | `discount_type` | com.syt.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequestDiscountTypeEnum | 是 |  |
+| `discount_levels` | `discount_levels` | List<io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequestDiscountLevel> | 是 | 现在,我们有很多优惠. |
+| `discount_type` | `discount_type` | io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountRequestDiscountTypeEnum | 是 |  |
 | `is_legal_entities_segment` | `is_legal_entities_segment` | Boolean |  | 如果只有法人人使用的股票，则为 `true` |
 | `title` | `title` | String |  | 股票的名称. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountResponse`
+返回类型：`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountResponse`
 
 ### 错误响应
 
@@ -274,7 +274,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequest.builder()
         .budget(123L)
         .date_end(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .date_start(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
@@ -282,7 +282,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequest request =
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.selleractions.V1SellerActionsCreateVoucherResponse response = client.sellerActionsApi().sellerActionsCreateVoucher(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherResponse response = client.sellerActionsApi().sellerActionsCreateVoucher(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -292,22 +292,22 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsCreateVoucherResponse response
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `budget` | `budget` | Long | 是 | 如果预算过去了,股票就会停下来. |
 | `date_end` | `date_end` | OffsetDateTime | 是 | 活动结束日期和时间. |
 | `date_start` | `date_start` | OffsetDateTime | 是 | 活动开始日期和时间. |
-| `discount_type` | `discount_type` | com.syt.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequestDiscountTypeEnum | 是 |  |
+| `discount_type` | `discount_type` | io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequestDiscountTypeEnum | 是 |  |
 | `discount_value` | `discount_value` | Double | 是 | 价格的比例. |
 | `title` | `title` | String | 是 | 股票的名称. |
 | `user_ids` | `user_ids` | List<Long> |  | 具有促销代码的用户标识符. |
-| `voucher_parameters` | `voucher_parameters` | com.syt.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequestVoucherParameter | 是 |  |
+| `voucher_parameters` | `voucher_parameters` | io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequestVoucherParameter | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.selleractions.V1SellerActionsCreateVoucherResponse`
+返回类型：`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherResponse`
 
 ### 错误响应
 
@@ -335,7 +335,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountRequest.builder()
         .action_id(123L)
         .action_parameters(V1SellerActionsUpdateDiscountRequestActionParameters.builder().build())
         .build();
@@ -351,12 +351,12 @@ OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateDis
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `action_id` | `action_id` | Long |  | 查看该参数的值,使用 [/v1/seller-actions/list] |
-| `action_parameters` | `action_parameters` | com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountRequestActionParameters |  |  |
+| `action_parameters` | `action_parameters` | io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountRequestActionParameters |  |  |
 
 ### 错误响应
 
@@ -388,7 +388,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountWithConditionRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountWithConditionRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountWithConditionRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountWithConditionRequest.builder()
         .action_id(123L)
         .action_parameters(V1SellerActionsUpdateDiscountWithConditionRequestActionParameters.builder().build())
         .build();
@@ -404,12 +404,12 @@ OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateDis
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountWithConditionRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountWithConditionRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `action_id` | `action_id` | Long |  | 查看该参数的值,使用 [/v1/seller-actions/list] |
-| `action_parameters` | `action_parameters` | com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountWithConditionRequestActionParameters |  |  |
+| `action_parameters` | `action_parameters` | io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountWithConditionRequestActionParameters |  |  |
 
 ### 错误响应
 
@@ -441,7 +441,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateInstallmentRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateInstallmentRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateInstallmentRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateInstallmentRequest.builder()
         .action_id(123L)
         .action_parameters(V1SellerActionsUpdateInstallmentRequestActionParameters.builder().build())
         .build();
@@ -457,12 +457,12 @@ OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateIns
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateInstallmentRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateInstallmentRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `action_id` | `action_id` | Long |  | 查看该参数的值,使用 [/v1/seller-actions/list] |
-| `action_parameters` | `action_parameters` | com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateInstallmentRequestActionParameters |  |  |
+| `action_parameters` | `action_parameters` | io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateInstallmentRequestActionParameters |  |  |
 
 ### 错误响应
 
@@ -494,7 +494,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateMultiLevelDiscountRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateMultiLevelDiscountRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateMultiLevelDiscountRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateMultiLevelDiscountRequest.builder()
         .action_id(123L)
         .action_parameters(V1SellerActionsUpdateMultiLevelDiscountRequestActionParameters.builder().build())
         .build();
@@ -510,12 +510,12 @@ OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateMul
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateMultiLevelDiscountRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateMultiLevelDiscountRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `action_id` | `action_id` | Long |  | 查看该参数的值,使用 [/v1/seller-actions/list] |
-| `action_parameters` | `action_parameters` | com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateMultiLevelDiscountRequestActionParameters |  |  |
+| `action_parameters` | `action_parameters` | io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateMultiLevelDiscountRequestActionParameters |  |  |
 
 ### 错误响应
 
@@ -547,7 +547,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateVoucherRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateVoucherRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateVoucherRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateVoucherRequest.builder()
         .action_id(123L)
         .action_parameters(V1SellerActionsUpdateVoucherRequestActionParameters.builder().build())
         .build();
@@ -563,12 +563,12 @@ OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateVou
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateVoucherRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateVoucherRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `action_id` | `action_id` | Long |  | 查看该参数的值,使用 [/v1/seller-actions/list] |
-| `action_parameters` | `action_parameters` | com.syt.ozon4j.model.selleractions.V1SellerActionsUpdateVoucherRequestActionParameters |  |  |
+| `action_parameters` | `action_parameters` | io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateVoucherRequestActionParameters |  |  |
 
 ### 错误响应
 
@@ -600,7 +600,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsProductsAddRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsProductsAddRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsAddRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsAddRequest.builder()
         .action_id(123L)
         .products(List.of())
         .build();
@@ -616,12 +616,12 @@ OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsProductsA
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsProductsAddRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsAddRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `action_id` | `action_id` | Long | 是 | 查看该参数的值,使用 [/v1/seller-actions/list] |
-| `products` | `products` | List<com.syt.ozon4j.model.selleractions.V1SellerActionsProductsAddRequestProduct> | 是 | 商品信息. |
+| `products` | `products` | List<io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsAddRequestProduct> | 是 | 商品信息. |
 
 ### 错误响应
 
@@ -649,14 +649,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesRequest.builder()
         .action_id(123L)
         .cursor(123L)
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesResponse response = client.sellerActionsApi().sellerActionsProductsCandidates(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesResponse response = client.sellerActionsApi().sellerActionsProductsCandidates(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -666,7 +666,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesResponse res
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -676,7 +676,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesResponse res
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesResponse`
+返回类型：`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesResponse`
 
 ### 错误响应
 
@@ -704,7 +704,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsProductsDeleteRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsProductsDeleteRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsDeleteRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsDeleteRequest.builder()
         .action_id(123L)
         .skus(List.of())
         .build();
@@ -720,7 +720,7 @@ OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsProductsD
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsProductsDeleteRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -753,14 +753,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsProductsListRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsProductsListRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsListRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsListRequest.builder()
         .action_id(123L)
         .cursor(123L)
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.selleractions.V1SellerActionsProductsListResponse response = client.sellerActionsApi().sellerActionsProductsList(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsListResponse response = client.sellerActionsApi().sellerActionsProductsList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -770,7 +770,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsProductsListResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsProductsListRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -780,7 +780,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsProductsListResponse response 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.selleractions.V1SellerActionsProductsListResponse`
+返回类型：`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsListResponse`
 
 ### 错误响应
 
@@ -808,7 +808,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsArchiveRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsArchiveRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsArchiveRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsArchiveRequest.builder()
         .action_id(123L)
         .build();
 
@@ -823,7 +823,7 @@ OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsArchive(r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsArchiveRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsArchiveRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -855,7 +855,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsChangeActivityRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsChangeActivityRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsChangeActivityRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsChangeActivityRequest.builder()
         .action_id(123L)
         .is_turn_on(true)
         .build();
@@ -871,7 +871,7 @@ OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsChangeAct
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsChangeActivityRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsChangeActivityRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -904,7 +904,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsListRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsListRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsListRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsListRequest.builder()
         .action_ids(List.of())
         .action_type(List.of())
         .limit(123L)
@@ -912,7 +912,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsListRequest request = com.syt.
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.selleractions.V1SellerActionsListResponse response = client.sellerActionsApi().sellerActionsList(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsListResponse response = client.sellerActionsApi().sellerActionsList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -922,20 +922,20 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsListResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsListRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `action_ids` | `action_ids` | List<Long> |  | 股票的标识符. |
-| `action_type` | `action_type` | List<com.syt.ozon4j.model.selleractions.SellerActionsListRequestActionTypeEnum> |  | 活动机械: - `DISCOUNT` 折扣; - `VOUCHER_DISCOUNT` 折扣按促销码; - `DISCOUNT_WITH_CONDITION` 折扣订单金额; - `INSTALLMENT` 无利息分期; - `IND... |
+| `action_type` | `action_type` | List<io.github.syttz.ozon4j.model.selleractions.SellerActionsListRequestActionTypeEnum> |  | 活动机械: - `DISCOUNT` 折扣; - `VOUCHER_DISCOUNT` 折扣按促销码; - `DISCOUNT_WITH_CONDITION` 折扣订单金额; - `INSTALLMENT` 无利息分期; - `IND... |
 | `limit` | `limit` | Long | 是 | 页面上的值数量. |
 | `offset` | `offset` | Long |  | 如果答案中错过的元素数量,例如,如果 `offset = 10`,答案将从第11个发现的元素开始. |
 | `search` | `search` | String |  | 股票名称搜索. |
-| `status` | `status` | List<com.syt.ozon4j.model.selleractions.SellerActionsListRequestStatusEnum> |  | 股票的状态: - `ACTIVE` 活跃; - `ENDED` 完成; - `PLANNED` 计划; - `PAUSED` 暂停. |
+| `status` | `status` | List<io.github.syttz.ozon4j.model.selleractions.SellerActionsListRequestStatusEnum> |  | 股票的状态: - `ACTIVE` 活跃; - `ENDED` 完成; - `PLANNED` 计划; - `PAUSED` 暂停. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.selleractions.V1SellerActionsListResponse`
+返回类型：`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsListResponse`
 
 ### 错误响应
 
@@ -963,12 +963,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.selleractions.V1SellerActionsVoucherGetRequest request = com.syt.ozon4j.model.selleractions.V1SellerActionsVoucherGetRequest.builder()
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsVoucherGetRequest request = io.github.syttz.ozon4j.model.selleractions.V1SellerActionsVoucherGetRequest.builder()
         .action_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.selleractions.V1SellerActionsVoucherGetResponse response = client.sellerActionsApi().sellerActionsVoucherGet(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsVoucherGetResponse response = client.sellerActionsApi().sellerActionsVoucherGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -978,7 +978,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsVoucherGetResponse response = 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.selleractions.V1SellerActionsVoucherGetRequest`
+`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsVoucherGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -986,7 +986,7 @@ com.syt.ozon4j.model.selleractions.V1SellerActionsVoucherGetResponse response = 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.selleractions.V1SellerActionsVoucherGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.selleractions.V1SellerActionsVoucherGetResponse`
 
 ### 错误响应
 

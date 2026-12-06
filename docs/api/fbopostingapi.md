@@ -31,14 +31,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fboposting.V1PostingCancelRequest request = com.syt.ozon4j.model.fboposting.V1PostingCancelRequest.builder()
+io.github.syttz.ozon4j.model.fboposting.V1PostingCancelRequest request = io.github.syttz.ozon4j.model.fboposting.V1PostingCancelRequest.builder()
         .posting_number("示例值")
         .reason_id(123L)
         .reason_message("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fboposting.V1PostingCancelResponse response = client.fboPostingAPIApi().postingCancel(request);
+io.github.syttz.ozon4j.model.fboposting.V1PostingCancelResponse response = client.fboPostingAPIApi().postingCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -48,7 +48,7 @@ com.syt.ozon4j.model.fboposting.V1PostingCancelResponse response = client.fboPos
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fboposting.V1PostingCancelRequest`
+`io.github.syttz.ozon4j.model.fboposting.V1PostingCancelRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -58,7 +58,7 @@ com.syt.ozon4j.model.fboposting.V1PostingCancelResponse response = client.fboPos
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fboposting.V1PostingCancelResponse`
+返回类型：`io.github.syttz.ozon4j.model.fboposting.V1PostingCancelResponse`
 
 ### 错误响应
 
@@ -86,12 +86,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fboposting.V1PostingCancelStatusRequest request = com.syt.ozon4j.model.fboposting.V1PostingCancelStatusRequest.builder()
+io.github.syttz.ozon4j.model.fboposting.V1PostingCancelStatusRequest request = io.github.syttz.ozon4j.model.fboposting.V1PostingCancelStatusRequest.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fboposting.V1PostingCancelStatusResponse response = client.fboPostingAPIApi().postingCancelStatus(request);
+io.github.syttz.ozon4j.model.fboposting.V1PostingCancelStatusResponse response = client.fboPostingAPIApi().postingCancelStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -101,7 +101,7 @@ com.syt.ozon4j.model.fboposting.V1PostingCancelStatusResponse response = client.
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fboposting.V1PostingCancelStatusRequest`
+`io.github.syttz.ozon4j.model.fboposting.V1PostingCancelStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -109,7 +109,7 @@ com.syt.ozon4j.model.fboposting.V1PostingCancelStatusResponse response = client.
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fboposting.V1PostingCancelStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.fboposting.V1PostingCancelStatusResponse`
 
 ### 错误响应
 
@@ -137,12 +137,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fboposting.V1PostingMarksRequest request = com.syt.ozon4j.model.fboposting.V1PostingMarksRequest.builder()
+io.github.syttz.ozon4j.model.fboposting.V1PostingMarksRequest request = io.github.syttz.ozon4j.model.fboposting.V1PostingMarksRequest.builder()
         .posting_numbers(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fboposting.V1PostingMarksResponse response = client.fboPostingAPIApi().postingMarks(request);
+io.github.syttz.ozon4j.model.fboposting.V1PostingMarksResponse response = client.fboPostingAPIApi().postingMarks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -152,7 +152,7 @@ com.syt.ozon4j.model.fboposting.V1PostingMarksResponse response = client.fboPost
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fboposting.V1PostingMarksRequest`
+`io.github.syttz.ozon4j.model.fboposting.V1PostingMarksRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -160,7 +160,7 @@ com.syt.ozon4j.model.fboposting.V1PostingMarksResponse response = client.fboPost
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fboposting.V1PostingMarksResponse`
+返回类型：`io.github.syttz.ozon4j.model.fboposting.V1PostingMarksResponse`
 
 ### 错误响应
 

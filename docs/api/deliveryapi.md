@@ -33,12 +33,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckRequest request = com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckRequest.builder()
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckRequest request = io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckRequest.builder()
         .client_phone("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckResponse response = client.deliveryAPIApi().deliveryCheck(request);
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckResponse response = client.deliveryAPIApi().deliveryCheck(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -48,7 +48,7 @@ com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckResponse response = client.deliv
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckRequest`
+`io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -56,7 +56,7 @@ com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckResponse response = client.deliv
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckResponse`
 
 ### 错误响应
 
@@ -84,7 +84,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequest request = com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequest.builder()
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequest request = io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequest.builder()
         .buyer_phone("示例值")
         .delivery_schema(V2DeliveryCheckoutRequestV2DeliverySchemaEnum.builder().build())
         .delivery_type(V1DeliveryCheckoutRequestDeliveryType.builder().build())
@@ -92,7 +92,7 @@ com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequest request = com.syt.ozo
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckoutResponse response = client.deliveryAPIApi().deliveryCheckout(request);
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutResponse response = client.deliveryAPIApi().deliveryCheckout(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -102,18 +102,18 @@ com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckoutResponse response = client.de
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequest`
+`io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `buyer_phone` | `buyer_phone` | String |  | 买家的电话号码. |
-| `delivery_schema` | `delivery_schema` | com.syt.ozon4j.model.deliveryapi.V2DeliveryCheckoutRequestV2DeliverySchemaEnum |  |  |
-| `delivery_type` | `delivery_type` | com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequestDeliveryType |  |  |
-| `items` | `items` | List<com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequestItem> |  | 商品信息. |
+| `delivery_schema` | `delivery_schema` | io.github.syttz.ozon4j.model.deliveryapi.V2DeliveryCheckoutRequestV2DeliverySchemaEnum |  |  |
+| `delivery_type` | `delivery_type` | io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequestDeliveryType |  |  |
+| `items` | `items` | List<io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequestItem> |  | 商品信息. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryapi.V1DeliveryCheckoutResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutResponse`
 
 ### 错误响应
 
@@ -141,13 +141,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryapi.V1DeliveryMapRequest request = com.syt.ozon4j.model.deliveryapi.V1DeliveryMapRequest.builder()
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryMapRequest request = io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryMapRequest.builder()
         .viewport(V1DeliveryMapRequestViewport.builder().build())
         .zoom(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryapi.V1DeliveryMapResponse response = client.deliveryAPIApi().deliveryMap(request);
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryMapResponse response = client.deliveryAPIApi().deliveryMap(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -157,16 +157,16 @@ com.syt.ozon4j.model.deliveryapi.V1DeliveryMapResponse response = client.deliver
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryapi.V1DeliveryMapRequest`
+`io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryMapRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `viewport` | `viewport` | com.syt.ozon4j.model.deliveryapi.V1DeliveryMapRequestViewport |  |  |
+| `viewport` | `viewport` | io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryMapRequestViewport |  |  |
 | `zoom` | `zoom` | Integer |  | 图的规模. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryapi.V1DeliveryMapResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryMapResponse`
 
 ### 错误响应
 
@@ -194,12 +194,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryapi.V1DeliveryPointInfoRequest request = com.syt.ozon4j.model.deliveryapi.V1DeliveryPointInfoRequest.builder()
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointInfoRequest request = io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointInfoRequest.builder()
         .map_point_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryapi.V1DeliveryPointInfoResponse response = client.deliveryAPIApi().deliveryPointInfo(request);
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointInfoResponse response = client.deliveryAPIApi().deliveryPointInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -209,7 +209,7 @@ com.syt.ozon4j.model.deliveryapi.V1DeliveryPointInfoResponse response = client.d
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryapi.V1DeliveryPointInfoRequest`
+`io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -217,7 +217,7 @@ com.syt.ozon4j.model.deliveryapi.V1DeliveryPointInfoResponse response = client.d
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryapi.V1DeliveryPointInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointInfoResponse`
 
 ### 错误响应
 
@@ -245,7 +245,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.deliveryapi.V1DeliveryPointListResponse response = client.deliveryAPIApi().deliveryPointList();
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointListResponse response = client.deliveryAPIApi().deliveryPointList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -255,7 +255,7 @@ com.syt.ozon4j.model.deliveryapi.V1DeliveryPointListResponse response = client.d
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryapi.V1DeliveryPointListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointListResponse`
 
 ### 错误响应
 

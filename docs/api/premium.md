@@ -38,13 +38,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.ChatChatSendMessageRequest request = com.syt.ozon4j.model.premium.ChatChatSendMessageRequest.builder()
+io.github.syttz.ozon4j.model.premium.ChatChatSendMessageRequest request = io.github.syttz.ozon4j.model.premium.ChatChatSendMessageRequest.builder()
         .chat_id("示例值")
         .text("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.ChatChatSendMessageResponse response = client.premiumApi().chatSendMessage(request);
+io.github.syttz.ozon4j.model.premium.ChatChatSendMessageResponse response = client.premiumApi().chatSendMessage(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -54,7 +54,7 @@ com.syt.ozon4j.model.premium.ChatChatSendMessageResponse response = client.premi
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.ChatChatSendMessageRequest`
+`io.github.syttz.ozon4j.model.premium.ChatChatSendMessageRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -63,7 +63,7 @@ com.syt.ozon4j.model.premium.ChatChatSendMessageResponse response = client.premi
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.ChatChatSendMessageResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.ChatChatSendMessageResponse`
 
 ### 错误响应
 
@@ -95,12 +95,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.ChatChatStartRequest request = com.syt.ozon4j.model.premium.ChatChatStartRequest.builder()
+io.github.syttz.ozon4j.model.premium.ChatChatStartRequest request = io.github.syttz.ozon4j.model.premium.ChatChatStartRequest.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.ChatChatStartResponse response = client.premiumApi().chatStart(request);
+io.github.syttz.ozon4j.model.premium.ChatChatStartResponse response = client.premiumApi().chatStart(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -110,7 +110,7 @@ com.syt.ozon4j.model.premium.ChatChatStartResponse response = client.premiumApi(
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.ChatChatStartRequest`
+`io.github.syttz.ozon4j.model.premium.ChatChatStartRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -118,7 +118,7 @@ com.syt.ozon4j.model.premium.ChatChatStartResponse response = client.premiumApi(
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.ChatChatStartResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.ChatChatStartResponse`
 
 ### 错误响应
 
@@ -150,13 +150,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.ChatRead request = com.syt.ozon4j.model.premium.ChatRead.builder()
+io.github.syttz.ozon4j.model.premium.ChatRead request = io.github.syttz.ozon4j.model.premium.ChatRead.builder()
         .chat_id("示例值")
         .from_message_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.V2ChatReadResponse response = client.premiumApi().chatReadV2(request);
+io.github.syttz.ozon4j.model.premium.V2ChatReadResponse response = client.premiumApi().chatReadV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -166,7 +166,7 @@ com.syt.ozon4j.model.premium.V2ChatReadResponse response = client.premiumApi().c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.ChatRead`
+`io.github.syttz.ozon4j.model.premium.ChatRead`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -175,7 +175,7 @@ com.syt.ozon4j.model.premium.V2ChatReadResponse response = client.premiumApi().c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.V2ChatReadResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.V2ChatReadResponse`
 
 ### 错误响应
 
@@ -207,7 +207,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.AnalyticsAnalyticsGetDataRequest request = com.syt.ozon4j.model.premium.AnalyticsAnalyticsGetDataRequest.builder()
+io.github.syttz.ozon4j.model.premium.AnalyticsAnalyticsGetDataRequest request = io.github.syttz.ozon4j.model.premium.AnalyticsAnalyticsGetDataRequest.builder()
         .date_from("示例值")
         .date_to("示例值")
         .dimension(List.of())
@@ -215,7 +215,7 @@ com.syt.ozon4j.model.premium.AnalyticsAnalyticsGetDataRequest request = com.syt.
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.AnalyticsAnalyticsGetDataResponse response = client.premiumApi().analyticsGetData(request);
+io.github.syttz.ozon4j.model.premium.AnalyticsAnalyticsGetDataResponse response = client.premiumApi().analyticsGetData(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -225,22 +225,22 @@ com.syt.ozon4j.model.premium.AnalyticsAnalyticsGetDataResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.AnalyticsAnalyticsGetDataRequest`
+`io.github.syttz.ozon4j.model.premium.AnalyticsAnalyticsGetDataRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `date_from` | `date_from` | String | 是 | 如果您没有Premium订阅,请输入过去三个月的日期. |
 | `date_to` | `date_to` | String | 是 | 报表的数据日期. |
-| `dimension` | `dimension` | List<com.syt.ozon4j.model.premium.SellerserviceanalyticsDimension> | 是 | 团队数据. 团队方式,所有卖家可用: - `unknownDimension` 未知尺寸; - `sku` 商品标识符; - `spu` 商品标识符 联合卡; - `day` 日; - `week` 周; - `month` 月. 团... |
-| `filters` | `filters` | List<com.syt.ozon4j.model.premium.AnalyticsFilter> |  | 光器. |
+| `dimension` | `dimension` | List<io.github.syttz.ozon4j.model.premium.SellerserviceanalyticsDimension> | 是 | 团队数据. 团队方式,所有卖家可用: - `unknownDimension` 未知尺寸; - `sku` 商品标识符; - `spu` 商品标识符 联合卡; - `day` 日; - `week` 周; - `month` 月. 团... |
+| `filters` | `filters` | List<io.github.syttz.ozon4j.model.premium.AnalyticsFilter> |  | 光器. |
 | `limit` | `limit` | Long | 是 | 答案中的值数: - 最多1000, - 最少1. |
-| `metrics` | `metrics` | List<com.syt.ozon4j.model.premium.AnalyticsMetric> | 是 | 如果有更多的,你会得到一个错误的`InvalidArgument`. 列表的米,第二个将形成一个报表. 列表可供所有卖家使用: - `revenue` 订单, - `ordered_units` 订单商品. 列表仅供注册的卖家使用 [... |
+| `metrics` | `metrics` | List<io.github.syttz.ozon4j.model.premium.AnalyticsMetric> | 是 | 如果有更多的,你会得到一个错误的`InvalidArgument`. 列表的米,第二个将形成一个报表. 列表可供所有卖家使用: - `revenue` 订单, - `ordered_units` 订单商品. 列表仅供注册的卖家使用 [... |
 | `offset` | `offset` | Long |  | 如果答案中错过的元素数量,例如,如果 `offset = 10`,答案将从第11个发现的元素开始. |
-| `sort` | `sort` | List<com.syt.ozon4j.model.premium.AnalyticsSorting> |  | 报表的排序设置. |
+| `sort` | `sort` | List<io.github.syttz.ozon4j.model.premium.AnalyticsSorting> |  | 报表的排序设置. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.AnalyticsAnalyticsGetDataResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.AnalyticsAnalyticsGetDataResponse`
 
 ### 错误响应
 
@@ -272,7 +272,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesRequest request = com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesRequest.builder()
+io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesRequest request = io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesRequest.builder()
         .date_from(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .date_to(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .page(123L)
@@ -280,7 +280,7 @@ com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesRequest request = com.syt.
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesResponse response = client.premiumApi().analyticsProductQueries(request);
+io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesResponse response = client.premiumApi().analyticsProductQueries(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -290,7 +290,7 @@ com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesRequest`
+`io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -299,12 +299,12 @@ com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesResponse response = client
 | `page` | `page` | Integer |  | 索引返回的页面. |
 | `page_size` | `page_size` | Integer | 是 | 页面上的元素数量. |
 | `skus` | `skus` | List<Long> | 是 | 产品标识符的 SKU 列表, Ozon 系统中的产品标识符. |
-| `sort_by` | `sort_by` | com.syt.ozon4j.model.premium.AnalyticsProductQueriesRequestSortBy |  |  |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.premium.AnalyticsProductQueriesRequestSortDir |  |  |
+| `sort_by` | `sort_by` | io.github.syttz.ozon4j.model.premium.AnalyticsProductQueriesRequestSortBy |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.premium.AnalyticsProductQueriesRequestSortDir |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesResponse`
 
 ### 错误响应
 
@@ -336,7 +336,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequest request = com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequest.builder()
+io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequest request = io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequest.builder()
         .date_from(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .date_to(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .limit_by_sku(123L)
@@ -344,7 +344,7 @@ com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequest request = c
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsResponse response = client.premiumApi().analyticsProductQueriesDetails(request);
+io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsResponse response = client.premiumApi().analyticsProductQueriesDetails(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -354,7 +354,7 @@ com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequest`
+`io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -364,12 +364,12 @@ com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsResponse response =
 | `page` | `page` | Integer |  | 返回请求的页面号码. |
 | `page_size` | `page_size` | Integer | 是 | 页面上的元素数量. |
 | `skus` | `skus` | List<Long> | 是 | 产品标识符的 SKU 列表, Ozon 系统中的产品标识符. |
-| `sort_by` | `sort_by` | com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequestSortBy |  |  |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequestSortDir |  |  |
+| `sort_by` | `sort_by` | io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequestSortBy |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequestSortDir |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsResponse`
 
 ### 错误响应
 
@@ -401,14 +401,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.V1GetRealizationReportByDayRequest request = com.syt.ozon4j.model.premium.V1GetRealizationReportByDayRequest.builder()
+io.github.syttz.ozon4j.model.premium.V1GetRealizationReportByDayRequest request = io.github.syttz.ozon4j.model.premium.V1GetRealizationReportByDayRequest.builder()
         .day(123L)
         .month(123L)
         .year(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.GetRealizationReportByDayResponse response = client.premiumApi().getRealizationByDayReportV1(request);
+io.github.syttz.ozon4j.model.premium.GetRealizationReportByDayResponse response = client.premiumApi().getRealizationByDayReportV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -418,7 +418,7 @@ com.syt.ozon4j.model.premium.GetRealizationReportByDayResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.V1GetRealizationReportByDayRequest`
+`io.github.syttz.ozon4j.model.premium.V1GetRealizationReportByDayRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -428,7 +428,7 @@ com.syt.ozon4j.model.premium.GetRealizationReportByDayResponse response = client
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.GetRealizationReportByDayResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.GetRealizationReportByDayResponse`
 
 ### 错误响应
 
@@ -460,7 +460,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.V1SearchQueriesTextRequest request = com.syt.ozon4j.model.premium.V1SearchQueriesTextRequest.builder()
+io.github.syttz.ozon4j.model.premium.V1SearchQueriesTextRequest request = io.github.syttz.ozon4j.model.premium.V1SearchQueriesTextRequest.builder()
         .limit("示例值")
         .offset("示例值")
         .sort_by(SearchQueriesTextRequestSortBy.builder().build())
@@ -468,7 +468,7 @@ com.syt.ozon4j.model.premium.V1SearchQueriesTextRequest request = com.syt.ozon4j
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.V1SearchQueriesTextResponse response = client.premiumApi().searchQueriesText(request);
+io.github.syttz.ozon4j.model.premium.V1SearchQueriesTextResponse response = client.premiumApi().searchQueriesText(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -478,19 +478,19 @@ com.syt.ozon4j.model.premium.V1SearchQueriesTextResponse response = client.premi
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.V1SearchQueriesTextRequest`
+`io.github.syttz.ozon4j.model.premium.V1SearchQueriesTextRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `limit` | `limit` | Long | 是 | 页面上的值数量. |
 | `offset` | `offset` | Long | 是 | 答案中被遗漏的元素数量. |
-| `sort_by` | `sort_by` | com.syt.ozon4j.model.premium.SearchQueriesTextRequestSortBy |  |  |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.premium.SearchQueriesTextRequestSortDir |  |  |
+| `sort_by` | `sort_by` | io.github.syttz.ozon4j.model.premium.SearchQueriesTextRequestSortBy |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.premium.SearchQueriesTextRequestSortDir |  |  |
 | `text` | `text` | String | 是 | 通过文字搜索. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.V1SearchQueriesTextResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.V1SearchQueriesTextResponse`
 
 ### 错误响应
 
@@ -522,13 +522,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.V1SearchQueriesTopRequest request = com.syt.ozon4j.model.premium.V1SearchQueriesTopRequest.builder()
+io.github.syttz.ozon4j.model.premium.V1SearchQueriesTopRequest request = io.github.syttz.ozon4j.model.premium.V1SearchQueriesTopRequest.builder()
         .limit("示例值")
         .offset("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.V1SearchQueriesTopResponse response = client.premiumApi().searchQueriesTop(request);
+io.github.syttz.ozon4j.model.premium.V1SearchQueriesTopResponse response = client.premiumApi().searchQueriesTop(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -538,7 +538,7 @@ com.syt.ozon4j.model.premium.V1SearchQueriesTopResponse response = client.premiu
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.V1SearchQueriesTopRequest`
+`io.github.syttz.ozon4j.model.premium.V1SearchQueriesTopRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -547,7 +547,7 @@ com.syt.ozon4j.model.premium.V1SearchQueriesTopResponse response = client.premiu
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.V1SearchQueriesTopResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.V1SearchQueriesTopResponse`
 
 ### 错误响应
 
@@ -579,12 +579,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.premium.V1ProductPricesDetailsRequest request = com.syt.ozon4j.model.premium.V1ProductPricesDetailsRequest.builder()
+io.github.syttz.ozon4j.model.premium.V1ProductPricesDetailsRequest request = io.github.syttz.ozon4j.model.premium.V1ProductPricesDetailsRequest.builder()
         .skus(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.premium.V1ProductPricesDetailsResponse response = client.premiumApi().productPricesDetails(request);
+io.github.syttz.ozon4j.model.premium.V1ProductPricesDetailsResponse response = client.premiumApi().productPricesDetails(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -594,7 +594,7 @@ com.syt.ozon4j.model.premium.V1ProductPricesDetailsResponse response = client.pr
 
 ### 请求参数
 
-`com.syt.ozon4j.model.premium.V1ProductPricesDetailsRequest`
+`io.github.syttz.ozon4j.model.premium.V1ProductPricesDetailsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -602,7 +602,7 @@ com.syt.ozon4j.model.premium.V1ProductPricesDetailsResponse response = client.pr
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.premium.V1ProductPricesDetailsResponse`
+返回类型：`io.github.syttz.ozon4j.model.premium.V1ProductPricesDetailsResponse`
 
 ### 错误响应
 

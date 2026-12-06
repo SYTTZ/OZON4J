@@ -29,13 +29,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.brandapi.BrandBrandCompanyCertificationListRequest request = com.syt.ozon4j.model.brandapi.BrandBrandCompanyCertificationListRequest.builder()
+io.github.syttz.ozon4j.model.brandapi.BrandBrandCompanyCertificationListRequest request = io.github.syttz.ozon4j.model.brandapi.BrandBrandCompanyCertificationListRequest.builder()
         .page(123L)
         .page_size(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.brandapi.BrandBrandCompanyCertificationListResponse response = client.brandAPIApi().brandCompanyCertificationList(request);
+io.github.syttz.ozon4j.model.brandapi.BrandBrandCompanyCertificationListResponse response = client.brandAPIApi().brandCompanyCertificationList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -45,7 +45,7 @@ com.syt.ozon4j.model.brandapi.BrandBrandCompanyCertificationListResponse respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.brandapi.BrandBrandCompanyCertificationListRequest`
+`io.github.syttz.ozon4j.model.brandapi.BrandBrandCompanyCertificationListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -54,7 +54,7 @@ com.syt.ozon4j.model.brandapi.BrandBrandCompanyCertificationListResponse respons
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.brandapi.BrandBrandCompanyCertificationListResponse`
+返回类型：`io.github.syttz.ozon4j.model.brandapi.BrandBrandCompanyCertificationListResponse`
 
 ### 错误响应
 

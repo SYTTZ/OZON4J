@@ -31,14 +31,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsListRequest request = com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsListRequest.builder()
+io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsListRequest request = io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsListRequest.builder()
         .filter(V2ReturnsRfbsFilter.builder().build())
         .last_id(123L)
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsListResponse response = client.rfbsReturnsAPIApi().returnsRfbsListV2(request);
+io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsListResponse response = client.rfbsReturnsAPIApi().returnsRfbsListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -48,17 +48,17 @@ com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsListResponse response = client.rfb
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsListRequest`
+`io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsFilter |  |  |
 | `last_id` | `last_id` | Integer |  | 在页面上最后值的识别符 `return_id`. |
 | `limit` | `limit` | Integer | 是 | 答案中的数值. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsListResponse`
+返回类型：`io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsListResponse`
 
 ### 错误响应
 
@@ -90,12 +90,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetRequest request = com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetRequest.builder()
+io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetRequest request = io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetRequest.builder()
         .return_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetResponse response = client.rfbsReturnsAPIApi().returnsRfbsGetV2(request);
+io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetResponse response = client.rfbsReturnsAPIApi().returnsRfbsGetV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -105,7 +105,7 @@ com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetResponse response = client.rfbs
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetRequest`
+`io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -113,7 +113,7 @@ com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetResponse response = client.rfbs
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetResponse`
 
 ### 错误响应
 
@@ -145,7 +145,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbsreturns.V1ReturnsRfbsActionSetRequest request = com.syt.ozon4j.model.rfbsreturns.V1ReturnsRfbsActionSetRequest.builder()
+io.github.syttz.ozon4j.model.rfbsreturns.V1ReturnsRfbsActionSetRequest request = io.github.syttz.ozon4j.model.rfbsreturns.V1ReturnsRfbsActionSetRequest.builder()
         .comment("示例值")
         .compensation_amount(0.0)
         .id(123L)
@@ -163,7 +163,7 @@ OzonHttpClient.Empty response = client.rfbsReturnsAPIApi().returnsRfbsActionSet(
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbsreturns.V1ReturnsRfbsActionSetRequest`
+`io.github.syttz.ozon4j.model.rfbsreturns.V1ReturnsRfbsActionSetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |

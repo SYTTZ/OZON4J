@@ -38,7 +38,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequest.builder()
         .bundle_id("示例值")
         .delivery_details(V1FbpDraftDirectSellerDlvCreateRequestDirectDetails.builder().build())
         .package_units_count(123L)
@@ -46,7 +46,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequest request 
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateResponse response = client.draftDirectFBPApi().fbpDraftDirectSellerDlvCreate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateResponse response = client.draftDirectFBPApi().fbpDraftDirectSellerDlvCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -56,18 +56,18 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateResponse respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `bundle_id` | `bundle_id` | String | 是 | 商品的认证清单的标识符. |
-| `delivery_details` | `delivery_details` | com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequestDirectDetails | 是 |  |
+| `delivery_details` | `delivery_details` | io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequestDirectDetails | 是 |  |
 | `package_units_count` | `package_units_count` | Integer | 是 | 货物量. |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 卖家的仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateResponse`
 
 ### 错误响应
 
@@ -95,7 +95,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditRequest.builder()
         .driver_name("示例值")
         .row_version(123L)
         .supply_id("示例值")
@@ -103,7 +103,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditRequest request = 
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditResponse response = client.draftDirectFBPApi().fbpDraftDirectSellerDlvEdit(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditResponse response = client.draftDirectFBPApi().fbpDraftDirectSellerDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -113,7 +113,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -125,7 +125,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditResponse response 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditResponse`
 
 ### 错误响应
 
@@ -153,14 +153,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditRequest.builder()
         .row_version(123L)
         .supply_id("示例值")
         .timeslot_start(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditResponse response = client.draftDirectFBPApi().fbpDraftDirectTimeslotEdit(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditResponse response = client.draftDirectFBPApi().fbpDraftDirectTimeslotEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -170,7 +170,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -180,7 +180,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditResponse response =
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditResponse`
 
 ### 错误响应
 
@@ -208,7 +208,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotRequest.builder()
         .bundle_id("示例值")
         .interval_end(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .interval_start(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
@@ -216,7 +216,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotRequest request = co
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotResponse response = client.draftDirectFBPApi().fbpDraftDirectGetTimeslot(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotResponse response = client.draftDirectFBPApi().fbpDraftDirectGetTimeslot(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -226,7 +226,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotResponse response = 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -237,7 +237,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotResponse response = 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotResponse`
 
 ### 错误响应
 
@@ -265,7 +265,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequest.builder()
         .bundle_id("示例值")
         .delivery_details(V1FbpDraftDirectCreateRequestDirectDetails.builder().build())
         .package_units_count(123L)
@@ -273,7 +273,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequest request = com.syt
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectCreateResponse response = client.draftDirectFBPApi().fbpDraftDirectCreate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectCreateResponse response = client.draftDirectFBPApi().fbpDraftDirectCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -283,18 +283,18 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectCreateResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `bundle_id` | `bundle_id` | String | 是 | 验证商品清单的身份标识符. |
-| `delivery_details` | `delivery_details` | com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequestDirectDetails | 是 |  |
+| `delivery_details` | `delivery_details` | io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequestDirectDetails | 是 |  |
 | `package_units_count` | `package_units_count` | Integer | 是 | 包装单位数量 |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectCreateResponse`
 
 ### 错误响应
 
@@ -322,12 +322,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteRequest.builder()
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteResponse response = client.draftDirectFBPApi().fbpDraftDirectDelete(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteResponse response = client.draftDirectFBPApi().fbpDraftDirectDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -337,7 +337,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -345,7 +345,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteResponse`
 
 ### 错误响应
 
@@ -373,13 +373,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateRequest.builder()
         .skus(List.of())
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateResponse response = client.draftDirectFBPApi().fbpDraftDirectProductValidate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateResponse response = client.draftDirectFBPApi().fbpDraftDirectProductValidate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -389,16 +389,16 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateResponse respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `skus` | `skus` | List<com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateRequestSkuItem> | 是 | 在Ozon系统中的商品标识符 |
+| `skus` | `skus` | List<io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateRequestSkuItem> | 是 | 在Ozon系统中的商品标识符 |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateResponse`
 
 ### 错误响应
 
@@ -426,13 +426,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateRequest.builder()
         .row_version(123L)
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateResponse response = client.draftDirectFBPApi().fbpDraftDirectRegistrate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateResponse response = client.draftDirectFBPApi().fbpDraftDirectRegistrate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -442,7 +442,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -451,7 +451,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateResponse response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateResponse`
 
 ### 错误响应
 
@@ -479,7 +479,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequest.builder()
         .bundle_id("示例值")
         .delivery_details(V1FbpDraftDirectTplDlvCreateRequestDirectDetails.builder().build())
         .package_units_count(123L)
@@ -487,7 +487,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequest request = c
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateResponse response = client.draftDirectFBPApi().fbpDraftDirectTplDlvCreate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateResponse response = client.draftDirectFBPApi().fbpDraftDirectTplDlvCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -497,18 +497,18 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `bundle_id` | `bundle_id` | String | 是 | 套件的标识符. |
-| `delivery_details` | `delivery_details` | com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequestDirectDetails | 是 |  |
+| `delivery_details` | `delivery_details` | io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequestDirectDetails | 是 |  |
 | `package_units_count` | `package_units_count` | Integer | 是 | 货物量. |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateResponse`
 
 ### 错误响应
 
@@ -536,7 +536,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditRequest request = com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditRequest.builder()
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditRequest request = io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditRequest.builder()
         .row_version(123L)
         .supply_id("示例值")
         .tracking_number("示例值")
@@ -544,7 +544,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditRequest request = com
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditResponse response = client.draftDirectFBPApi().fbpDraftDirectTplDlvEdit(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditResponse response = client.draftDirectFBPApi().fbpDraftDirectTplDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -554,7 +554,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditRequest`
+`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -565,7 +565,7 @@ com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditResponse response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditResponse`
 
 ### 错误响应
 

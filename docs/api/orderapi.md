@@ -33,14 +33,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderapi.V1OrderCancelRequest request = com.syt.ozon4j.model.orderapi.V1OrderCancelRequest.builder()
+io.github.syttz.ozon4j.model.orderapi.V1OrderCancelRequest request = io.github.syttz.ozon4j.model.orderapi.V1OrderCancelRequest.builder()
         .order_number("示例值")
         .reason_id(123L)
         .reason_message("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderapi.V1OrderCancelResponse response = client.orderAPIApi().orderCancel(request);
+io.github.syttz.ozon4j.model.orderapi.V1OrderCancelResponse response = client.orderAPIApi().orderCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -50,7 +50,7 @@ com.syt.ozon4j.model.orderapi.V1OrderCancelResponse response = client.orderAPIAp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderapi.V1OrderCancelRequest`
+`io.github.syttz.ozon4j.model.orderapi.V1OrderCancelRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -60,7 +60,7 @@ com.syt.ozon4j.model.orderapi.V1OrderCancelResponse response = client.orderAPIAp
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderapi.V1OrderCancelResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderapi.V1OrderCancelResponse`
 
 ### 错误响应
 
@@ -88,12 +88,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderapi.V1OrderCancelCheckRequest request = com.syt.ozon4j.model.orderapi.V1OrderCancelCheckRequest.builder()
+io.github.syttz.ozon4j.model.orderapi.V1OrderCancelCheckRequest request = io.github.syttz.ozon4j.model.orderapi.V1OrderCancelCheckRequest.builder()
         .order_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderapi.V1OrderCancelCheckResponse response = client.orderAPIApi().orderCancelCheck(request);
+io.github.syttz.ozon4j.model.orderapi.V1OrderCancelCheckResponse response = client.orderAPIApi().orderCancelCheck(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -103,7 +103,7 @@ com.syt.ozon4j.model.orderapi.V1OrderCancelCheckResponse response = client.order
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderapi.V1OrderCancelCheckRequest`
+`io.github.syttz.ozon4j.model.orderapi.V1OrderCancelCheckRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -111,7 +111,7 @@ com.syt.ozon4j.model.orderapi.V1OrderCancelCheckResponse response = client.order
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderapi.V1OrderCancelCheckResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderapi.V1OrderCancelCheckResponse`
 
 ### 错误响应
 
@@ -139,12 +139,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderapi.V1OrderCancelStatusRequest request = com.syt.ozon4j.model.orderapi.V1OrderCancelStatusRequest.builder()
+io.github.syttz.ozon4j.model.orderapi.V1OrderCancelStatusRequest request = io.github.syttz.ozon4j.model.orderapi.V1OrderCancelStatusRequest.builder()
         .order_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderapi.V1OrderCancelStatusResponse response = client.orderAPIApi().orderCancelStatus(request);
+io.github.syttz.ozon4j.model.orderapi.V1OrderCancelStatusResponse response = client.orderAPIApi().orderCancelStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -154,7 +154,7 @@ com.syt.ozon4j.model.orderapi.V1OrderCancelStatusResponse response = client.orde
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderapi.V1OrderCancelStatusRequest`
+`io.github.syttz.ozon4j.model.orderapi.V1OrderCancelStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -162,7 +162,7 @@ com.syt.ozon4j.model.orderapi.V1OrderCancelStatusResponse response = client.orde
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderapi.V1OrderCancelStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderapi.V1OrderCancelStatusResponse`
 
 ### 错误响应
 
@@ -190,7 +190,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderapi.V1OrderCreateRequest request = com.syt.ozon4j.model.orderapi.V1OrderCreateRequest.builder()
+io.github.syttz.ozon4j.model.orderapi.V1OrderCreateRequest request = io.github.syttz.ozon4j.model.orderapi.V1OrderCreateRequest.builder()
         .buyer(OrderCreateRequestBuyer.builder().build())
         .delivery(OrderCreateRequestDelivery.builder().build())
         .delivery_schema(OrderCreateRequestV2DeliverySchemaEnum.builder().build())
@@ -198,7 +198,7 @@ com.syt.ozon4j.model.orderapi.V1OrderCreateRequest request = com.syt.ozon4j.mode
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderapi.V1OrderCreateResponse response = client.orderAPIApi().orderCreate(request);
+io.github.syttz.ozon4j.model.orderapi.V1OrderCreateResponse response = client.orderAPIApi().orderCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -208,19 +208,19 @@ com.syt.ozon4j.model.orderapi.V1OrderCreateResponse response = client.orderAPIAp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderapi.V1OrderCreateRequest`
+`io.github.syttz.ozon4j.model.orderapi.V1OrderCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `buyer` | `buyer` | com.syt.ozon4j.model.orderapi.OrderCreateRequestBuyer | 是 |  |
-| `delivery` | `delivery` | com.syt.ozon4j.model.orderapi.OrderCreateRequestDelivery | 是 |  |
-| `delivery_schema` | `delivery_schema` | com.syt.ozon4j.model.orderapi.OrderCreateRequestV2DeliverySchemaEnum | 是 |  |
-| `recipient` | `recipient` | com.syt.ozon4j.model.orderapi.OrderCreateRequestRecipient | 是 |  |
-| `splits` | `splits` | List<com.syt.ozon4j.model.orderapi.OrderCreateRequestSplit> | 是 | 关于货物信息. |
+| `buyer` | `buyer` | io.github.syttz.ozon4j.model.orderapi.OrderCreateRequestBuyer | 是 |  |
+| `delivery` | `delivery` | io.github.syttz.ozon4j.model.orderapi.OrderCreateRequestDelivery | 是 |  |
+| `delivery_schema` | `delivery_schema` | io.github.syttz.ozon4j.model.orderapi.OrderCreateRequestV2DeliverySchemaEnum | 是 |  |
+| `recipient` | `recipient` | io.github.syttz.ozon4j.model.orderapi.OrderCreateRequestRecipient | 是 |  |
+| `splits` | `splits` | List<io.github.syttz.ozon4j.model.orderapi.OrderCreateRequestSplit> | 是 | 关于货物信息. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderapi.V1OrderCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderapi.V1OrderCreateResponse`
 
 ### 错误响应
 
@@ -248,12 +248,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderapi.Orderv1OrderCodeGetRequest request = com.syt.ozon4j.model.orderapi.Orderv1OrderCodeGetRequest.builder()
+io.github.syttz.ozon4j.model.orderapi.Orderv1OrderCodeGetRequest request = io.github.syttz.ozon4j.model.orderapi.Orderv1OrderCodeGetRequest.builder()
         .order_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderapi.Orderv1OrderCodeGetResponse response = client.orderAPIApi().orderCodeGet(request);
+io.github.syttz.ozon4j.model.orderapi.Orderv1OrderCodeGetResponse response = client.orderAPIApi().orderCodeGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -263,7 +263,7 @@ com.syt.ozon4j.model.orderapi.Orderv1OrderCodeGetResponse response = client.orde
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderapi.Orderv1OrderCodeGetRequest`
+`io.github.syttz.ozon4j.model.orderapi.Orderv1OrderCodeGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -271,7 +271,7 @@ com.syt.ozon4j.model.orderapi.Orderv1OrderCodeGetResponse response = client.orde
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderapi.Orderv1OrderCodeGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderapi.Orderv1OrderCodeGetResponse`
 
 ### 错误响应
 

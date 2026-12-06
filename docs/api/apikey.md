@@ -29,7 +29,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.apikey.V1RolesByTokenResponse response = client.apIkeyApi().rolesByToken();
+io.github.syttz.ozon4j.model.apikey.V1RolesByTokenResponse response = client.apIkeyApi().rolesByToken();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -39,7 +39,7 @@ com.syt.ozon4j.model.apikey.V1RolesByTokenResponse response = client.apIkeyApi()
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.apikey.V1RolesByTokenResponse`
+返回类型：`io.github.syttz.ozon4j.model.apikey.V1RolesByTokenResponse`
 
 ### 错误响应
 

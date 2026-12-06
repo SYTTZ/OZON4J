@@ -40,7 +40,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.V1CommentCreateRequest request = com.syt.ozon4j.model.reviewapi.V1CommentCreateRequest.builder()
+io.github.syttz.ozon4j.model.reviewapi.V1CommentCreateRequest request = io.github.syttz.ozon4j.model.reviewapi.V1CommentCreateRequest.builder()
         .mark_review_as_processed(true)
         .parent_comment_id("示例值")
         .review_id("示例值")
@@ -48,7 +48,7 @@ com.syt.ozon4j.model.reviewapi.V1CommentCreateRequest request = com.syt.ozon4j.m
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.reviewapi.V1CommentCreateResponse response = client.reviewAPIApi().commentCreate(request);
+io.github.syttz.ozon4j.model.reviewapi.V1CommentCreateResponse response = client.reviewAPIApi().commentCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -58,7 +58,7 @@ com.syt.ozon4j.model.reviewapi.V1CommentCreateResponse response = client.reviewA
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.V1CommentCreateRequest`
+`io.github.syttz.ozon4j.model.reviewapi.V1CommentCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -69,7 +69,7 @@ com.syt.ozon4j.model.reviewapi.V1CommentCreateResponse response = client.reviewA
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reviewapi.V1CommentCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.reviewapi.V1CommentCreateResponse`
 
 ### 错误响应
 
@@ -97,7 +97,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.V1CommentDeleteRequest request = com.syt.ozon4j.model.reviewapi.V1CommentDeleteRequest.builder()
+io.github.syttz.ozon4j.model.reviewapi.V1CommentDeleteRequest request = io.github.syttz.ozon4j.model.reviewapi.V1CommentDeleteRequest.builder()
         .comment_id("示例值")
         .build();
 
@@ -112,7 +112,7 @@ OzonHttpClient.Empty response = client.reviewAPIApi().commentDelete(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.V1CommentDeleteRequest`
+`io.github.syttz.ozon4j.model.reviewapi.V1CommentDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -148,7 +148,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.Reviewv2ReviewCommentDeleteV2Request request = com.syt.ozon4j.model.reviewapi.Reviewv2ReviewCommentDeleteV2Request.builder()
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewCommentDeleteV2Request request = io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewCommentDeleteV2Request.builder()
         .comment_id("示例值")
         .sku(123L)
         .build();
@@ -164,7 +164,7 @@ OzonHttpClient.Empty response = client.reviewAPIApi().reviewCommentDeleteV2(requ
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.Reviewv2ReviewCommentDeleteV2Request`
+`io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewCommentDeleteV2Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -201,7 +201,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.V1CommentListRequest request = com.syt.ozon4j.model.reviewapi.V1CommentListRequest.builder()
+io.github.syttz.ozon4j.model.reviewapi.V1CommentListRequest request = io.github.syttz.ozon4j.model.reviewapi.V1CommentListRequest.builder()
         .filter(Reviewv1CommentListRequestFilter.builder().build())
         .limit(123L)
         .offset(123L)
@@ -209,7 +209,7 @@ com.syt.ozon4j.model.reviewapi.V1CommentListRequest request = com.syt.ozon4j.mod
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.reviewapi.V1CommentListResponse response = client.reviewAPIApi().commentList(request);
+io.github.syttz.ozon4j.model.reviewapi.V1CommentListResponse response = client.reviewAPIApi().commentList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -219,19 +219,19 @@ com.syt.ozon4j.model.reviewapi.V1CommentListResponse response = client.reviewAPI
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.V1CommentListRequest`
+`io.github.syttz.ozon4j.model.reviewapi.V1CommentListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.reviewapi.Reviewv1CommentListRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.reviewapi.Reviewv1CommentListRequestFilter |  |  |
 | `limit` | `limit` | Integer | 是 | 答案中的值限制. 最低20. 最高100. |
 | `offset` | `offset` | Integer |  | 答案中将被遗漏的元素数量.例如,如果是`offset = 10`,答案将从找到的元素第11个开始. |
 | `review_id` | `review_id` | String |  | 报名证. |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.reviewapi.V1CommentSort |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.reviewapi.V1CommentSort |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reviewapi.V1CommentListResponse`
+返回类型：`io.github.syttz.ozon4j.model.reviewapi.V1CommentListResponse`
 
 ### 错误响应
 
@@ -259,7 +259,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.V1ReviewChangeStatusRequest request = com.syt.ozon4j.model.reviewapi.V1ReviewChangeStatusRequest.builder()
+io.github.syttz.ozon4j.model.reviewapi.V1ReviewChangeStatusRequest request = io.github.syttz.ozon4j.model.reviewapi.V1ReviewChangeStatusRequest.builder()
         .review_ids(List.of())
         .status("示例值")
         .build();
@@ -275,7 +275,7 @@ OzonHttpClient.Empty response = client.reviewAPIApi().reviewChangeStatus(request
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.V1ReviewChangeStatusRequest`
+`io.github.syttz.ozon4j.model.reviewapi.V1ReviewChangeStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -312,7 +312,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.Reviewv2ReviewChangeStatusV2Request request = com.syt.ozon4j.model.reviewapi.Reviewv2ReviewChangeStatusV2Request.builder()
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewChangeStatusV2Request request = io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewChangeStatusV2Request.builder()
         .review_ids(List.of())
         .status(Reviewv2ReviewChangeStatusV2RequestStatusEnum.builder().build())
         .build();
@@ -328,12 +328,12 @@ OzonHttpClient.Empty response = client.reviewAPIApi().reviewChangeStatusV2(reque
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.Reviewv2ReviewChangeStatusV2Request`
+`io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewChangeStatusV2Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `review_ids` | `review_ids` | List<String> |  | 评论标识符的列表. |
-| `status` | `status` | com.syt.ozon4j.model.reviewapi.Reviewv2ReviewChangeStatusV2RequestStatusEnum |  |  |
+| `status` | `status` | io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewChangeStatusV2RequestStatusEnum |  |  |
 
 ### 错误响应
 
@@ -365,7 +365,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.reviewapi.V1ReviewCountResponse response = client.reviewAPIApi().reviewCount();
+io.github.syttz.ozon4j.model.reviewapi.V1ReviewCountResponse response = client.reviewAPIApi().reviewCount();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -375,7 +375,7 @@ com.syt.ozon4j.model.reviewapi.V1ReviewCountResponse response = client.reviewAPI
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reviewapi.V1ReviewCountResponse`
+返回类型：`io.github.syttz.ozon4j.model.reviewapi.V1ReviewCountResponse`
 
 ### 错误响应
 
@@ -403,7 +403,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.reviewapi.Reviewv2ReviewCountV2Response response = client.reviewAPIApi().reviewCountV2();
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewCountV2Response response = client.reviewAPIApi().reviewCountV2();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -413,7 +413,7 @@ com.syt.ozon4j.model.reviewapi.Reviewv2ReviewCountV2Response response = client.r
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reviewapi.Reviewv2ReviewCountV2Response`
+返回类型：`io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewCountV2Response`
 
 ### 错误响应
 
@@ -445,12 +445,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.V1ReviewInfoRequest request = com.syt.ozon4j.model.reviewapi.V1ReviewInfoRequest.builder()
+io.github.syttz.ozon4j.model.reviewapi.V1ReviewInfoRequest request = io.github.syttz.ozon4j.model.reviewapi.V1ReviewInfoRequest.builder()
         .review_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.reviewapi.V1ReviewInfoResponse response = client.reviewAPIApi().reviewInfo(request);
+io.github.syttz.ozon4j.model.reviewapi.V1ReviewInfoResponse response = client.reviewAPIApi().reviewInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -460,7 +460,7 @@ com.syt.ozon4j.model.reviewapi.V1ReviewInfoResponse response = client.reviewAPIA
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.V1ReviewInfoRequest`
+`io.github.syttz.ozon4j.model.reviewapi.V1ReviewInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -468,7 +468,7 @@ com.syt.ozon4j.model.reviewapi.V1ReviewInfoResponse response = client.reviewAPIA
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reviewapi.V1ReviewInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.reviewapi.V1ReviewInfoResponse`
 
 ### 错误响应
 
@@ -496,12 +496,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Request request = com.syt.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Request.builder()
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Request request = io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Request.builder()
         .review_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Response response = client.reviewAPIApi().reviewInfoV2(request);
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Response response = client.reviewAPIApi().reviewInfoV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -511,7 +511,7 @@ com.syt.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Response response = client.re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Request`
+`io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -519,7 +519,7 @@ com.syt.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Response response = client.re
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Response`
+返回类型：`io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Response`
 
 ### 错误响应
 
@@ -551,7 +551,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.V1ReviewListRequest request = com.syt.ozon4j.model.reviewapi.V1ReviewListRequest.builder()
+io.github.syttz.ozon4j.model.reviewapi.V1ReviewListRequest request = io.github.syttz.ozon4j.model.reviewapi.V1ReviewListRequest.builder()
         .last_id("示例值")
         .limit(123L)
         .sort_dir("示例值")
@@ -559,7 +559,7 @@ com.syt.ozon4j.model.reviewapi.V1ReviewListRequest request = com.syt.ozon4j.mode
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.reviewapi.V1ReviewListResponse response = client.reviewAPIApi().reviewList(request);
+io.github.syttz.ozon4j.model.reviewapi.V1ReviewListResponse response = client.reviewAPIApi().reviewList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -569,7 +569,7 @@ com.syt.ozon4j.model.reviewapi.V1ReviewListResponse response = client.reviewAPIA
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.V1ReviewListRequest`
+`io.github.syttz.ozon4j.model.reviewapi.V1ReviewListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -580,7 +580,7 @@ com.syt.ozon4j.model.reviewapi.V1ReviewListResponse response = client.reviewAPIA
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reviewapi.V1ReviewListResponse`
+返回类型：`io.github.syttz.ozon4j.model.reviewapi.V1ReviewListResponse`
 
 ### 错误响应
 
@@ -608,7 +608,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.reviewapi.Reviewv2ReviewListV2Request request = com.syt.ozon4j.model.reviewapi.Reviewv2ReviewListV2Request.builder()
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2Request request = io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2Request.builder()
         .filters(Reviewv2ReviewListV2RequestFilters.builder().build())
         .last_id("示例值")
         .limit(123L)
@@ -616,7 +616,7 @@ com.syt.ozon4j.model.reviewapi.Reviewv2ReviewListV2Request request = com.syt.ozo
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.reviewapi.Reviewv2ReviewListV2Response response = client.reviewAPIApi().reviewListV2(request);
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2Response response = client.reviewAPIApi().reviewListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -626,18 +626,18 @@ com.syt.ozon4j.model.reviewapi.Reviewv2ReviewListV2Response response = client.re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.reviewapi.Reviewv2ReviewListV2Request`
+`io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filters` | `filters` | com.syt.ozon4j.model.reviewapi.Reviewv2ReviewListV2RequestFilters |  |  |
+| `filters` | `filters` | io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2RequestFilters |  |  |
 | `last_id` | `last_id` | String |  | 答复的最后回复的标识符. |
 | `limit` | `limit` | Integer | 是 | 答案的回复数量. |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.reviewapi.Reviewv2ReviewListV2RequestSortDirEnum |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2RequestSortDirEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reviewapi.Reviewv2ReviewListV2Response`
+返回类型：`io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2Response`
 
 ### 错误响应
 

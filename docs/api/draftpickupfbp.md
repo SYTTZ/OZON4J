@@ -33,7 +33,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequest request = com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequest.builder()
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequest request = io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequest.builder()
         .bundle_id("示例值")
         .delivery_details(V1FbpDraftPickupCreateRequestDeliveryDetails.builder().build())
         .package_units_count(123L)
@@ -41,7 +41,7 @@ com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequest request = com.syt
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupCreateResponse response = client.draftPickupFBPApi().fbpDraftPickupCreate(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupCreateResponse response = client.draftPickupFBPApi().fbpDraftPickupCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -51,18 +51,18 @@ com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupCreateResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequest`
+`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `bundle_id` | `bundle_id` | String | 是 | 供应组件的标识符. |
-| `delivery_details` | `delivery_details` | com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequestDeliveryDetails | 是 |  |
+| `delivery_details` | `delivery_details` | io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequestDeliveryDetails | 是 |  |
 | `package_units_count` | `package_units_count` | Integer | 是 | 货物量. |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupCreateResponse`
 
 ### 错误响应
 
@@ -90,12 +90,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteRequest request = com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteRequest.builder()
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteRequest request = io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteRequest.builder()
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteResponse response = client.draftPickupFBPApi().fbpDraftPickUpDelete(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteResponse response = client.draftPickupFBPApi().fbpDraftPickUpDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -105,7 +105,7 @@ com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteRequest`
+`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -113,7 +113,7 @@ com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteResponse`
 
 ### 错误响应
 
@@ -141,14 +141,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditRequest request = com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditRequest.builder()
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditRequest request = io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditRequest.builder()
         .pickup_details(V1FbpDraftPickupDlvEditRequestDeliveryDetails.builder().build())
         .row_version(123L)
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditResponse response = client.draftPickupFBPApi().fbpDraftPickupDlvEdit(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditResponse response = client.draftPickupFBPApi().fbpDraftPickupDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -158,17 +158,17 @@ com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditResponse response = clie
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditRequest`
+`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `pickup_details` | `pickup_details` | com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditRequestDeliveryDetails | 是 |  |
+| `pickup_details` | `pickup_details` | io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditRequestDeliveryDetails | 是 |  |
 | `row_version` | `row_version` | Long | 是 | 草稿的最新版本. |
 | `supply_id` | `supply_id` | String | 是 | 供货单标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditResponse`
 
 ### 错误响应
 
@@ -196,13 +196,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateRequest request = com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateRequest.builder()
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateRequest request = io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateRequest.builder()
         .skus(List.of())
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateResponse response = client.draftPickupFBPApi().fbpDraftPickUpProductValidate(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateResponse response = client.draftPickupFBPApi().fbpDraftPickUpProductValidate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -212,16 +212,16 @@ com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateResponse respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateRequest`
+`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `skus` | `skus` | List<com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateRequestSkuItem> | 是 | 商品标识符列表  SKU. |
+| `skus` | `skus` | List<io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateRequestSkuItem> | 是 | 商品标识符列表  SKU. |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateResponse`
 
 ### 错误响应
 
@@ -249,13 +249,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateRequest request = com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateRequest.builder()
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateRequest request = io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateRequest.builder()
         .row_version(123L)
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateResponse response = client.draftPickupFBPApi().fbpDraftPickUpRegistrate(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateResponse response = client.draftPickupFBPApi().fbpDraftPickUpRegistrate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -265,7 +265,7 @@ com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateRequest`
+`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -274,7 +274,7 @@ com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateResponse response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateResponse`
 
 ### 错误响应
 

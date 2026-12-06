@@ -39,13 +39,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateRequest.builder()
         .is_transport(true)
         .supply_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateResponse response = client.fboTransportApi().cargoesTransportActivate(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateResponse response = client.fboTransportApi().cargoesTransportActivate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -55,7 +55,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateResponse resp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -64,7 +64,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateResponse resp
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateResponse`
 
 ### 错误响应
 
@@ -96,12 +96,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusRequest.builder()
         .operation_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusResponse response = client.fboTransportApi().cargoesTransportActivateStatus(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusResponse response = client.fboTransportApi().cargoesTransportActivateStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -111,7 +111,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusRespons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -119,7 +119,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusRespons
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportActivateStatusResponse`
 
 ### 错误响应
 
@@ -151,13 +151,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateRequest.builder()
         .supply_id(123L)
         .transport_cargoes(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateResponse response = client.fboTransportApi().cargoesTransportCreate(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateResponse response = client.fboTransportApi().cargoesTransportCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -167,16 +167,16 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateResponse respon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `supply_id` | `supply_id` | Long | 是 | 输送标识符. 通过 [/v3/supply-order/get]#operation/SupplyOrderGet来获取参数值. |
-| `transport_cargoes` | `transport_cargoes` | List<com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateRequestTransportCargoes> | 是 | 按类型的运输货物排行量 |
+| `transport_cargoes` | `transport_cargoes` | List<io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateRequestTransportCargoes> | 是 | 按类型的运输货物排行量 |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateResponse`
 
 ### 错误响应
 
@@ -208,12 +208,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusRequest.builder()
         .operation_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusResponse response = client.fboTransportApi().cargoesTransportCreateStatus(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusResponse response = client.fboTransportApi().cargoesTransportCreateStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -223,7 +223,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusResponse 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -231,7 +231,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusResponse 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportCreateStatusResponse`
 
 ### 错误响应
 
@@ -263,14 +263,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindRequest.builder()
         .cargoes_unbind_transport_cargoes(List.of())
         .supply_id(123L)
         .transport_cargo_bind(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindResponse response = client.fboTransportApi().cargoesTransportBind(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindResponse response = client.fboTransportApi().cargoesTransportBind(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -280,17 +280,17 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindResponse response
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cargoes_unbind_transport_cargoes` | `cargoes_unbind_transport_cargoes` | List<Long> |  | 需要解锁的货物位置标识符. |
 | `supply_id` | `supply_id` | Long | 是 | 输送标识符. 通过 [/v3/supply-order/get]#operation/SupplyOrderGet来获取参数值. |
-| `transport_cargo_bind` | `transport_cargo_bind` | List<com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindRequestTransportCargoBind> |  | 需要连接的货物位置和运输货物位置的识别符. |
+| `transport_cargo_bind` | `transport_cargo_bind` | List<io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindRequestTransportCargoBind> |  | 需要连接的货物位置和运输货物位置的识别符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindResponse`
 
 ### 错误响应
 
@@ -322,12 +322,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusRequest.builder()
         .operation_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusResponse response = client.fboTransportApi().cargoesTransportBindStatus(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusResponse response = client.fboTransportApi().cargoesTransportBindStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -337,7 +337,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusResponse re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -345,7 +345,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusResponse re
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesTransportBindStatusResponse`
 
 ### 错误响应
 
@@ -377,12 +377,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetRequest.builder()
         .supply_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetResponse response = client.fboTransportApi().cargoesSuppliesGet(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetResponse response = client.fboTransportApi().cargoesSuppliesGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -392,7 +392,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -400,7 +400,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetResponse response =
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesSuppliesGetResponse`
 
 ### 错误响应
 
@@ -432,12 +432,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateRequest.builder()
         .order_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateResponse response = client.fboTransportApi().cargoesLabelTransportByOrderCreate(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateResponse response = client.fboTransportApi().cargoesLabelTransportByOrderCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -447,7 +447,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateRes
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -455,7 +455,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateRes
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderCreateResponse`
 
 ### 错误响应
 
@@ -487,12 +487,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusRequest.builder()
         .operation_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusResponse response = client.fboTransportApi().cargoesLabelTransportByOrderStatus(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusResponse response = client.fboTransportApi().cargoesLabelTransportByOrderStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -502,7 +502,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusRes
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -510,7 +510,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusRes
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportByOrderStatusResponse`
 
 ### 错误响应
 
@@ -542,13 +542,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateRequest.builder()
         .supply_id(123L)
         .transport_cargo_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateResponse response = client.fboTransportApi().cargoesLabelTransportCreate(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateResponse response = client.fboTransportApi().cargoesLabelTransportCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -558,7 +558,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateResponse r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -567,7 +567,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateResponse r
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportCreateResponse`
 
 ### 错误响应
 
@@ -599,12 +599,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusRequest request = com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusRequest.builder()
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusRequest request = io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusRequest.builder()
         .operation_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusResponse response = client.fboTransportApi().cargoesLabelTransportStatus(request);
+io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusResponse response = client.fboTransportApi().cargoesLabelTransportStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -614,7 +614,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusResponse r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusRequest`
+`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -622,7 +622,7 @@ com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusResponse r
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbotransport.Cargoesv1CargoesLabelTransportStatusResponse`
 
 ### 错误响应
 

@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.syt</groupId>
+        <groupId>io.github.syttz</groupId>
         <artifactId>ozon4j-parent</artifactId>
         <version>0.1.0</version>
     </parent>
@@ -33,7 +33,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.syt</groupId>
+            <groupId>io.github.syttz</groupId>
             <artifactId>ozon4j-core</artifactId>
             <version>${project.version}</version>
         </dependency>

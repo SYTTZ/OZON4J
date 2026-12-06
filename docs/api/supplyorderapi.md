@@ -32,12 +32,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetRequest request = com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetRequest.builder()
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetRequest request = io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetRequest.builder()
         .order_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetResponse response = client.supplyOrderAPIApi().supplyOrderActSummaryGet(request);
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetResponse response = client.supplyOrderAPIApi().supplyOrderActSummaryGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -47,7 +47,7 @@ com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetResponse r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetRequest`
+`io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -55,7 +55,7 @@ com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetResponse r
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetResponse`
 
 ### 错误响应
 
@@ -87,12 +87,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetRequest request = com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetRequest.builder()
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetRequest request = io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetRequest.builder()
         .supply_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetResponse response = client.supplyOrderAPIApi().supplyOrderActProductGet(request);
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetResponse response = client.supplyOrderAPIApi().supplyOrderActProductGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -102,7 +102,7 @@ com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetResponse r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetRequest`
+`io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -110,7 +110,7 @@ com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetResponse r
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetResponse`
 
 ### 错误响应
 
@@ -142,12 +142,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptRequest request = com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptRequest.builder()
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptRequest request = io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptRequest.builder()
         .act_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptResponse response = client.supplyOrderAPIApi().supplyOrderActAccept(request);
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptResponse response = client.supplyOrderAPIApi().supplyOrderActAccept(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -157,7 +157,7 @@ com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptResponse respo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptRequest`
+`io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -165,7 +165,7 @@ com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptResponse respo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptResponse`
+返回类型：`io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptResponse`
 
 ### 错误响应
 
@@ -197,12 +197,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusRequest request = com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusRequest.builder()
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusRequest request = io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusRequest.builder()
         .operation_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusResponse response = client.supplyOrderAPIApi().supplyOrderActAcceptStatus(request);
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusResponse response = client.supplyOrderAPIApi().supplyOrderActAcceptStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -212,7 +212,7 @@ com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusResponse
 
 ### 请求参数
 
-`com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusRequest`
+`io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -220,7 +220,7 @@ com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusResponse
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusResponse`
 
 ### 错误响应
 

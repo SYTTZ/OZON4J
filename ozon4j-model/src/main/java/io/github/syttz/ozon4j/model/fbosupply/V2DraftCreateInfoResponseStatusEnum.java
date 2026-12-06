@@ -1,0 +1,37 @@
+package io.github.syttz.ozon4j.model.fbosupply;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
+
+/**
+ * 供货单申请的创建状态: - {@code UNSPECIFIED} 未确定, - {@code SUCCESS} 创建, - {@code IN_PROGRESS} 创建, - {@code FAILED} 未能创建.
+ */
+public enum V2DraftCreateInfoResponseStatusEnum {
+
+    UNSPECIFIED("UNSPECIFIED"),
+    SUCCESS("SUCCESS"),
+    IN_PROGRESS("IN_PROGRESS"),
+    FAILED("FAILED");
+
+    /** 文档中声明的原始取值，序列化时会原样写出。 */
+    @JsonValue
+    private final String value;
+
+    V2DraftCreateInfoResponseStatusEnum(String value) {
+        this.value = value;
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    @JsonCreator
+    public static V2DraftCreateInfoResponseStatusEnum fromValue(String value) {
+        for (V2DraftCreateInfoResponseStatusEnum candidate : values()) {
+            if (candidate.value.equals(value)) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+}

@@ -4,7 +4,7 @@
 
 ```xml
 <dependency>
-    <groupId>com.syt</groupId>
+    <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-spring-boot-starter</artifactId>
     <version>0.1.0</version>
 </dependency>

@@ -31,14 +31,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseRequest request = com.syt.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseRequest.builder()
+io.github.syttz.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseRequest request = io.github.syttz.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseRequest.builder()
         .limit(123L)
         .offset(123L)
         .warehouse_type(AnalyticsGetStockOnWarehousesRequestWarehouseType.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseResponse response = client.analyticsAPIApi().analyticsGetStockOnWarehousesV2(request);
+io.github.syttz.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseResponse response = client.analyticsAPIApi().analyticsGetStockOnWarehousesV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -48,17 +48,17 @@ com.syt.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseRequest`
+`io.github.syttz.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `limit` | `limit` | Long | 是 | 页面上的答案数量. |
 | `offset` | `offset` | Long |  | 如果答案中错过的元素数量,例如,如果 `offset = 10`,答案将从第11个发现的元素开始. |
-| `warehouse_type` | `warehouse_type` | com.syt.ozon4j.model.analyticsapi.AnalyticsGetStockOnWarehousesRequestWarehouseType |  |  |
+| `warehouse_type` | `warehouse_type` | io.github.syttz.ozon4j.model.analyticsapi.AnalyticsGetStockOnWarehousesRequestWarehouseType |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseResponse`
+返回类型：`io.github.syttz.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseResponse`
 
 ### 错误响应
 
@@ -90,14 +90,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksRequest request = com.syt.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksRequest.builder()
+io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksRequest request = io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksRequest.builder()
         .limit(123L)
         .offset(123L)
         .sku(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksResponse response = client.analyticsAPIApi().stocksTurnover(request);
+io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksResponse response = client.analyticsAPIApi().stocksTurnover(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -107,7 +107,7 @@ com.syt.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksRequest`
+`io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -117,7 +117,7 @@ com.syt.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksResponse response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksResponse`
+返回类型：`io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksResponse`
 
 ### 错误响应
 
@@ -149,7 +149,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksRequest request = com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksRequest.builder()
+io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksRequest request = io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksRequest.builder()
         .cluster_ids(List.of())
         .item_tags(List.of())
         .macrolocal_cluster_ids(List.of())
@@ -157,7 +157,7 @@ com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksRequest request = com.syt.ozo
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksResponse response = client.analyticsAPIApi().analyticsStocks(request);
+io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksResponse response = client.analyticsAPIApi().analyticsStocks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -167,22 +167,22 @@ com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksResponse response = client.an
 
 ### 请求参数
 
-`com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksRequest`
+`io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cluster_ids` | `cluster_ids` | List<Long> |  | 通过 [/v1/cluster/list] (#operation/SupplyDraftAPI_DraftClusterList) 获取这些标识符. |
-| `item_tags` | `item_tags` | List<com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksRequestItemtagsItem> |  | 商品标签过器: - `ITEM_ATTRIBUTE_NONE` 没有标签; - `ECONOM` 经济商品; - `NOVEL` 新品; - `DISCOUNT` 值货; - `FBS_RETURN` 回归FBS的商品; - `SUP... |
+| `item_tags` | `item_tags` | List<io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksRequestItemtagsItem> |  | 商品标签过器: - `ITEM_ATTRIBUTE_NONE` 没有标签; - `ECONOM` 经济商品; - `NOVEL` 新品; - `DISCOUNT` 值货; - `FBS_RETURN` 回归FBS的商品; - `SUP... |
 | `macrolocal_cluster_ids` | `macrolocal_cluster_ids` | List<Long> |  | 选一个宏区块链集群标识符. 标识符可以通过 `macrolocal_cluster_ids` 方法 [/v1/cluster/list] (#operation/SupplyDraftAPI_DraftClusterList) 或通过... |
-| `placement_zone` | `placement_zone` | List<com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksRequestPlacementzoneItem> |  | 产品的位置: - `PLACEMENT_ZONE_NONE` 未表示; - `CLOSED_ZONE` 封闭; - `DANGEROUS_GOOD` 危险产品; - `PRODUCTS_PLUS_17` 产品; - `SORT` 分类... |
+| `placement_zone` | `placement_zone` | List<io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksRequestPlacementzoneItem> |  | 产品的位置: - `PLACEMENT_ZONE_NONE` 未表示; - `CLOSED_ZONE` 封闭; - `DANGEROUS_GOOD` 危险产品; - `PRODUCTS_PLUS_17` 产品; - `SORT` 分类... |
 | `skus` | `skus` | List<Long> | 是 | 在Ozon  SKU系统中的商品标识器过器. |
-| `turnover_grades` | `turnover_grades` | List<com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksRequestTurnovergradesItem> |  | 商品流动性状态过器: - `TURNOVER_GRADE_NONE` 没有流动性状态. - `DEFICIT`  短缺. 商品剩余量足以28天. - `POPULAR` 非常受欢迎. 商品剩余量足以2856天. - `ACTUAL` ... |
+| `turnover_grades` | `turnover_grades` | List<io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksRequestTurnovergradesItem> |  | 商品流动性状态过器: - `TURNOVER_GRADE_NONE` 没有流动性状态. - `DEFICIT`  短缺. 商品剩余量足以28天. - `POPULAR` 非常受欢迎. 商品剩余量足以2856天. - `ACTUAL` ... |
 | `unmarked_stocks_only` | `unmarked_stocks_only` | Boolean |  | 要只有需要标记的商品才能获得，请传 `true` |
 | `warehouse_ids` | `warehouse_ids` | List<Long> |  | 通过 [/v1/warehouse/list]#operation/WarehouseAPI_WarehouseList来获取标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.analyticsapi.V1AnalyticsStocksResponse`
+返回类型：`io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksResponse`
 
 ### 错误响应
 

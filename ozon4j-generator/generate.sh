@@ -46,10 +46,10 @@ for a in jackson-databind jackson-core jackson-annotations; do
 done
 
 java -cp "$here/target/classes:$(cat "$cp_file")" \
-     com.syt.ozon4j.generator.GeneratorMain \
+     io.github.syttz.ozon4j.generator.GeneratorMain \
      --input  ozon4j-generator/src/main/resources/swagger.json \
      --output ozon4j-model/src/main/java \
-     --package com.syt.ozon4j.model \
+     --package io.github.syttz.ozon4j.model \
      --client-output  ozon4j-core/src/main/java \
-     --client-package com.syt.ozon4j.core \
+     --client-package io.github.syttz.ozon4j.core \
      "$@"

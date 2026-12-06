@@ -35,12 +35,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingTrackingNumberSetRequest request = com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingTrackingNumberSetRequest.builder()
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingTrackingNumberSetRequest request = io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingTrackingNumberSetRequest.builder()
         .tracking_numbers(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingTrackingNumberSet(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingTrackingNumberSet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -50,15 +50,15 @@ com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingTrackingNumberSetRequest`
+`io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingTrackingNumberSetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `tracking_numbers` | `tracking_numbers` | List<com.syt.ozon4j.model.deliveryrfbs.FbsPostingTrackingNumberSetRequestTrackingNumber> | 是 | 配对的行列,发送标识符, |
+| `tracking_numbers` | `tracking_numbers` | List<io.github.syttz.ozon4j.model.deliveryrfbs.FbsPostingTrackingNumberSetRequestTrackingNumber> | 是 | 配对的行列,发送标识符, |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse`
 
 ### 错误响应
 
@@ -90,12 +90,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveringRequest request = com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveringRequest.builder()
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveringRequest request = io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveringRequest.builder()
         .posting_number(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingDelivering(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingDelivering(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -105,7 +105,7 @@ com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveringRequest`
+`io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveringRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -113,7 +113,7 @@ com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response =
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse`
 
 ### 错误响应
 
@@ -145,12 +145,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingLastMileRequest request = com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingLastMileRequest.builder()
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingLastMileRequest request = io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingLastMileRequest.builder()
         .posting_number(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingLastMile(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingLastMile(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -160,7 +160,7 @@ com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingLastMileRequest`
+`io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingLastMileRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -168,7 +168,7 @@ com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response =
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse`
 
 ### 错误响应
 
@@ -200,12 +200,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveredRequest request = com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveredRequest.builder()
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveredRequest request = io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveredRequest.builder()
         .posting_number(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingDelivered(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingDelivered(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -215,7 +215,7 @@ com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveredRequest`
+`io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveredRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -223,7 +223,7 @@ com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response =
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse`
 
 ### 错误响应
 
@@ -255,12 +255,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsRequest request = com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsRequest.builder()
+io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsRequest request = io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsRequest.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsResponse response = client.deliveryrFBSApi().postingTimeslotChangeRestrictions(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsResponse response = client.deliveryrFBSApi().postingTimeslotChangeRestrictions(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -270,7 +270,7 @@ com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsResponse
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsRequest`
+`io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -278,7 +278,7 @@ com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsResponse
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsResponse`
 
 ### 错误响应
 
@@ -310,13 +310,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetRequest request = com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetRequest.builder()
+io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetRequest request = io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetRequest.builder()
         .new_timeslot(V1PostingFbsTimeslotSetNewTimeslot.builder().build())
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetResponse response = client.deliveryrFBSApi().setPostingTimeslot(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetResponse response = client.deliveryrFBSApi().setPostingTimeslot(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -326,16 +326,16 @@ com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetResponse response = cli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetRequest`
+`io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `new_timeslot` | `new_timeslot` | com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetNewTimeslot | 是 |  |
+| `new_timeslot` | `new_timeslot` | io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetNewTimeslot | 是 |  |
 | `posting_number` | `posting_number` | String | 是 | 发货单号. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetResponse`
 
 ### 错误响应
 
@@ -367,13 +367,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryrfbs.V1SetPostingCutoffRequest request = com.syt.ozon4j.model.deliveryrfbs.V1SetPostingCutoffRequest.builder()
+io.github.syttz.ozon4j.model.deliveryrfbs.V1SetPostingCutoffRequest request = io.github.syttz.ozon4j.model.deliveryrfbs.V1SetPostingCutoffRequest.builder()
         .new_cutoff_date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryrfbs.V1SetPostingCutoffResponse response = client.deliveryrFBSApi().setPostingCutoff(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.V1SetPostingCutoffResponse response = client.deliveryrFBSApi().setPostingCutoff(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -383,7 +383,7 @@ com.syt.ozon4j.model.deliveryrfbs.V1SetPostingCutoffResponse response = client.d
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryrfbs.V1SetPostingCutoffRequest`
+`io.github.syttz.ozon4j.model.deliveryrfbs.V1SetPostingCutoffRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -392,7 +392,7 @@ com.syt.ozon4j.model.deliveryrfbs.V1SetPostingCutoffResponse response = client.d
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryrfbs.V1SetPostingCutoffResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryrfbs.V1SetPostingCutoffResponse`
 
 ### 错误响应
 

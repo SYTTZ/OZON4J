@@ -50,7 +50,7 @@ HttpClientKind type = c.getRequestType();
 
 ```xml
 <dependency>
-    <groupId>com.syt</groupId>
+    <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-test</artifactId>
     <version>0.1.0</version>
     <scope>test</scope>

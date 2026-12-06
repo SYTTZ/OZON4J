@@ -45,7 +45,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseRequest request = com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseRequest.builder()
         .coordinates(V1ListDropOffPointsForCreateFBSWarehouseRequestCoordinates.builder().build())
         .country_code("示例值")
         .is_kgt(true)
@@ -53,7 +53,7 @@ com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseReques
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseResponse response = client.fbsWarehouseSetupApi().listDropOffPointsForCreateFBSWarehouse(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseResponse response = client.fbsWarehouseSetupApi().listDropOffPointsForCreateFBSWarehouse(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -63,18 +63,18 @@ com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseRespon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `coordinates` | `coordinates` | com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseRequestCoordinates |  |  |
+| `coordinates` | `coordinates` | io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseRequestCoordinates |  |  |
 | `country_code` | `country_code` | String | 是 | 国家的代码是ISO 2格式的. |
 | `is_kgt` | `is_kgt` | Boolean | 是 | 如果大型产品，则为 `true` |
-| `search` | `search` | com.syt.ozon4j.model.fbswarehouse.ListDropOffPointsForCreateFBSWarehouseRequestSearch |  |  |
+| `search` | `search` | io.github.syttz.ozon4j.model.fbswarehouse.ListDropOffPointsForCreateFBSWarehouseRequestSearch |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseResponse`
 
 ### 错误响应
 
@@ -102,13 +102,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseRequest request = com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseRequest.builder()
         .search(ListDropOffPointsForUpdateFBSWarehouseRequestSearch.builder().build())
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseResponse response = client.fbsWarehouseSetupApi().listDropOffPointsForUpdateFBSWarehouse(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseResponse response = client.fbsWarehouseSetupApi().listDropOffPointsForUpdateFBSWarehouse(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -118,16 +118,16 @@ com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseRespon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `search` | `search` | com.syt.ozon4j.model.fbswarehouse.ListDropOffPointsForUpdateFBSWarehouseRequestSearch |  |  |
+| `search` | `search` | io.github.syttz.ozon4j.model.fbswarehouse.ListDropOffPointsForUpdateFBSWarehouseRequestSearch |  |  |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 通过现有FBS库进行过. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseResponse`
 
 ### 错误响应
 
@@ -155,12 +155,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListRequest.builder()
         .drop_off_point_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsCreateDropOffTimeslotList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsCreateDropOffTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -170,7 +170,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListRespons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -178,7 +178,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListRespons
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListResponse`
 
 ### 错误响应
 
@@ -206,13 +206,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListRequest.builder()
         .drop_off_point_id(123L)
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsUpdateDropOffTimeslotList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsUpdateDropOffTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -222,7 +222,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListRespons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -231,7 +231,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListRespons
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListResponse`
 
 ### 错误响应
 
@@ -259,13 +259,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListRequest.builder()
         .address_coordinates(V1WarehouseFbsCreatePickUpTimeslotListRequestAddressCoordinates.builder().build())
         .is_kgt(true)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsCreatePickUpTimeslotList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsCreatePickUpTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -275,16 +275,16 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListResponse
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `address_coordinates` | `address_coordinates` | com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListRequestAddressCoordinates | 是 |  |
+| `address_coordinates` | `address_coordinates` | io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListRequestAddressCoordinates | 是 |  |
 | `is_kgt` | `is_kgt` | Boolean | 是 | 这是一个大型商品的标志. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListResponse`
 
 ### 错误响应
 
@@ -312,12 +312,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListRequest.builder()
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsUpdatePickUpTimeslotList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsUpdatePickUpTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -327,7 +327,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListResponse
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -335,7 +335,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListResponse
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListResponse`
 
 ### 错误响应
 
@@ -363,7 +363,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSRequest request = com.syt.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSRequest.builder()
         .address_coordinates(CreateWarehouseFBSRequestAddressCoordinates.builder().build())
         .courier_return_warehouse_info(Warehousev1CreateWarehouseFBSRequestCourierReturnWarehouseInfo.builder().build())
         .cut_in_time(123L)
@@ -371,7 +371,7 @@ com.syt.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSRequest request = com.syt.
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSResponse response = client.fbsWarehouseSetupApi().createWarehouseFBS(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSResponse response = client.fbsWarehouseSetupApi().createWarehouseFBS(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -381,26 +381,26 @@ com.syt.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `address_coordinates` | `address_coordinates` | com.syt.ozon4j.model.fbswarehouse.CreateWarehouseFBSRequestAddressCoordinates | 是 |  |
-| `courier_return_warehouse_info` | `courier_return_warehouse_info` | com.syt.ozon4j.model.fbswarehouse.Warehousev1CreateWarehouseFBSRequestCourierReturnWarehouseInfo |  |  |
+| `address_coordinates` | `address_coordinates` | io.github.syttz.ozon4j.model.fbswarehouse.CreateWarehouseFBSRequestAddressCoordinates | 是 |  |
+| `courier_return_warehouse_info` | `courier_return_warehouse_info` | io.github.syttz.ozon4j.model.fbswarehouse.Warehousev1CreateWarehouseFBSRequestCourierReturnWarehouseInfo |  |  |
 | `cut_in_time` | `cut_in_time` | Long | 是 | 接收时间是几分钟. 例如,如果你传递`3000`,接收时间将在传递时间50小时内完成. |
 | `drop_off_point_id` | `drop_off_point_id` | Long |  | 停机点的标识符. |
-| `first_mile_type` | `first_mile_type` | com.syt.ozon4j.model.fbswarehouse.CreateWarehouseFBSRequestFirstMileTypeEnum | 是 |  |
+| `first_mile_type` | `first_mile_type` | io.github.syttz.ozon4j.model.fbswarehouse.CreateWarehouseFBSRequestFirstMileTypeEnum | 是 |  |
 | `is_kgt` | `is_kgt` | Boolean | 是 | 如果大型产品，则为 `true` |
 | `name` | `name` | String | 是 | 仓库名称. |
-| `options` | `options` | com.syt.ozon4j.model.fbswarehouse.CreateWarehouseFBSRequestOptions |  |  |
+| `options` | `options` | io.github.syttz.ozon4j.model.fbswarehouse.CreateWarehouseFBSRequestOptions |  |  |
 | `phone` | `phone` | String | 是 | 存储库电话号码,请以+7XXXXXX-XX-XX格式输入. |
 | `timeslot_id` | `timeslot_id` | Long | 是 | 时间段的标识符. |
 | `return_point_id` | `return_point_id` | Long |  | 返回点标识符. 通过 [/v1/warehouse/fbs/create/return-point/list]#operation/WarehouseFBSCreateReturnPointList来获取参数值. |
-| `working_days` | `working_days` | List<com.syt.ozon4j.model.fbswarehouse.CreateWarehouseFBSRequestWorkingDaysEnum> |  | 工作日: - `MONDAY` 周一, - `TUESDAY` 周二, - `WEDNESDAY` 周三, - `THURSDAY` 周四, - `FRIDAY` 周五, - `SATURDAY` 周六, - `SUNDAY` 周日. |
+| `working_days` | `working_days` | List<io.github.syttz.ozon4j.model.fbswarehouse.CreateWarehouseFBSRequestWorkingDaysEnum> |  | 工作日: - `MONDAY` 周一, - `TUESDAY` 周二, - `WEDNESDAY` 周三, - `THURSDAY` 周四, - `FRIDAY` 周五, - `SATURDAY` 周六, - `SUNDAY` 周日. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSResponse`
 
 ### 错误响应
 
@@ -428,7 +428,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequest request = com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequest.builder()
         .address_coordinates(V1UpdateWarehouseFBSRequestAddressCoordinates.builder().build())
         .name("示例值")
         .options(V1UpdateWarehouseFBSRequestOptions.builder().build())
@@ -446,16 +446,16 @@ String（Base64） response = client.fbsWarehouseSetupApi().updateWarehouseFBS(r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `address_coordinates` | `address_coordinates` | com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequestAddressCoordinates | 是 |  |
+| `address_coordinates` | `address_coordinates` | io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequestAddressCoordinates | 是 |  |
 | `name` | `name` | String |  | 仓库名称. |
-| `options` | `options` | com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequestOptions |  |  |
+| `options` | `options` | io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequestOptions |  |  |
 | `phone` | `phone` | String |  | 库存电话号码. |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
-| `working_days` | `working_days` | List<com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequestWorkingDaysEnum> |  | 仓库工作日: - `MONDAY` 周一; - `TUESDAY` 周二; - `WEDNESDAY` 周三; - `THURSDAY` 周四; - `FRIDAY` 周五; - `SATURDAY` 周六; - `SUNDAY` 周日. |
+| `working_days` | `working_days` | List<io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequestWorkingDaysEnum> |  | 仓库工作日: - `MONDAY` 周一; - `TUESDAY` 周二; - `WEDNESDAY` 周三; - `THURSDAY` 周四; - `FRIDAY` 周五; - `SATURDAY` 周六; - `SUNDAY` 周日. |
 
 ### 响应
 
@@ -487,7 +487,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSFirstMileRequest request = com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSFirstMileRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSFirstMileRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSFirstMileRequest.builder()
         .courier_return_warehouse_info(Warehousev1UpdateWarehouseFBSFirstMileRequestCourierReturnWarehouseInfo.builder().build())
         .cut_in_time(123L)
         .drop_off_point_id(123L)
@@ -505,14 +505,14 @@ String（Base64） response = client.fbsWarehouseSetupApi().updateWarehouseFBSFi
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSFirstMileRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSFirstMileRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `courier_return_warehouse_info` | `courier_return_warehouse_info` | com.syt.ozon4j.model.fbswarehouse.Warehousev1UpdateWarehouseFBSFirstMileRequestCourierReturnWarehouseInfo |  |  |
+| `courier_return_warehouse_info` | `courier_return_warehouse_info` | io.github.syttz.ozon4j.model.fbswarehouse.Warehousev1UpdateWarehouseFBSFirstMileRequestCourierReturnWarehouseInfo |  |  |
 | `cut_in_time` | `cut_in_time` | Long | 是 | 接收时间是几分钟. 例如,如果你传递`3000`,接收时间将在传递时间50小时内完成. |
 | `drop_off_point_id` | `drop_off_point_id` | Long |  | 如果是`first_mile_type = DROP_OFF`,则必须设置. |
-| `first_mile_type` | `first_mile_type` | com.syt.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSFirstMileRequestFirstMileTypeEnum | 是 |  |
+| `first_mile_type` | `first_mile_type` | io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSFirstMileRequestFirstMileTypeEnum | 是 |  |
 | `timeslot_id` | `timeslot_id` | Long | 是 | 时间段的标识符. |
 | `return_point_id` | `return_point_id` | Long |  | 返回点标识符. 通过 [/v1/warehouse/fbs/update/return-point/list]#operation/WarehouseFBSUpdateReturnPointList获取参数值. |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
@@ -547,7 +547,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequest.builder()
         .coordinates(V1WarehouseFBSCreateReturnPointListRequestCoordinates.builder().build())
         .country_code("示例值")
         .last_id(123L)
@@ -555,7 +555,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequest req
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListResponse response = client.fbsWarehouseSetupApi().warehouseFBSCreateReturnPointList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListResponse response = client.fbsWarehouseSetupApi().warehouseFBSCreateReturnPointList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -565,20 +565,20 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListResponse re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `coordinates` | `coordinates` | com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequestCoordinates | 是 |  |
+| `coordinates` | `coordinates` | io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequestCoordinates | 是 |  |
 | `country_code` | `country_code` | String | 是 | 国家的代码是ISO 2格式的. |
 | `last_id` | `last_id` | Long |  | 页面上最后一个值的标识符. |
 | `limit` | `limit` | Integer | 是 | 答案中的数值. |
-| `search` | `search` | com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequestSearch |  |  |
+| `search` | `search` | io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListRequestSearch |  |  |
 | `selected_dropoff_point_id` | `selected_dropoff_point_id` | Long |  | 存储器中选择的出货地点的标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListResponse`
 
 ### 错误响应
 
@@ -606,7 +606,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListRequest.builder()
         .current_dropoff_point_id(123L)
         .current_return_point_id(123L)
         .last_id(123L)
@@ -614,7 +614,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListRequest req
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListResponse response = client.fbsWarehouseSetupApi().warehouseFBSUpdateReturnPointList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListResponse response = client.fbsWarehouseSetupApi().warehouseFBSUpdateReturnPointList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -624,7 +624,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListResponse re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -632,12 +632,12 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListResponse re
 | `current_return_point_id` | `current_return_point_id` | Long |  | 返回点设定. 通过 [/v1/warehouse/fbs/return-mile/info] |
 | `last_id` | `last_id` | Long |  | 页面上最后一个值的标识符. |
 | `limit` | `limit` | Integer | 是 | 答案中的数值. |
-| `search` | `search` | com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListRequestSearch |  |  |
+| `search` | `search` | io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListRequestSearch |  |  |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListResponse`
 
 ### 错误响应
 
@@ -665,12 +665,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoRequest.builder()
         .warehouse_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoResponse response = client.fbsWarehouseSetupApi().warehouseFBSReturnMileInfo(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoResponse response = client.fbsWarehouseSetupApi().warehouseFBSReturnMileInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -680,7 +680,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -688,7 +688,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoResponse response 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoResponse`
 
 ### 错误响应
 
@@ -716,7 +716,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequest.builder()
         .country_code("示例值")
         .first_mile_type(V1WarehouseFbsReturnMileCheckRequestFirstMileTypeEnum.builder().build())
         .is_kgt(true)
@@ -724,7 +724,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequest request =
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckResponse response = client.fbsWarehouseSetupApi().warehouseFbsReturnMileCheck(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckResponse response = client.fbsWarehouseSetupApi().warehouseFbsReturnMileCheck(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -734,18 +734,18 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckResponse response
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `country_code` | `country_code` | String | 是 | 国家的代码是ISO 2格式的. |
-| `first_mile_type` | `first_mile_type` | com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequestFirstMileTypeEnum | 是 |  |
+| `first_mile_type` | `first_mile_type` | io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequestFirstMileTypeEnum | 是 |  |
 | `is_kgt` | `is_kgt` | Boolean | 是 | 这是一个大型商品的标志. |
 | `warehouse_id` | `warehouse_id` | Long |  | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckResponse`
 
 ### 错误响应
 
@@ -773,7 +773,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCreateRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCreateRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCreateRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCreateRequest.builder()
         .warehouse_id(123L)
         .build();
 
@@ -788,7 +788,7 @@ OzonHttpClient.Empty response = client.fbsWarehouseSetupApi().warehouseFbsPickUp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCreateRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -820,7 +820,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCancelRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCancelRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCancelRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCancelRequest.builder()
         .warehouse_id(123L)
         .build();
 
@@ -835,7 +835,7 @@ OzonHttpClient.Empty response = client.fbsWarehouseSetupApi().warehouseFbsPickUp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCancelRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCancelRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -867,14 +867,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListRequest request = com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListRequest.builder()
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListRequest request = io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListRequest.builder()
         .cursor("示例值")
         .filter(V1WarehouseFbsPickUpHistoryListRequestFilter.builder().build())
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListResponse response = client.fbsWarehouseSetupApi().warehouseFbsPickUpHistoryList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListResponse response = client.fbsWarehouseSetupApi().warehouseFbsPickUpHistoryList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -884,17 +884,17 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListResponse respon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListRequest`
+`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListRequestFilter |  |  |
 | `limit` | `limit` | Long | 是 | 页面上的值数量. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListResponse`
 
 ### 错误响应
 
@@ -926,7 +926,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpPlanningListResponse response = client.fbsWarehouseSetupApi().warehouseFbsPickUpPlanningList();
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpPlanningListResponse response = client.fbsWarehouseSetupApi().warehouseFbsPickUpPlanningList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -936,7 +936,7 @@ com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpPlanningListResponse respo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpPlanningListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpPlanningListResponse`
 
 ### 错误响应
 

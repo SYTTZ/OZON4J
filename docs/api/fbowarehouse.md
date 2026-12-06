@@ -29,12 +29,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbowarehouse.V1WarehouseOZONListRequest request = com.syt.ozon4j.model.fbowarehouse.V1WarehouseOZONListRequest.builder()
+io.github.syttz.ozon4j.model.fbowarehouse.V1WarehouseOZONListRequest request = io.github.syttz.ozon4j.model.fbowarehouse.V1WarehouseOZONListRequest.builder()
         .warehouse_types(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbowarehouse.V1WarehouseOZONListResponse response = client.fboWarehouseApi().warehouseOZONList(request);
+io.github.syttz.ozon4j.model.fbowarehouse.V1WarehouseOZONListResponse response = client.fboWarehouseApi().warehouseOZONList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -44,15 +44,15 @@ com.syt.ozon4j.model.fbowarehouse.V1WarehouseOZONListResponse response = client.
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbowarehouse.V1WarehouseOZONListRequest`
+`io.github.syttz.ozon4j.model.fbowarehouse.V1WarehouseOZONListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `warehouse_types` | `warehouse_types` | List<com.syt.ozon4j.model.fbowarehouse.V1WarehouseOZONListRequestWarehouseTypeEnum> |  | 子库类型: - `FULL_FILLMENT` |
+| `warehouse_types` | `warehouse_types` | List<io.github.syttz.ozon4j.model.fbowarehouse.V1WarehouseOZONListRequestWarehouseTypeEnum> |  | 子库类型: - `FULL_FILLMENT` |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbowarehouse.V1WarehouseOZONListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbowarehouse.V1WarehouseOZONListResponse`
 
 ### 错误响应
 

@@ -30,12 +30,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelRequest request = com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelRequest.builder()
+io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelRequest request = io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelRequest.builder()
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelResponse response = client.orderPickupFBPApi().fbpOrderPickUpCancel(request);
+io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelResponse response = client.orderPickupFBPApi().fbpOrderPickUpCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -45,7 +45,7 @@ com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelRequest`
+`io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -53,7 +53,7 @@ com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelResponse`
 
 ### 错误响应
 
@@ -81,14 +81,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditRequest request = com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditRequest.builder()
+io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditRequest request = io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditRequest.builder()
         .pickup_details(V1FbpOrderPickUpDlvEditRequestPickUpDetails.builder().build())
         .row_version(123L)
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditResponse response = client.orderPickupFBPApi().fbpOrderPickUpDlvEdit(request);
+io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditResponse response = client.orderPickupFBPApi().fbpOrderPickUpDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -98,17 +98,17 @@ com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditResponse response = clie
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditRequest`
+`io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `pickup_details` | `pickup_details` | com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditRequestPickUpDetails | 是 |  |
+| `pickup_details` | `pickup_details` | io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditRequestPickUpDetails | 是 |  |
 | `row_version` | `row_version` | Long | 是 | 草稿的最新版本. |
 | `supply_id` | `supply_id` | String | 是 | 供货单标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditResponse`
 
 ### 错误响应
 

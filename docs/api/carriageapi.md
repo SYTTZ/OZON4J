@@ -41,7 +41,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateRequest.builder()
         .cargo_type("示例值")
         .containers_count(123L)
         .sort_type("示例值")
@@ -49,7 +49,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateRequest reques
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateResponse response = client.carriageAPIApi().carriageContainerCreate(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateResponse response = client.carriageAPIApi().carriageContainerCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -59,7 +59,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateResponse respo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -70,7 +70,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateResponse respo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCreateResponse`
 
 ### 错误响应
 
@@ -98,13 +98,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillRequest.builder()
         .container_id(123L)
         .posting_numbers(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillResponse response = client.carriageAPIApi().carriageContainerFill(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillResponse response = client.carriageAPIApi().carriageContainerFill(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -114,7 +114,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillResponse respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -123,7 +123,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillResponse respons
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerFillResponse`
 
 ### 错误响应
 
@@ -151,12 +151,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveRequest.builder()
         .container_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveResponse response = client.carriageAPIApi().carriageContainerApprove(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveResponse response = client.carriageAPIApi().carriageContainerApprove(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -166,7 +166,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveResponse resp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -174,7 +174,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveResponse resp
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerApproveResponse`
 
 ### 错误响应
 
@@ -202,13 +202,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoRequest.builder()
         .child_container_ids(List.of())
         .parent_container_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoResponse response = client.carriageAPIApi().carriageContainerPlaceInto(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoResponse response = client.carriageAPIApi().carriageContainerPlaceInto(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -218,7 +218,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoResponse re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -227,7 +227,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoResponse re
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerPlaceIntoResponse`
 
 ### 错误响应
 
@@ -255,13 +255,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsRequest.builder()
         .container_id(123L)
         .posting_numbers(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsResponse response = client.carriageAPIApi().carriageContainerRemovePostings(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsResponse response = client.carriageAPIApi().carriageContainerRemovePostings(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -271,7 +271,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsRespon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -280,7 +280,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsRespon
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemovePostingsResponse`
 
 ### 错误响应
 
@@ -308,13 +308,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromRequest.builder()
         .child_container_ids(List.of())
         .parent_container_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromResponse response = client.carriageAPIApi().carriageContainerRemoveFrom(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromResponse response = client.carriageAPIApi().carriageContainerRemoveFrom(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -324,7 +324,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromResponse r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -333,7 +333,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromResponse r
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerRemoveFromResponse`
 
 ### 错误响应
 
@@ -361,12 +361,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelRequest.builder()
         .container_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelResponse response = client.carriageAPIApi().carriageContainerCancel(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelResponse response = client.carriageAPIApi().carriageContainerCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -376,7 +376,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelResponse respo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -384,7 +384,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelResponse respo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerCancelResponse`
 
 ### 错误响应
 
@@ -412,7 +412,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequest.builder()
         .cursor("示例值")
         .filter(Carriagev1CarriageContainerListRequestFilter.builder().build())
         .limit(123L)
@@ -420,7 +420,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequest request 
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerListResponse response = client.carriageAPIApi().carriageContainerList(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerListResponse response = client.carriageAPIApi().carriageContainerList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -430,18 +430,18 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerListResponse respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequestFilter |  |  |
 | `limit` | `limit` | Long |  | 答案中的值数量. |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequestSortDirEnum |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerListRequestSortDirEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerListResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerListResponse`
 
 ### 错误响应
 
@@ -469,12 +469,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetRequest.builder()
         .container_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetResponse response = client.carriageAPIApi().carriageContainerGet(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetResponse response = client.carriageAPIApi().carriageContainerGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -484,7 +484,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetResponse response
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -492,7 +492,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetResponse response
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerGetResponse`
 
 ### 错误响应
 
@@ -520,12 +520,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetRequest.builder()
         .container_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetResponse response = client.carriageAPIApi().carriageContainerStatusGet(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetResponse response = client.carriageAPIApi().carriageContainerStatusGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -535,7 +535,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetResponse re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -543,7 +543,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetResponse re
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerStatusGetResponse`
 
 ### 错误响应
 
@@ -571,12 +571,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoRequest.builder()
         .task_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoResponse response = client.carriageAPIApi().carriageContainerTaskInfo(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoResponse response = client.carriageAPIApi().carriageContainerTaskInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -586,7 +586,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoResponse res
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -594,7 +594,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoResponse res
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerTaskInfoResponse`
 
 ### 错误响应
 
@@ -622,12 +622,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetRequest.builder()
         .container_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetResponse response = client.carriageAPIApi().carriageContainerDocumentGet(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetResponse response = client.carriageAPIApi().carriageContainerDocumentGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -637,7 +637,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetResponse 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -645,7 +645,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetResponse 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerDocumentGetResponse`
 
 ### 错误响应
 
@@ -673,12 +673,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetRequest request = com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetRequest.builder()
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetRequest request = io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetRequest.builder()
         .container_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetResponse response = client.carriageAPIApi().carriageContainerLabelGet(request);
+io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetResponse response = client.carriageAPIApi().carriageContainerLabelGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -688,7 +688,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetResponse res
 
 ### 请求参数
 
-`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetRequest`
+`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -696,7 +696,7 @@ com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetResponse res
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.carriageapi.Carriagev1CarriageContainerLabelGetResponse`
 
 ### 错误响应
 

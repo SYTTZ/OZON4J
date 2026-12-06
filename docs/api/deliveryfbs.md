@@ -57,14 +57,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1CarriageCreateRequest request = com.syt.ozon4j.model.deliveryfbs.V1CarriageCreateRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCreateRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCreateRequest.builder()
         .all_blr_traceable(true)
         .delivery_method_id(123L)
         .departure_date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1CarriageCreateResponse response = client.deliveryFBSApi().carriageCreate(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCreateResponse response = client.deliveryFBSApi().carriageCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -74,7 +74,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageCreateResponse response = client.deli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1CarriageCreateRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -84,7 +84,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageCreateResponse response = client.deli
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1CarriageCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCreateResponse`
 
 ### 错误响应
 
@@ -116,13 +116,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1CarriageApproveRequest request = com.syt.ozon4j.model.deliveryfbs.V1CarriageApproveRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageApproveRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageApproveRequest.builder()
         .carriage_id(123L)
         .containers_count(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1CarriageApproveResponse response = client.deliveryFBSApi().carriageApprove(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageApproveResponse response = client.deliveryFBSApi().carriageApprove(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -132,7 +132,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageApproveResponse response = client.del
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1CarriageApproveRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageApproveRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -141,7 +141,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageApproveResponse response = client.del
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1CarriageApproveResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageApproveResponse`
 
 ### 错误响应
 
@@ -173,13 +173,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1SetPostingsRequest request = com.syt.ozon4j.model.deliveryfbs.V1SetPostingsRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1SetPostingsRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1SetPostingsRequest.builder()
         .carriage_id(123L)
         .posting_numbers(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1SetPostingsResponse response = client.deliveryFBSApi().setPostings(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1SetPostingsResponse response = client.deliveryFBSApi().setPostings(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -189,7 +189,7 @@ com.syt.ozon4j.model.deliveryfbs.V1SetPostingsResponse response = client.deliver
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1SetPostingsRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1SetPostingsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -198,7 +198,7 @@ com.syt.ozon4j.model.deliveryfbs.V1SetPostingsResponse response = client.deliver
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1SetPostingsResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1SetPostingsResponse`
 
 ### 错误响应
 
@@ -230,12 +230,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1CarriageCancelRequest request = com.syt.ozon4j.model.deliveryfbs.V1CarriageCancelRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCancelRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCancelRequest.builder()
         .carriage_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1CarriageCancelResponse response = client.deliveryFBSApi().carriageCancel(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCancelResponse response = client.deliveryFBSApi().carriageCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -245,7 +245,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageCancelResponse response = client.deli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1CarriageCancelRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCancelRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -253,7 +253,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageCancelResponse response = client.deli
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1CarriageCancelResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCancelResponse`
 
 ### 错误响应
 
@@ -285,13 +285,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1CarriageDeliveryListRequest request = com.syt.ozon4j.model.deliveryfbs.V1CarriageDeliveryListRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageDeliveryListRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageDeliveryListRequest.builder()
         .delivery_method_id(123L)
         .departure_date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1CarriageDeliveryListResponse response = client.deliveryFBSApi().carriageDeliveryList(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageDeliveryListResponse response = client.deliveryFBSApi().carriageDeliveryList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -301,7 +301,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageDeliveryListResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1CarriageDeliveryListRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageDeliveryListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -310,7 +310,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageDeliveryListResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1CarriageDeliveryListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageDeliveryListResponse`
 
 ### 错误响应
 
@@ -342,14 +342,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Request request = com.syt.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Request.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Request request = io.github.syttz.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Request.builder()
         .cursor("示例值")
         .filter(CarriageDeliveryListV2RequestFilter.builder().build())
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Response response = client.deliveryFBSApi().carriageDeliveryListV2(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Response response = client.deliveryFBSApi().carriageDeliveryListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -359,17 +359,17 @@ com.syt.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Response response = cli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Request`
+`io.github.syttz.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.deliveryfbs.CarriageDeliveryListV2RequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.deliveryfbs.CarriageDeliveryListV2RequestFilter |  |  |
 | `limit` | `limit` | Long | 是 | 页面上的值数量. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Response`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V2CarriageDeliveryListV2Response`
 
 ### 错误响应
 
@@ -401,14 +401,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateRequest request = com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateRequest request = io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateRequest.builder()
         .containers_count(123L)
         .delivery_method_id(123L)
         .departure_date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateResponse response = client.deliveryFBSApi().postingFBSActCreate(request);
+io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateResponse response = client.deliveryFBSApi().postingFBSActCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -418,7 +418,7 @@ com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -428,7 +428,7 @@ com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateResponse response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCreateResponse`
 
 ### 错误响应
 
@@ -460,13 +460,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListRequest request = com.syt.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListRequest request = io.github.syttz.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListRequest.builder()
         .delivery_method_id(123L)
         .departure_date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListResponse response = client.deliveryFBSApi().getCarriageAvailableList(request);
+io.github.syttz.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListResponse response = client.deliveryFBSApi().getCarriageAvailableList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -476,7 +476,7 @@ com.syt.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListResponse respo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -485,7 +485,7 @@ com.syt.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListResponse respo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.Postingv1GetCarriageAvailableListResponse`
 
 ### 错误响应
 
@@ -517,12 +517,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.CarriageCarriageGetRequest request = com.syt.ozon4j.model.deliveryfbs.CarriageCarriageGetRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.CarriageCarriageGetRequest request = io.github.syttz.ozon4j.model.deliveryfbs.CarriageCarriageGetRequest.builder()
         .carriage_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.CarriageCarriageGetResponse response = client.deliveryFBSApi().carriageGet(request);
+io.github.syttz.ozon4j.model.deliveryfbs.CarriageCarriageGetResponse response = client.deliveryFBSApi().carriageGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -532,7 +532,7 @@ com.syt.ozon4j.model.deliveryfbs.CarriageCarriageGetResponse response = client.d
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.CarriageCarriageGetRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.CarriageCarriageGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -540,7 +540,7 @@ com.syt.ozon4j.model.deliveryfbs.CarriageCarriageGetResponse response = client.d
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.CarriageCarriageGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.CarriageCarriageGetResponse`
 
 ### 错误响应
 
@@ -568,7 +568,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactSetRequest request = com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactSetRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCourierContactSetRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCourierContactSetRequest.builder()
         .carriage_id(123L)
         .phone("示例值")
         .wechat_nickname("示例值")
@@ -586,7 +586,7 @@ OzonHttpClient.Empty response = client.deliveryFBSApi().carriageCourierContactSe
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactSetRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCourierContactSetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -625,12 +625,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetRequest request = com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetRequest.builder()
         .carriage_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetResponse response = client.deliveryFBSApi().carriageCourierContactGet(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetResponse response = client.deliveryFBSApi().carriageCourierContactGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -640,7 +640,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetResponse response = 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -648,7 +648,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetResponse response = 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageCourierContactGetResponse`
 
 ### 错误响应
 
@@ -680,7 +680,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.deliveryfbs.V1PostingFbsSplitResponse response = client.deliveryFBSApi().fbsSplit();
+io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsSplitResponse response = client.deliveryFBSApi().fbsSplit();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -690,7 +690,7 @@ com.syt.ozon4j.model.deliveryfbs.V1PostingFbsSplitResponse response = client.del
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1PostingFbsSplitResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsSplitResponse`
 
 ### 错误响应
 
@@ -718,12 +718,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsRequest request = com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsRequest.builder()
         .id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsResponse response = client.deliveryFBSApi().actPostingList(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsResponse response = client.deliveryFBSApi().actPostingList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -733,7 +733,7 @@ com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -741,7 +741,7 @@ com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsResponse response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActGetPostingsResponse`
 
 ### 错误响应
 
@@ -773,7 +773,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActGetContainerLabelsRequest request = com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActGetContainerLabelsRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActGetContainerLabelsRequest request = io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActGetContainerLabelsRequest.builder()
         .id(123L)
         .build();
 
@@ -788,7 +788,7 @@ String（Base64） response = client.deliveryFBSApi().postingFBSActGetContainerL
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActGetContainerLabelsRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActGetContainerLabelsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -828,7 +828,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest request = com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest.builder()
         .id(123L)
         .build();
 
@@ -843,7 +843,7 @@ String（Base64） response = client.deliveryFBSApi().postingFBSGetBarcode(reque
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -883,12 +883,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest request = com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest.builder()
         .id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeTextResponse response = client.deliveryFBSApi().postingFBSGetBarcodeText(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeTextResponse response = client.deliveryFBSApi().postingFBSGetBarcodeText(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -898,7 +898,7 @@ com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeTextResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -906,7 +906,7 @@ com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeTextResponse response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeTextResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetBarcodeTextResponse`
 
 ### 错误响应
 
@@ -934,12 +934,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusRequest request = com.syt.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusRequest.builder()
         .id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusResponse response = client.deliveryFBSApi().postingFBSDigitalActCheckStatus(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusResponse response = client.deliveryFBSApi().postingFBSDigitalActCheckStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -949,7 +949,7 @@ com.syt.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusResponse respo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -957,7 +957,7 @@ com.syt.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusResponse respo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSDigitalActCheckStatusResponse`
 
 ### 错误响应
 
@@ -989,7 +989,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSGetActRequest request = com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSGetActRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSGetActRequest request = io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSGetActRequest.builder()
         .id(123L)
         .build();
 
@@ -1004,7 +1004,7 @@ String（Base64） response = client.deliveryFBSApi().postingFBSGetAct(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSGetActRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSGetActRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1044,12 +1044,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFRequest request = com.syt.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFRequest.builder()
         .carriage_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFResponse response = client.deliveryFBSApi().carriageActDiscrepancyPDF(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFResponse response = client.deliveryFBSApi().carriageActDiscrepancyPDF(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1059,7 +1059,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFResponse response = 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1067,7 +1067,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFResponse response = 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageActDiscrepancyPDFResponse`
 
 ### 错误响应
 
@@ -1099,13 +1099,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActListRequest request = com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActListRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActListRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActListRequest.builder()
         .filter(V2PostingFBSActListFilter.builder().build())
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActListResponse response = client.deliveryFBSApi().fbsActList(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActListResponse response = client.deliveryFBSApi().fbsActList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1115,16 +1115,16 @@ com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActListResponse response = client.d
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActListRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActListFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActListFilter |  |  |
 | `limit` | `limit` | Long | 是 | 答案的最大数量. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSActListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSActListResponse`
 
 ### 错误响应
 
@@ -1156,7 +1156,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetDigitalActRequest request = com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetDigitalActRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetDigitalActRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetDigitalActRequest.builder()
         .id(123L)
         .doc_type("示例值")
         .build();
@@ -1172,7 +1172,7 @@ String（Base64） response = client.deliveryFBSApi().postingFBSGetDigitalAct(re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V2PostingFBSGetDigitalActRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V2PostingFBSGetDigitalActRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1213,12 +1213,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusRequest request = com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusRequest request = io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusRequest.builder()
         .id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusResponse response = client.deliveryFBSApi().postingFBSActCheckStatus(request);
+io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusResponse response = client.deliveryFBSApi().postingFBSActCheckStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1228,7 +1228,7 @@ com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusResponse respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1236,7 +1236,7 @@ com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusResponse respons
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.PostingPostingFBSActCheckStatusResponse`
 
 ### 错误响应
 
@@ -1268,12 +1268,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitRequest request = com.syt.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitRequest.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitResponse response = client.deliveryFBSApi().postingFbsTraceableSplit(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitResponse response = client.deliveryFBSApi().postingFbsTraceableSplit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1283,7 +1283,7 @@ com.syt.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1291,7 +1291,7 @@ com.syt.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitResponse response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsTraceableSplitResponse`
 
 ### 错误响应
 
@@ -1319,12 +1319,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeRequest request = com.syt.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeRequest.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeResponse response = client.deliveryFBSApi().postingFbsProductTraceableAttribute(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeResponse response = client.deliveryFBSApi().postingFbsProductTraceableAttribute(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1334,7 +1334,7 @@ com.syt.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeResponse r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1342,7 +1342,7 @@ com.syt.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeResponse r
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1PostingFbsProductTraceableAttributeResponse`
 
 ### 错误响应
 
@@ -1370,12 +1370,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1CarriageEttnStatusRequest request = com.syt.ozon4j.model.deliveryfbs.V1CarriageEttnStatusRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageEttnStatusRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageEttnStatusRequest.builder()
         .carriage_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1CarriageEttnStatusResponse response = client.deliveryFBSApi().carriageEttnStatus(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageEttnStatusResponse response = client.deliveryFBSApi().carriageEttnStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1385,7 +1385,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageEttnStatusResponse response = client.
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1CarriageEttnStatusRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageEttnStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1393,7 +1393,7 @@ com.syt.ozon4j.model.deliveryfbs.V1CarriageEttnStatusResponse response = client.
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1CarriageEttnStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1CarriageEttnStatusResponse`
 
 ### 错误响应
 
@@ -1421,14 +1421,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListRequest request = com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListRequest.builder()
         .cursor("示例值")
         .filter(V1AssemblyCarriagePostingListRequestFilter.builder().build())
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListResponse response = client.deliveryFBSApi().assemblyCarriagePostingList(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListResponse response = client.deliveryFBSApi().assemblyCarriagePostingList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1438,17 +1438,17 @@ com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListRequestFilter | 是 |  |
 | `limit` | `limit` | Long | 是 | 页面上的值数量. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriagePostingListResponse`
 
 ### 错误响应
 
@@ -1476,14 +1476,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListRequest request = com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListRequest.builder()
         .cursor("示例值")
         .filter(V1AssemblyCarriageProductListRequestFilter.builder().build())
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListResponse response = client.deliveryFBSApi().assemblyCarriageProductList(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListResponse response = client.deliveryFBSApi().assemblyCarriageProductList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1493,17 +1493,17 @@ com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListRequestFilter | 是 |  |
 | `limit` | `limit` | Long | 是 | 页面上的值数量. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyCarriageProductListResponse`
 
 ### 错误响应
 
@@ -1531,7 +1531,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequest request = com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequest.builder()
         .cursor("示例值")
         .filter(V1AssemblyFbsPostingListRequestFilter.builder().build())
         .limit(123L)
@@ -1539,7 +1539,7 @@ com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequest request = com.s
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListResponse response = client.deliveryFBSApi().assemblyFbsPostingList(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListResponse response = client.deliveryFBSApi().assemblyFbsPostingList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1549,18 +1549,18 @@ com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListResponse response = cli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequestFilter | 是 |  |
 | `limit` | `limit` | Long | 是 | 页面上的值数量. |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequestSortDirEnum | 是 |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListRequestSortDirEnum | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsPostingListResponse`
 
 ### 错误响应
 
@@ -1588,7 +1588,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequest request = com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequest request = io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequest.builder()
         .filter(V1AssemblyFbsProductListRequestFilter.builder().build())
         .limit(123L)
         .offset(123L)
@@ -1596,7 +1596,7 @@ com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequest request = com.s
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListResponse response = client.deliveryFBSApi().assemblyFbsProductList(request);
+io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListResponse response = client.deliveryFBSApi().assemblyFbsProductList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1606,18 +1606,18 @@ com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListResponse response = cli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequest`
+`io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequestFilter | 是 |  |
 | `limit` | `limit` | Long | 是 | 页面上的值数量. |
 | `offset` | `offset` | Long |  | 答案中被遗漏的元素数量.例如,如果是`offset = 10`,答案将从找到的元素11开始. |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequestSortDirEnum |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListRequestSortDirEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbs.V1AssemblyFbsProductListResponse`
 
 ### 错误响应
 

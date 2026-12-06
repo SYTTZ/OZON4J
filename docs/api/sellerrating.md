@@ -32,7 +32,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.sellerrating.V1RatingSummaryV1Response response = client.sellerRatingApi().ratingSummaryV1();
+io.github.syttz.ozon4j.model.sellerrating.V1RatingSummaryV1Response response = client.sellerRatingApi().ratingSummaryV1();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -42,7 +42,7 @@ com.syt.ozon4j.model.sellerrating.V1RatingSummaryV1Response response = client.se
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.sellerrating.V1RatingSummaryV1Response`
+返回类型：`io.github.syttz.ozon4j.model.sellerrating.V1RatingSummaryV1Response`
 
 ### 错误响应
 
@@ -70,7 +70,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.sellerrating.V1RatingHistoryV1Request request = com.syt.ozon4j.model.sellerrating.V1RatingHistoryV1Request.builder()
+io.github.syttz.ozon4j.model.sellerrating.V1RatingHistoryV1Request request = io.github.syttz.ozon4j.model.sellerrating.V1RatingHistoryV1Request.builder()
         .date_from(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .date_to(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .ratings("示例值")
@@ -78,7 +78,7 @@ com.syt.ozon4j.model.sellerrating.V1RatingHistoryV1Request request = com.syt.ozo
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.sellerrating.V1RatingHistoryV1Response response = client.sellerRatingApi().ratingHistoryV1(request);
+io.github.syttz.ozon4j.model.sellerrating.V1RatingHistoryV1Response response = client.sellerRatingApi().ratingHistoryV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -88,7 +88,7 @@ com.syt.ozon4j.model.sellerrating.V1RatingHistoryV1Response response = client.se
 
 ### 请求参数
 
-`com.syt.ozon4j.model.sellerrating.V1RatingHistoryV1Request`
+`io.github.syttz.ozon4j.model.sellerrating.V1RatingHistoryV1Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -99,7 +99,7 @@ com.syt.ozon4j.model.sellerrating.V1RatingHistoryV1Response response = client.se
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.sellerrating.V1RatingHistoryV1Response`
+返回类型：`io.github.syttz.ozon4j.model.sellerrating.V1RatingHistoryV1Response`
 
 ### 错误响应
 
@@ -127,7 +127,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.sellerrating.V1GetFBSRatingIndexInfoV1Response response = client.sellerRatingApi().getFBSRatingIndexInfoV1();
+io.github.syttz.ozon4j.model.sellerrating.V1GetFBSRatingIndexInfoV1Response response = client.sellerRatingApi().getFBSRatingIndexInfoV1();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -137,7 +137,7 @@ com.syt.ozon4j.model.sellerrating.V1GetFBSRatingIndexInfoV1Response response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.sellerrating.V1GetFBSRatingIndexInfoV1Response`
+返回类型：`io.github.syttz.ozon4j.model.sellerrating.V1GetFBSRatingIndexInfoV1Response`
 
 ### 错误响应
 
@@ -165,14 +165,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Request request = com.syt.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Request.builder()
+io.github.syttz.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Request request = io.github.syttz.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Request.builder()
         .cursor("示例值")
         .filter(ListFBSRatingIndexPostingsV1RequestFilter.builder().build())
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Response response = client.sellerRatingApi().listFBSRatingIndexPostingsV1(request);
+io.github.syttz.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Response response = client.sellerRatingApi().listFBSRatingIndexPostingsV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -182,17 +182,17 @@ com.syt.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Response respons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Request`
+`io.github.syttz.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.sellerrating.ListFBSRatingIndexPostingsV1RequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.sellerrating.ListFBSRatingIndexPostingsV1RequestFilter | 是 |  |
 | `limit` | `limit` | Long | 是 | 答案中的数值. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Response`
+返回类型：`io.github.syttz.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Response`
 
 ### 错误响应
 

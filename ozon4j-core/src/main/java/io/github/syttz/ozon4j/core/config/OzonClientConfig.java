@@ -1,0 +1,177 @@
+package io.github.syttz.ozon4j.core.config;
+
+import io.github.syttz.ozon4j.core.http.HttpClientKind;
+import okhttp3.OkHttpClient;
+
+import java.time.Duration;
+
+/**
+ * Ozon client 配置。用 builder 构造，所有项都有合理默认值。
+ *
+ * <pre>
+ * OzonClientConfig config = OzonClientConfig.builder()
+ *         .clientId("123")
+ *         .apiKey("xxx")
+ *         .build();
+ * </pre>
+ */
+public final class OzonClientConfig {
+
+    /** 默认网关（文档里的 servers.url 是协议相对的 //api-seller.ozon.ru）。 */
+    public static final String DEFAULT_BASE_URL = "https://api-seller.ozon.ru";
+
+    final String baseUrl;
+    final String clientId;
+    final String apiKey;
+    final Duration callTimeout;
+    /** 重试相关字段用 volatile 保存，允许运行时通过 setter 调整（对齐 WxJava 的 setMaxRetryTimes）。 */
+    private volatile int maxRetries;
+    private volatile long retryBaseMillis;
+    final HttpClientKind httpClientKind;
+    final OkHttpClient okHttpClient;
+
+    private OzonClientConfig(Builder b) {
+        this.baseUrl = trimTrailingSlash(b.baseUrl);
+        this.clientId = b.clientId;
+        this.apiKey = b.apiKey;
+        this.callTimeout = b.callTimeout;
+        this.maxRetries = b.maxRetries;
+        this.retryBaseMillis = b.retryBaseMillis;
+        this.httpClientKind = b.httpClientKind;
+        this.okHttpClient = b.okHttpClient;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public String getBaseUrl() {
+        return baseUrl;
+    }
+
+    public String getClientId() {
+        return clientId;
+    }
+
+    public String getApiKey() {
+        return apiKey;
+    }
+
+    public Duration getCallTimeout() {
+        return callTimeout;
+    }
+
+    /** 失败重试次数（只对 429/5xx/网络错误生效），0 表示不重试。 */
+    public int getMaxRetries() {
+        return maxRetries;
+    }
+
+    /** 运行时修改重试次数（对齐 WxJava 的 {@code setMaxRetryTimes}）。 */
+    public void setMaxRetries(int maxRetries) {
+        this.maxRetries = Math.max(0, maxRetries);
+    }
+
+    /** 指数退避的基准毫秒数：第 n 次重试等待 retryBaseMillis * 2^n。 */
+    public long getRetryBaseMillis() {
+        return retryBaseMillis;
+    }
+
+    /** 运行时修改退避基准（对齐 WxJava 的 {@code setRetrySleepMillis}）。 */
+    public void setRetryBaseMillis(long retryBaseMillis) {
+        this.retryBaseMillis = Math.max(0, retryBaseMillis);
+    }
+
+    /**
+     * 使用的 HTTP 实现，默认 {@link HttpClientKind#JDK_HTTP}（零第三方依赖）。
+     * 选 {@link HttpClientKind#OK_HTTP} 时需要额外引入 okhttp。
+     */
+    public HttpClientKind getHttpClientKind() {
+        return httpClientKind;
+    }
+
+    /**
+     * 外部传入的 OkHttpClient（仅 {@link HttpClientKind#OK_HTTP} 时生效），
+     * 用于复用企业已有的代理 / 拦截器 / 连接池；为 null 时由 client 自建。
+     */
+    public OkHttpClient getOkHttpClient() {
+        return okHttpClient;
+    }
+
+    private static String trimTrailingSlash(String s) {
+        if (s == null || s.isBlank()) {
+            return DEFAULT_BASE_URL;
+        }
+        String r = s.trim();
+        while (r.endsWith("/")) {
+            r = r.substring(0, r.length() - 1);
+        }
+        return r;
+    }
+
+    public static final class Builder {
+        private String baseUrl = DEFAULT_BASE_URL;
+        private String clientId;
+        private String apiKey;
+        private Duration callTimeout = Duration.ofSeconds(60);
+        private int maxRetries = 0;
+        private long retryBaseMillis = 500;
+        private HttpClientKind httpClientKind = HttpClientKind.JDK_HTTP;
+        private OkHttpClient okHttpClient;
+
+        public Builder baseUrl(String baseUrl) {
+            this.baseUrl = baseUrl;
+            return this;
+        }
+
+        public Builder clientId(String clientId) {
+            this.clientId = clientId;
+            return this;
+        }
+
+        public Builder apiKey(String apiKey) {
+            this.apiKey = apiKey;
+            return this;
+        }
+
+        public Builder callTimeout(Duration callTimeout) {
+            this.callTimeout = callTimeout;
+            return this;
+        }
+
+        /** 默认 0（不重试）；429/5xx/网络错误可重试。 */
+        public Builder maxRetries(int maxRetries) {
+            this.maxRetries = Math.max(0, maxRetries);
+            return this;
+        }
+
+        public Builder retryBaseMillis(long retryBaseMillis) {
+            this.retryBaseMillis = Math.max(0, retryBaseMillis);
+            return this;
+        }
+
+        /** 选择 HTTP 实现；默认 {@link HttpClientKind#JDK_HTTP}。 */
+        public Builder httpClientKind(HttpClientKind httpClientKind) {
+            this.httpClientKind = httpClientKind == null ? HttpClientKind.JDK_HTTP : httpClientKind;
+            return this;
+        }
+
+        /** 外部 OkHttpClient（自动把实现切到 {@link HttpClientKind#OK_HTTP}）。 */
+        public Builder okHttpClient(OkHttpClient okHttpClient) {
+            this.okHttpClient = okHttpClient;
+            if (okHttpClient != null) {
+                this.httpClientKind = HttpClientKind.OK_HTTP;
+            }
+            return this;
+        }
+
+        public OzonClientConfig build() {
+            if (clientId == null || clientId.isBlank()) {
+                throw new IllegalStateException("clientId 不能为空");
+            }
+            if (apiKey == null || apiKey.isBlank()) {
+                throw new IllegalStateException("apiKey 不能为空");
+            }
+            return new OzonClientConfig(this);
+        }
+    }
+}

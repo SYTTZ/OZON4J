@@ -31,7 +31,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Request request = com.syt.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Request.builder()
+io.github.syttz.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Request request = io.github.syttz.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Request.builder()
         .filters(GetConditionalCancellationListV2RequestFilters.builder().build())
         .last_id(123L)
         .limit(123L)
@@ -39,7 +39,7 @@ com.syt.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Request r
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Response response = client.cancellationAPIApi().getConditionalCancellationListV2(request);
+io.github.syttz.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Response response = client.cancellationAPIApi().getConditionalCancellationListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -49,18 +49,18 @@ com.syt.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Request`
+`io.github.syttz.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filters` | `filters` | com.syt.ozon4j.model.cancellationapi.GetConditionalCancellationListV2RequestFilters |  |  |
+| `filters` | `filters` | io.github.syttz.ozon4j.model.cancellationapi.GetConditionalCancellationListV2RequestFilters |  |  |
 | `last_id` | `last_id` | Long |  | 页面上最后值标识符. 完成第一个查询时,请将这个字段空置. |
 | `limit` | `limit` | Integer | 是 | 答复申请数量. |
-| `with` | `with` | com.syt.ozon4j.model.cancellationapi.GetConditionalCancellationListV2RequestWith |  |  |
+| `with` | `with` | io.github.syttz.ozon4j.model.cancellationapi.GetConditionalCancellationListV2RequestWith |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Response`
+返回类型：`io.github.syttz.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Response`
 
 ### 错误响应
 

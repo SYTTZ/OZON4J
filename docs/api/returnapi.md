@@ -36,13 +36,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoRequest request = com.syt.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoRequest.builder()
+io.github.syttz.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoRequest request = io.github.syttz.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoRequest.builder()
         .filter(V1ReturnsCompanyFbsInfoRequestFilter.builder().build())
         .pagination(ReturnsCompanyFbsInfoRequestPagination.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoResponse response = client.returnAPIApi().returnsCompanyFBSInfo(request);
+io.github.syttz.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoResponse response = client.returnAPIApi().returnsCompanyFBSInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -52,16 +52,16 @@ com.syt.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoRequest`
+`io.github.syttz.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoRequestFilter |  |  |
-| `pagination` | `pagination` | com.syt.ozon4j.model.returnapi.ReturnsCompanyFbsInfoRequestPagination | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoRequestFilter |  |  |
+| `pagination` | `pagination` | io.github.syttz.ozon4j.model.returnapi.ReturnsCompanyFbsInfoRequestPagination | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoResponse`
 
 ### 错误响应
 
@@ -89,7 +89,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.returnapi.V1GiveoutIsEnabledResponse response = client.returnAPIApi().giveoutIsEnabled();
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutIsEnabledResponse response = client.returnAPIApi().giveoutIsEnabled();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -99,7 +99,7 @@ com.syt.ozon4j.model.returnapi.V1GiveoutIsEnabledResponse response = client.retu
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.returnapi.V1GiveoutIsEnabledResponse`
+返回类型：`io.github.syttz.ozon4j.model.returnapi.V1GiveoutIsEnabledResponse`
 
 ### 错误响应
 
@@ -127,13 +127,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.returnapi.V1GiveoutListRequest request = com.syt.ozon4j.model.returnapi.V1GiveoutListRequest.builder()
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutListRequest request = io.github.syttz.ozon4j.model.returnapi.V1GiveoutListRequest.builder()
         .last_id(123L)
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.returnapi.V1GiveoutListResponse response = client.returnAPIApi().giveoutList(request);
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutListResponse response = client.returnAPIApi().giveoutList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -143,7 +143,7 @@ com.syt.ozon4j.model.returnapi.V1GiveoutListResponse response = client.returnAPI
 
 ### 请求参数
 
-`com.syt.ozon4j.model.returnapi.V1GiveoutListRequest`
+`io.github.syttz.ozon4j.model.returnapi.V1GiveoutListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -152,7 +152,7 @@ com.syt.ozon4j.model.returnapi.V1GiveoutListResponse response = client.returnAPI
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.returnapi.V1GiveoutListResponse`
+返回类型：`io.github.syttz.ozon4j.model.returnapi.V1GiveoutListResponse`
 
 ### 错误响应
 
@@ -180,12 +180,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.returnapi.V1GiveoutInfoRequest request = com.syt.ozon4j.model.returnapi.V1GiveoutInfoRequest.builder()
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutInfoRequest request = io.github.syttz.ozon4j.model.returnapi.V1GiveoutInfoRequest.builder()
         .giveout_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.returnapi.V1GiveoutInfoResponse response = client.returnAPIApi().giveoutInfo(request);
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutInfoResponse response = client.returnAPIApi().giveoutInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -195,7 +195,7 @@ com.syt.ozon4j.model.returnapi.V1GiveoutInfoResponse response = client.returnAPI
 
 ### 请求参数
 
-`com.syt.ozon4j.model.returnapi.V1GiveoutInfoRequest`
+`io.github.syttz.ozon4j.model.returnapi.V1GiveoutInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -203,7 +203,7 @@ com.syt.ozon4j.model.returnapi.V1GiveoutInfoResponse response = client.returnAPI
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.returnapi.V1GiveoutInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.returnapi.V1GiveoutInfoResponse`
 
 ### 错误响应
 
@@ -231,7 +231,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.returnapi.V1GiveoutGetBarcodeResponse response = client.returnAPIApi().giveoutGetBarcode();
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutGetBarcodeResponse response = client.returnAPIApi().giveoutGetBarcode();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -241,7 +241,7 @@ com.syt.ozon4j.model.returnapi.V1GiveoutGetBarcodeResponse response = client.ret
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.returnapi.V1GiveoutGetBarcodeResponse`
+返回类型：`io.github.syttz.ozon4j.model.returnapi.V1GiveoutGetBarcodeResponse`
 
 ### 错误响应
 

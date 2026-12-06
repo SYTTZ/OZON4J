@@ -35,14 +35,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pass.ArrivalpassArrivalPassListRequest request = com.syt.ozon4j.model.pass.ArrivalpassArrivalPassListRequest.builder()
+io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassListRequest request = io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassListRequest.builder()
         .cursor("示例值")
         .filter(ArrivalPassListRequestFilter.builder().build())
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pass.ArrivalpassArrivalPassListResponse response = client.passApi().passList(request);
+io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassListResponse response = client.passApi().passList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -52,17 +52,17 @@ com.syt.ozon4j.model.pass.ArrivalpassArrivalPassListResponse response = client.p
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pass.ArrivalpassArrivalPassListRequest`
+`io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.pass.ArrivalPassListRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.pass.ArrivalPassListRequestFilter |  |  |
 | `limit` | `limit` | Integer | 是 | 限制了答案记录数量. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pass.ArrivalpassArrivalPassListResponse`
+返回类型：`io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassListResponse`
 
 ### 错误响应
 
@@ -90,13 +90,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateRequest request = com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateRequest.builder()
+io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateRequest request = io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateRequest.builder()
         .arrival_passes(List.of())
         .carriage_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateResponse response = client.passApi().carriagePassCreate(request);
+io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateResponse response = client.passApi().carriagePassCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -106,16 +106,16 @@ com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateResponse response = cl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateRequest`
+`io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `arrival_passes` | `arrival_passes` | List<com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateRequestArrivalPass> | 是 | 排名名. |
+| `arrival_passes` | `arrival_passes` | List<io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateRequestArrivalPass> | 是 | 排名名. |
 | `carriage_id` | `carriage_id` | Long | 是 | 运输的标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateResponse`
 
 ### 错误响应
 
@@ -143,7 +143,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassUpdateRequest request = com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassUpdateRequest.builder()
+io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassUpdateRequest request = io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassUpdateRequest.builder()
         .arrival_passes(List.of())
         .carriage_id(123L)
         .build();
@@ -159,11 +159,11 @@ OzonHttpClient.Empty response = client.passApi().carriagePassUpdate(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassUpdateRequest`
+`io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassUpdateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `arrival_passes` | `arrival_passes` | List<com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassUpdateRequestArrivalPass> | 是 | 排名名. |
+| `arrival_passes` | `arrival_passes` | List<io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassUpdateRequestArrivalPass> | 是 | 排名名. |
 | `carriage_id` | `carriage_id` | Long | 是 | 运输的标识符. |
 
 ### 错误响应
@@ -192,7 +192,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassDeleteRequest request = com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassDeleteRequest.builder()
+io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassDeleteRequest request = io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassDeleteRequest.builder()
         .arrival_pass_ids(List.of())
         .carriage_id(123L)
         .build();
@@ -208,7 +208,7 @@ OzonHttpClient.Empty response = client.passApi().carriagePassDelete(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pass.SellerSellerAPIArrivalPassDeleteRequest`
+`io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -241,12 +241,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pass.ArrivalpassArrivalPassCreateRequest request = com.syt.ozon4j.model.pass.ArrivalpassArrivalPassCreateRequest.builder()
+io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassCreateRequest request = io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassCreateRequest.builder()
         .arrival_passes(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pass.ArrivalpassArrivalPassCreateResponse response = client.passApi().returnPassCreate(request);
+io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassCreateResponse response = client.passApi().returnPassCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -256,15 +256,15 @@ com.syt.ozon4j.model.pass.ArrivalpassArrivalPassCreateResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pass.ArrivalpassArrivalPassCreateRequest`
+`io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `arrival_passes` | `arrival_passes` | List<com.syt.ozon4j.model.pass.ArrivalpassArrivalPassCreateRequestArrivalPass> | 是 | 排名名. |
+| `arrival_passes` | `arrival_passes` | List<io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassCreateRequestArrivalPass> | 是 | 排名名. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pass.ArrivalpassArrivalPassCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassCreateResponse`
 
 ### 错误响应
 
@@ -292,7 +292,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pass.ArrivalpassArrivalPassUpdateRequest request = com.syt.ozon4j.model.pass.ArrivalpassArrivalPassUpdateRequest.builder()
+io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassUpdateRequest request = io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassUpdateRequest.builder()
         .arrival_passes(List.of())
         .build();
 
@@ -307,11 +307,11 @@ OzonHttpClient.Empty response = client.passApi().returnPassUpdate(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pass.ArrivalpassArrivalPassUpdateRequest`
+`io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassUpdateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `arrival_passes` | `arrival_passes` | List<com.syt.ozon4j.model.pass.ArrivalpassArrivalPassUpdateRequestArrivalPass> | 是 | 排名名. |
+| `arrival_passes` | `arrival_passes` | List<io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassUpdateRequestArrivalPass> | 是 | 排名名. |
 
 ### 错误响应
 
@@ -339,7 +339,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pass.ArrivalpassArrivalPassDeleteRequest request = com.syt.ozon4j.model.pass.ArrivalpassArrivalPassDeleteRequest.builder()
+io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassDeleteRequest request = io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassDeleteRequest.builder()
         .arrival_pass_ids(List.of())
         .build();
 
@@ -354,7 +354,7 @@ OzonHttpClient.Empty response = client.passApi().returnPassDelete(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pass.ArrivalpassArrivalPassDeleteRequest`
+`io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |

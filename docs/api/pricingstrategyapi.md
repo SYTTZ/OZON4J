@@ -40,13 +40,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1GetCompetitorsRequest request = com.syt.ozon4j.model.pricingstrategy.V1GetCompetitorsRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetCompetitorsRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1GetCompetitorsRequest.builder()
         .page(123L)
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1GetCompetitorsResponse response = client.pricingStrategyAPIApi().competitors(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetCompetitorsResponse response = client.pricingStrategyAPIApi().competitors(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -56,7 +56,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetCompetitorsResponse response = client.
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1GetCompetitorsRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1GetCompetitorsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -65,7 +65,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetCompetitorsResponse response = client.
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1GetCompetitorsResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1GetCompetitorsResponse`
 
 ### 错误响应
 
@@ -93,13 +93,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1GetStrategyListRequest request = com.syt.ozon4j.model.pricingstrategy.V1GetStrategyListRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyListRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyListRequest.builder()
         .page(123L)
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1GetStrategyListResponse response = client.pricingStrategyAPIApi().list(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyListResponse response = client.pricingStrategyAPIApi().list(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -109,7 +109,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyListResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1GetStrategyListRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -118,7 +118,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyListResponse response = client
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1GetStrategyListResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyListResponse`
 
 ### 错误响应
 
@@ -146,13 +146,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1CreatePricingStrategyRequest request = com.syt.ozon4j.model.pricingstrategy.V1CreatePricingStrategyRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1CreatePricingStrategyRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1CreatePricingStrategyRequest.builder()
         .competitors(List.of())
         .strategy_name("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1CreatePricingStrategyResponse response = client.pricingStrategyAPIApi().create(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1CreatePricingStrategyResponse response = client.pricingStrategyAPIApi().create(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -162,16 +162,16 @@ com.syt.ozon4j.model.pricingstrategy.V1CreatePricingStrategyResponse response = 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1CreatePricingStrategyRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1CreatePricingStrategyRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `competitors` | `competitors` | List<com.syt.ozon4j.model.pricingstrategy.V1Competitor> | 是 | 竞争对手的名单. |
+| `competitors` | `competitors` | List<io.github.syttz.ozon4j.model.pricingstrategy.V1Competitor> | 是 | 竞争对手的名单. |
 | `strategy_name` | `strategy_name` | String | 是 | 战略的名称. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1CreatePricingStrategyResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1CreatePricingStrategyResponse`
 
 ### 错误响应
 
@@ -199,12 +199,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1StrategyRequest request = com.syt.ozon4j.model.pricingstrategy.V1StrategyRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest.builder()
         .strategy_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1GetStrategyResponse response = client.pricingStrategyAPIApi().info(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyResponse response = client.pricingStrategyAPIApi().info(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -214,7 +214,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyResponse response = client.pri
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1StrategyRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -222,7 +222,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyResponse response = client.pri
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1GetStrategyResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyResponse`
 
 ### 错误响应
 
@@ -250,14 +250,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1UpdatePricingStrategyRequest request = com.syt.ozon4j.model.pricingstrategy.V1UpdatePricingStrategyRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1UpdatePricingStrategyRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1UpdatePricingStrategyRequest.builder()
         .competitors(List.of())
         .strategy_id("示例值")
         .strategy_name("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAPIApi().update(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAPIApi().update(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -267,17 +267,17 @@ com.syt.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAP
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1UpdatePricingStrategyRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1UpdatePricingStrategyRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `competitors` | `competitors` | List<com.syt.ozon4j.model.pricingstrategy.V1Competitor> | 是 | 竞争对手的名单. |
+| `competitors` | `competitors` | List<io.github.syttz.ozon4j.model.pricingstrategy.V1Competitor> | 是 | 竞争对手的名单. |
 | `strategy_id` | `strategy_id` | String | 是 | 战略标识符. |
 | `strategy_name` | `strategy_name` | String | 是 | 战略的名称. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1Empty`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1Empty`
 
 ### 错误响应
 
@@ -305,13 +305,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1AddStrategyItemsRequest request = com.syt.ozon4j.model.pricingstrategy.V1AddStrategyItemsRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1AddStrategyItemsRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1AddStrategyItemsRequest.builder()
         .product_id(List.of())
         .strategy_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1AddStrategyItemsResponse response = client.pricingStrategyAPIApi().items-add(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1AddStrategyItemsResponse response = client.pricingStrategyAPIApi().items-add(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -321,7 +321,7 @@ com.syt.ozon4j.model.pricingstrategy.V1AddStrategyItemsResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1AddStrategyItemsRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1AddStrategyItemsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -330,7 +330,7 @@ com.syt.ozon4j.model.pricingstrategy.V1AddStrategyItemsResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1AddStrategyItemsResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1AddStrategyItemsResponse`
 
 ### 错误响应
 
@@ -358,12 +358,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1ItemIDsRequest request = com.syt.ozon4j.model.pricingstrategy.V1ItemIDsRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1ItemIDsRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1ItemIDsRequest.builder()
         .product_id(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1GetStrategyIDsByItemIDsResponse response = client.pricingStrategyAPIApi().ids(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyIDsByItemIDsResponse response = client.pricingStrategyAPIApi().ids(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -373,7 +373,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyIDsByItemIDsResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1ItemIDsRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1ItemIDsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -381,7 +381,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyIDsByItemIDsResponse response 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1GetStrategyIDsByItemIDsResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyIDsByItemIDsResponse`
 
 ### 错误响应
 
@@ -409,12 +409,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1StrategyRequest request = com.syt.ozon4j.model.pricingstrategy.V1StrategyRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest.builder()
         .strategy_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemsResponse response = client.pricingStrategyAPIApi().items-list(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemsResponse response = client.pricingStrategyAPIApi().items-list(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -424,7 +424,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemsResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1StrategyRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -432,7 +432,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemsResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemsResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemsResponse`
 
 ### 错误响应
 
@@ -460,12 +460,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoRequest request = com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoRequest.builder()
         .product_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoResponse response = client.pricingStrategyAPIApi().items-info(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoResponse response = client.pricingStrategyAPIApi().items-info(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -475,7 +475,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoResponse response = cl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -483,7 +483,7 @@ com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoResponse response = cl
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoResponse`
 
 ### 错误响应
 
@@ -511,12 +511,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1ItemIDsRequest request = com.syt.ozon4j.model.pricingstrategy.V1ItemIDsRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1ItemIDsRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1ItemIDsRequest.builder()
         .product_id(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1DeleteStrategyItemsResponse response = client.pricingStrategyAPIApi().items-delete(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1DeleteStrategyItemsResponse response = client.pricingStrategyAPIApi().items-delete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -526,7 +526,7 @@ com.syt.ozon4j.model.pricingstrategy.V1DeleteStrategyItemsResponse response = cl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1ItemIDsRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1ItemIDsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -534,7 +534,7 @@ com.syt.ozon4j.model.pricingstrategy.V1DeleteStrategyItemsResponse response = cl
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1DeleteStrategyItemsResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1DeleteStrategyItemsResponse`
 
 ### 错误响应
 
@@ -562,13 +562,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1UpdateStatusStrategyRequest request = com.syt.ozon4j.model.pricingstrategy.V1UpdateStatusStrategyRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1UpdateStatusStrategyRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1UpdateStatusStrategyRequest.builder()
         .enabled(true)
         .strategy_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAPIApi().status(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAPIApi().status(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -578,7 +578,7 @@ com.syt.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAP
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1UpdateStatusStrategyRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1UpdateStatusStrategyRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -587,7 +587,7 @@ com.syt.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAP
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1Empty`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1Empty`
 
 ### 错误响应
 
@@ -615,12 +615,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricingstrategy.V1StrategyRequest request = com.syt.ozon4j.model.pricingstrategy.V1StrategyRequest.builder()
+io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest request = io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest.builder()
         .strategy_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAPIApi().delete(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAPIApi().delete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -630,7 +630,7 @@ com.syt.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAP
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricingstrategy.V1StrategyRequest`
+`io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -638,7 +638,7 @@ com.syt.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAP
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricingstrategy.V1Empty`
+返回类型：`io.github.syttz.ozon4j.model.pricingstrategy.V1Empty`
 
 ### 错误响应
 

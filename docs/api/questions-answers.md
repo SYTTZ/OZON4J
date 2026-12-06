@@ -36,14 +36,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerCreateRequest request = com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerCreateRequest.builder()
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerCreateRequest request = io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerCreateRequest.builder()
         .question_id("示例值")
         .sku(123L)
         .text("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerCreateResponse response = client.questionsAnswersApi().create(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerCreateResponse response = client.questionsAnswersApi().create(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -53,7 +53,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerCreateResponse response = 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerCreateRequest`
+`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -63,7 +63,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerCreateResponse response = 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerCreateResponse`
 
 ### 错误响应
 
@@ -91,7 +91,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerDeleteRequest request = com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerDeleteRequest.builder()
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerDeleteRequest request = io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerDeleteRequest.builder()
         .answer_id("示例值")
         .sku(123L)
         .build();
@@ -107,7 +107,7 @@ OzonHttpClient.Empty response = client.questionsAnswersApi().delete(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerDeleteRequest`
+`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -140,14 +140,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerListRequest request = com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerListRequest.builder()
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerListRequest request = io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerListRequest.builder()
         .last_id("示例值")
         .question_id("示例值")
         .sku(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerListResponse response = client.questionsAnswersApi().list(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerListResponse response = client.questionsAnswersApi().list(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -157,7 +157,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerListResponse response = cl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerListRequest`
+`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -167,7 +167,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerListResponse response = cl
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.questionsanswers.V1QuestionAnswerListResponse`
+返回类型：`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerListResponse`
 
 ### 错误响应
 
@@ -195,7 +195,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.questionsanswers.V1QuestionChangeStatusRequest request = com.syt.ozon4j.model.questionsanswers.V1QuestionChangeStatusRequest.builder()
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionChangeStatusRequest request = io.github.syttz.ozon4j.model.questionsanswers.V1QuestionChangeStatusRequest.builder()
         .question_ids("示例值")
         .status("示例值")
         .build();
@@ -211,7 +211,7 @@ OzonHttpClient.Empty response = client.questionsAnswersApi().changeStatus(reques
 
 ### 请求参数
 
-`com.syt.ozon4j.model.questionsanswers.V1QuestionChangeStatusRequest`
+`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionChangeStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -244,7 +244,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.questionsanswers.V1QuestionCountResponse response = client.questionsAnswersApi().count();
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionCountResponse response = client.questionsAnswersApi().count();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -254,7 +254,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionCountResponse response = client.
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.questionsanswers.V1QuestionCountResponse`
+返回类型：`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionCountResponse`
 
 ### 错误响应
 
@@ -282,12 +282,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.questionsanswers.V1QuestionInfoRequest request = com.syt.ozon4j.model.questionsanswers.V1QuestionInfoRequest.builder()
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionInfoRequest request = io.github.syttz.ozon4j.model.questionsanswers.V1QuestionInfoRequest.builder()
         .question_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.questionsanswers.V1QuestionInfoResponse response = client.questionsAnswersApi().info(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionInfoResponse response = client.questionsAnswersApi().info(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -297,7 +297,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionInfoResponse response = client.q
 
 ### 请求参数
 
-`com.syt.ozon4j.model.questionsanswers.V1QuestionInfoRequest`
+`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -305,7 +305,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionInfoResponse response = client.q
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.questionsanswers.V1QuestionInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionInfoResponse`
 
 ### 错误响应
 
@@ -333,7 +333,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.questionsanswers.V1QuestionListRequest request = com.syt.ozon4j.model.questionsanswers.V1QuestionListRequest.builder()
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionListRequest request = io.github.syttz.ozon4j.model.questionsanswers.V1QuestionListRequest.builder()
         .filter(V1QuestionListRequestFilter.builder().build())
         .last_id("示例值")
         .limit(123L)
@@ -341,7 +341,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionListRequest request = com.syt.oz
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.questionsanswers.V1QuestionListResponse response = client.questionsAnswersApi().list(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionListResponse response = client.questionsAnswersApi().list(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -351,18 +351,18 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionListResponse response = client.q
 
 ### 请求参数
 
-`com.syt.ozon4j.model.questionsanswers.V1QuestionListRequest`
+`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.questionsanswers.V1QuestionListRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.questionsanswers.V1QuestionListRequestFilter |  |  |
 | `last_id` | `last_id` | String |  | 页面上最后值标识符. 完成第一个查询时,请将这个字段空置. |
 | `limit` | `limit` | Long |  | 答案中的数值. |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.questionsanswers.Questionv1GetQuestionListRequestSortDirEnum |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.questionsanswers.Questionv1GetQuestionListRequestSortDirEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.questionsanswers.V1QuestionListResponse`
+返回类型：`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionListResponse`
 
 ### 错误响应
 
@@ -390,12 +390,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.questionsanswers.V1QuestionTopSkuRequest request = com.syt.ozon4j.model.questionsanswers.V1QuestionTopSkuRequest.builder()
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionTopSkuRequest request = io.github.syttz.ozon4j.model.questionsanswers.V1QuestionTopSkuRequest.builder()
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.questionsanswers.V1QuestionTopSkuResponse response = client.questionsAnswersApi().topSku(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionTopSkuResponse response = client.questionsAnswersApi().topSku(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -405,7 +405,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionTopSkuResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.questionsanswers.V1QuestionTopSkuRequest`
+`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionTopSkuRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -413,7 +413,7 @@ com.syt.ozon4j.model.questionsanswers.V1QuestionTopSkuResponse response = client
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.questionsanswers.V1QuestionTopSkuResponse`
+返回类型：`io.github.syttz.ozon4j.model.questionsanswers.V1QuestionTopSkuResponse`
 
 ### 错误响应
 

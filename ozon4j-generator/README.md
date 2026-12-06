@@ -30,10 +30,10 @@
 
 ```bash
 java -cp "ozon4j-generator/target/classes:<jackson-databind/core/annotations jars>" \
-  com.syt.ozon4j.generator.GeneratorMain \
+  io.github.syttz.ozon4j.generator.GeneratorMain \
   --input  ozon4j-generator/src/main/resources/swagger.json \
   --output ozon4j-model/src/main/java \
-  --package com.syt.ozon4j.model --clean
+  --package io.github.syttz.ozon4j.model --clean
 ```
 
 参数：
@@ -42,17 +42,17 @@ java -cp "ozon4j-generator/target/classes:<jackson-databind/core/annotations jar
 | --- | --- |
 | `--input <path>` | OpenAPI/Swagger JSON（必填） |
 | `--output <dir>` | 生成文件根目录，一般是 `src/main/java`（必填） |
-| `--package <pkg>` | 基础包名，默认 `com.syt.ozon4j.model` |
+| `--package <pkg>` | 基础包名，默认 `io.github.syttz.ozon4j.model` |
 | `--shared-package <name>` | 没有任何 operation 引用到的类型放哪个子包，默认 `shared` |
 | `--clean` | 生成前删除输出包目录下的 `.java`（`generate.sh` 不再默认加） |
 | `--client-output <dir>` | 同时生成 client 到该目录（如 `ozon4j-core/src/main/java`） |
-| `--client-package <pkg>` | client 基础包名，默认 `com.syt.ozon4j.core` |
+| `--client-package <pkg>` | client 基础包名，默认 `io.github.syttz.ozon4j.core` |
 | `--models-only` | 忽略 `--client-output`，只生成模型 |
 | `--dry-run` | 只打印每个包的统计，不写文件 |
 
 ## 生成结果
 
-- 2422 个模型类，按 operation 的 tag 分包（`com.syt.ozon4j.model.fbs`、`...fbosupply`、`...sellerinfo` …），58 个包。
+- 2422 个模型类，按 operation 的 tag 分包（`io.github.syttz.ozon4j.model.fbs`、`...fbosupply`、`...sellerinfo` …），58 个包。
 - 121 个 client 文件：`OzonClient` 门面 + `OzonClientImpl` + 57 个 `<Tag>Api` 接口及其 `impl`。
 - 每个 `components.schemas` 条目一个类；字段里内联的 object / enum 也会生成独立类，例如
   `SellerInfoResponseRating` + 内联 `ranking` 对象 → `SellerInfoResponseRatingRanking`。

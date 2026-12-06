@@ -31,12 +31,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelRequest request = com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelRequest.builder()
+io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelRequest request = io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelRequest.builder()
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelResponse response = client.orderDropOffFBPApi().fbpOrderDropOffCancel(request);
+io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelResponse response = client.orderDropOffFBPApi().fbpOrderDropOffCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -46,7 +46,7 @@ com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelRequest`
+`io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -54,7 +54,7 @@ com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelResponse response = client
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelResponse`
 
 ### 错误响应
 
@@ -82,14 +82,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditRequest request = com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditRequest.builder()
+io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditRequest request = io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditRequest.builder()
         .drop_off_date("示例值")
         .row_version(123L)
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditResponse response = client.orderDropOffFBPApi().fbpOrderDropOffDlvEdit(request);
+io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditResponse response = client.orderDropOffFBPApi().fbpOrderDropOffDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -99,7 +99,7 @@ com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditRequest`
+`io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -109,7 +109,7 @@ com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditResponse`
 
 ### 错误响应
 
@@ -137,14 +137,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableRequest request = com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableRequest.builder()
+io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableRequest request = io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableRequest.builder()
         .drop_off_point_id(123L)
         .province_uuid("示例值")
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableResponse response = client.orderDropOffFBPApi().fbpOrderDropOffTimetable(request);
+io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableResponse response = client.orderDropOffFBPApi().fbpOrderDropOffTimetable(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -154,7 +154,7 @@ com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableResponse response = cli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableRequest`
+`io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -164,7 +164,7 @@ com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableResponse response = cli
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableResponse`
+返回类型：`io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableResponse`
 
 ### 错误响应
 

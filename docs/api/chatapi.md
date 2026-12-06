@@ -31,14 +31,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.chatapi.ChatChatSendFileRequest request = com.syt.ozon4j.model.chatapi.ChatChatSendFileRequest.builder()
+io.github.syttz.ozon4j.model.chatapi.ChatChatSendFileRequest request = io.github.syttz.ozon4j.model.chatapi.ChatChatSendFileRequest.builder()
         .base64_content("示例值")
         .chat_id("示例值")
         .name("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.chatapi.ChatChatSendFileResponse response = client.chatAPIApi().chatSendFile(request);
+io.github.syttz.ozon4j.model.chatapi.ChatChatSendFileResponse response = client.chatAPIApi().chatSendFile(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -48,7 +48,7 @@ com.syt.ozon4j.model.chatapi.ChatChatSendFileResponse response = client.chatAPIA
 
 ### 请求参数
 
-`com.syt.ozon4j.model.chatapi.ChatChatSendFileRequest`
+`io.github.syttz.ozon4j.model.chatapi.ChatChatSendFileRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -58,7 +58,7 @@ com.syt.ozon4j.model.chatapi.ChatChatSendFileResponse response = client.chatAPIA
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.chatapi.ChatChatSendFileResponse`
+返回类型：`io.github.syttz.ozon4j.model.chatapi.ChatChatSendFileResponse`
 
 ### 错误响应
 
@@ -90,14 +90,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.chatapi.V3ChatList request = com.syt.ozon4j.model.chatapi.V3ChatList.builder()
+io.github.syttz.ozon4j.model.chatapi.V3ChatList request = io.github.syttz.ozon4j.model.chatapi.V3ChatList.builder()
         .filter(V3ChatListRequestFilter.builder().build())
         .limit(123L)
         .cursor("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.chatapi.V3ChatListResponse response = client.chatAPIApi().chatListV3(request);
+io.github.syttz.ozon4j.model.chatapi.V3ChatListResponse response = client.chatAPIApi().chatListV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -107,17 +107,17 @@ com.syt.ozon4j.model.chatapi.V3ChatListResponse response = client.chatAPIApi().c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.chatapi.V3ChatList`
+`io.github.syttz.ozon4j.model.chatapi.V3ChatList`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.chatapi.V3ChatListRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.chatapi.V3ChatListRequestFilter |  |  |
 | `limit` | `limit` | Long | 是 | 答案中的值数量.默认值是30. 最长值是100. |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.chatapi.V3ChatListResponse`
+返回类型：`io.github.syttz.ozon4j.model.chatapi.V3ChatListResponse`
 
 ### 错误响应
 
@@ -149,7 +149,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.chatapi.V3ChatHistoryRequest request = com.syt.ozon4j.model.chatapi.V3ChatHistoryRequest.builder()
+io.github.syttz.ozon4j.model.chatapi.V3ChatHistoryRequest request = io.github.syttz.ozon4j.model.chatapi.V3ChatHistoryRequest.builder()
         .chat_id("示例值")
         .direction("示例值")
         .filter(ChatHistoryRequestFilter.builder().build())
@@ -157,7 +157,7 @@ com.syt.ozon4j.model.chatapi.V3ChatHistoryRequest request = com.syt.ozon4j.model
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.chatapi.V3ChatHistoryResponse response = client.chatAPIApi().chatHistoryV3(request);
+io.github.syttz.ozon4j.model.chatapi.V3ChatHistoryResponse response = client.chatAPIApi().chatHistoryV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -167,19 +167,19 @@ com.syt.ozon4j.model.chatapi.V3ChatHistoryResponse response = client.chatAPIApi(
 
 ### 请求参数
 
-`com.syt.ozon4j.model.chatapi.V3ChatHistoryRequest`
+`io.github.syttz.ozon4j.model.chatapi.V3ChatHistoryRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `chat_id` | `chat_id` | String | 是 | 聊天的标识符. |
 | `direction` | `direction` | String |  | 信息分类的方向: - `Forward` 从旧到新. - `Backward` 从新到旧.默认值  `Backward`. 信息的数量可以设置在 `limit` 参数. |
-| `filter` | `filter` | com.syt.ozon4j.model.chatapi.ChatHistoryRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.chatapi.ChatHistoryRequestFilter |  |  |
 | `from_message_id` | `from_message_id` | Long |  | 默认的消息标识符是`from_message_id`. 如果 `direction = Forward`. |
 | `limit` | `limit` | Long |  | 答案中的消息数量.默认的值为50. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.chatapi.V3ChatHistoryResponse`
+返回类型：`io.github.syttz.ozon4j.model.chatapi.V3ChatHistoryResponse`
 
 ### 错误响应
 

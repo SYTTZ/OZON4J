@@ -31,21 +31,21 @@ swagger.zh-CN.json ──> GeneratorMain 生成中文注释的代码
 
 # 1. 只统计，不翻译
 java -cp "ozon4j-generator/target/classes:$(cat /tmp/fullcp.txt)" \
-  com.syt.ozon4j.generator.translate.TranslateMain --scan
+  io.github.syttz.ozon4j.generator.translate.TranslateMain --scan
 
 # 2. 先翻 20 条，检查质量
-java -cp ... com.syt.ozon4j.generator.translate.TranslateMain \
+java -cp ... io.github.syttz.ozon4j.generator.translate.TranslateMain \
   --engine local --model /tmp/nllb --limit 20
 
 # 3. 全量翻译（可重复执行，自动跳过已翻的）
-java -cp ... com.syt.ozon4j.generator.translate.TranslateMain \
+java -cp ... io.github.syttz.ozon4j.generator.translate.TranslateMain \
   --engine local --model /tmp/nllb
 
 # 4. 用中文版重新生成代码
-java -cp ... com.syt.ozon4j.generator.GeneratorMain \
+java -cp ... io.github.syttz.ozon4j.generator.GeneratorMain \
   --input  ozon4j-generator/src/main/resources/swagger.zh-CN.json \
   --output ozon4j-model/src/main/java \
-  --package com.syt.ozon4j.model
+  --package io.github.syttz.ozon4j.model
 ```
 
 ## 参数

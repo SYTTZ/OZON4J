@@ -35,14 +35,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Request request = com.syt.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Request.builder()
+io.github.syttz.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Request request = io.github.syttz.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Request.builder()
         .packages("示例值")
         .posting_number("示例值")
         .with(FbsPostingShipV4RequestWith.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Response response = client.fbsrfbsMarksApi().shipFbsPostingV4(request);
+io.github.syttz.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Response response = client.fbsrfbsMarksApi().shipFbsPostingV4(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -52,17 +52,17 @@ com.syt.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Response response = client.fbsrfb
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Request`
+`io.github.syttz.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `packages` | `packages` | List<com.syt.ozon4j.model.fbsr.FbsPostingShipV4RequestPackage> | 是 | 每个包装都包含了订单分类的货物列表. |
+| `packages` | `packages` | List<io.github.syttz.ozon4j.model.fbsr.FbsPostingShipV4RequestPackage> | 是 | 每个包装都包含了订单分类的货物列表. |
 | `posting_number` | `posting_number` | String | 是 | 发货单号. |
-| `with` | `with` | com.syt.ozon4j.model.fbsr.FbsPostingShipV4RequestWith |  |  |
+| `with` | `with` | io.github.syttz.ozon4j.model.fbsr.FbsPostingShipV4RequestWith |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Response`
+返回类型：`io.github.syttz.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Response`
 
 ### 错误响应
 
@@ -90,13 +90,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Request request = com.syt.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Request.builder()
+io.github.syttz.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Request request = io.github.syttz.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Request.builder()
         .posting_number("示例值")
         .products(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Response response = client.fbsrfbsMarksApi().shipFbsPostingPackage(request);
+io.github.syttz.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Response response = client.fbsrfbsMarksApi().shipFbsPostingPackage(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -106,16 +106,16 @@ com.syt.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Response response = client.fb
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Request`
+`io.github.syttz.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `posting_number` | `posting_number` | String | 是 | 发货单号. |
-| `products` | `products` | List<com.syt.ozon4j.model.fbsr.V4FbsPostingShipPackageV4RequestProduct> |  | 货物清单正在发货. |
+| `products` | `products` | List<io.github.syttz.ozon4j.model.fbsr.V4FbsPostingShipPackageV4RequestProduct> |  | 货物清单正在发货. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Response`
+返回类型：`io.github.syttz.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Response`
 
 ### 错误响应
 
@@ -143,7 +143,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarSetV6Request request = com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarSetV6Request.builder()
+io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarSetV6Request request = io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarSetV6Request.builder()
         .multi_box_qty(123L)
         .posting_number("示例值")
         .products(List.of())
@@ -160,13 +160,13 @@ OzonHttpClient.Empty response = client.fbsrfbsMarksApi().fbsPostingProductExempl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarSetV6Request`
+`io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarSetV6Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `multi_box_qty` | `multi_box_qty` | Integer |  | 包装货物的盒子数量. |
 | `posting_number` | `posting_number` | String | 是 | 发货单号. |
-| `products` | `products` | List<com.syt.ozon4j.model.fbsr.FbsPostingProductExemplarSetV6RequestProducts> | 是 | 商品列表. |
+| `products` | `products` | List<io.github.syttz.ozon4j.model.fbsr.FbsPostingProductExemplarSetV6RequestProducts> | 是 | 商品列表. |
 
 ### 错误响应
 
@@ -198,12 +198,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Request request = com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Request.builder()
+io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Request request = io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Request.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Response response = client.fbsrfbsMarksApi().fbsPostingProductExemplarCreateOrGetV6(request);
+io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Response response = client.fbsrfbsMarksApi().fbsPostingProductExemplarCreateOrGetV6(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -213,7 +213,7 @@ com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Response respo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Request`
+`io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -221,7 +221,7 @@ com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Response respo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Response`
+返回类型：`io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Response`
 
 ### 错误响应
 
@@ -249,12 +249,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Request request = com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Request.builder()
+io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Request request = io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Request.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Response response = client.fbsrfbsMarksApi().fbsPostingProductExemplarStatusV5(request);
+io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Response response = client.fbsrfbsMarksApi().fbsPostingProductExemplarStatusV5(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -264,7 +264,7 @@ com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Response response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Request`
+`io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -272,7 +272,7 @@ com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Response response =
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Response`
+返回类型：`io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Response`
 
 ### 错误响应
 
@@ -300,13 +300,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Request request = com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Request.builder()
+io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Request request = io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Request.builder()
         .posting_number("示例值")
         .products(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Response response = client.fbsrfbsMarksApi().fbsPostingProductExemplarValidateV5(request);
+io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Response response = client.fbsrfbsMarksApi().fbsPostingProductExemplarValidateV5(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -316,16 +316,16 @@ com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Response response
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Request`
+`io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `posting_number` | `posting_number` | String | 是 | 发货单号. |
-| `products` | `products` | List<com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5RequestProduct> | 是 | 商品列表. |
+| `products` | `products` | List<io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5RequestProduct> | 是 | 商品列表. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Response`
+返回类型：`io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Response`
 
 ### 错误响应
 
@@ -353,7 +353,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbsr.V1FbsPostingProductExemplarUpdateRequest request = com.syt.ozon4j.model.fbsr.V1FbsPostingProductExemplarUpdateRequest.builder()
+io.github.syttz.ozon4j.model.fbsr.V1FbsPostingProductExemplarUpdateRequest request = io.github.syttz.ozon4j.model.fbsr.V1FbsPostingProductExemplarUpdateRequest.builder()
         .posting_number("示例值")
         .build();
 
@@ -368,7 +368,7 @@ OzonHttpClient.Empty response = client.fbsrfbsMarksApi().fbsPostingProductExempl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbsr.V1FbsPostingProductExemplarUpdateRequest`
+`io.github.syttz.ozon4j.model.fbsr.V1FbsPostingProductExemplarUpdateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |

@@ -11,7 +11,7 @@ Ozon SDK 的**测试支持模块**：提供一个假的 Ozon 服务器，用于�
 
 ```xml
 <dependency>
-    <groupId>com.syt</groupId>
+    <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-test</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <scope>test</scope>
@@ -21,8 +21,8 @@ Ozon SDK 的**测试支持模块**：提供一个假的 Ozon 服务器，用于�
 ## 基本用法
 
 ```java
-import com.syt.ozon4j.test.OzonTestServer;
-import com.syt.ozon4j.test.OzonResponses;
+import io.github.syttz.ozon4j.test.OzonTestServer;
+import io.github.syttz.ozon4j.test.OzonResponses;
 
 @Test
 void sellerInfoIsParsed() throws Exception {

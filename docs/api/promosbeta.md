@@ -32,7 +32,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListRequest request = com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListRequest.builder()
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListRequest request = io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListRequest.builder()
         .action_id(123L)
         .auto_add_date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .limit(123L)
@@ -40,7 +40,7 @@ com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListRequest reque
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListResponse response = client.promosBetaApi().actionsAutoAddProductsList(request);
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListResponse response = client.promosBetaApi().actionsAutoAddProductsList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -50,7 +50,7 @@ com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListResponse resp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListRequest`
+`io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -61,7 +61,7 @@ com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListResponse resp
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListResponse`
+返回类型：`io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListResponse`
 
 ### 错误响应
 
@@ -93,7 +93,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesRequest request = com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesRequest.builder()
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesRequest request = io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesRequest.builder()
         .action_id(123L)
         .auto_add_date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .limit(123L)
@@ -101,7 +101,7 @@ com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesRequest
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesResponse response = client.promosBetaApi().actionsAutoAddProductsCandidates(request);
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesResponse response = client.promosBetaApi().actionsAutoAddProductsCandidates(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -111,7 +111,7 @@ com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesRespons
 
 ### 请求参数
 
-`com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesRequest`
+`io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -122,7 +122,7 @@ com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesRespons
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesResponse`
+返回类型：`io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesResponse`
 
 ### 错误响应
 
@@ -154,14 +154,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteRequest request = com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteRequest.builder()
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteRequest request = io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteRequest.builder()
         .action_id(123L)
         .auto_add_date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .product_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteResponse response = client.promosBetaApi().actionsAutoAddProductsDelete(request);
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteResponse response = client.promosBetaApi().actionsAutoAddProductsDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -171,7 +171,7 @@ com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteResponse re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteRequest`
+`io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -181,7 +181,7 @@ com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteResponse re
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteResponse`
+返回类型：`io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteResponse`
 
 ### 错误响应
 
@@ -213,14 +213,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateRequest request = com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateRequest.builder()
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateRequest request = io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateRequest.builder()
         .action_id(123L)
         .auto_add_date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .to_update(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateResponse response = client.promosBetaApi().actionsAutoAddProductsUpdate(request);
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateResponse response = client.promosBetaApi().actionsAutoAddProductsUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -230,17 +230,17 @@ com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateResponse re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateRequest`
+`io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `action_id` | `action_id` | Long |  | 股票的标识符. |
 | `auto_add_date` | `auto_add_date` | OffsetDateTime |  | 根据`result.auto_add_dates`参数,自动添加货物到股票的日期和时间,应对方法 [/v1/actions](#operation/Promos). |
-| `to_update` | `to_update` | List<com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateRequestToUpdate> |  | 需要添加或更新的商品列表. |
+| `to_update` | `to_update` | List<io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateRequestToUpdate> |  | 需要添加或更新的商品列表. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateResponse`
+返回类型：`io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateResponse`
 
 ### 错误响应
 

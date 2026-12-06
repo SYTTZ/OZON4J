@@ -35,7 +35,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequest request = com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequest.builder()
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequest request = io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequest.builder()
         .address_coordinates(V1WarehouseERFBSAggregatorCreateRequestAddressCoordinates.builder().build())
         .is_auto_assembly(true)
         .delivery_method(V1WarehouseERFBSAggregatorCreateRequestDeliveryMethod.builder().build())
@@ -43,7 +43,7 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequest request = com.
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSAggregatorCreate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSAggregatorCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -53,21 +53,21 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateResponse response = cl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequest`
+`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `address_coordinates` | `address_coordinates` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequestAddressCoordinates | 是 |  |
+| `address_coordinates` | `address_coordinates` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequestAddressCoordinates | 是 |  |
 | `is_auto_assembly` | `is_auto_assembly` | Boolean |  | 如果车库上可用，则为 `true` |
-| `delivery_method` | `delivery_method` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequestDeliveryMethod | 是 |  |
+| `delivery_method` | `delivery_method` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequestDeliveryMethod | 是 |  |
 | `min_order_value` | `min_order_value` | Long |  | 订单的最低价格. |
 | `name` | `name` | String | 是 | 仓库名称. |
 | `phone` | `phone` | String | 是 | 库存电话号码. |
-| `timetable_warehouse` | `timetable_warehouse` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequestTimetableWarehouse | 是 |  |
+| `timetable_warehouse` | `timetable_warehouse` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequestTimetableWarehouse | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateResponse`
 
 ### 错误响应
 
@@ -95,7 +95,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequest request = com.syt.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequest.builder()
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequest request = io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequest.builder()
         .is_auto_assembly(true)
         .min_order_value(123L)
         .name("示例值")
@@ -103,7 +103,7 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequest request = com.syt.ozon4j
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSUpdateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSUpdate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSUpdateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -113,7 +113,7 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSUpdateResponse response = client.rfbsW
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequest`
+`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -121,12 +121,12 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSUpdateResponse response = client.rfbsW
 | `min_order_value` | `min_order_value` | Long |  | 订单的最低价格. |
 | `name` | `name` | String |  | 仓库名称. |
 | `phone` | `phone` | String |  | 库存电话号码. |
-| `timetable_warehouse` | `timetable_warehouse` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequestTimetableWarehouse |  |  |
+| `timetable_warehouse` | `timetable_warehouse` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequestTimetableWarehouse |  |  |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSUpdateResponse`
+返回类型：`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSUpdateResponse`
 
 ### 错误响应
 
@@ -154,7 +154,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequest request = com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequest.builder()
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequest request = io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequest.builder()
         .courier_comment("示例值")
         .is_courier_phone_same_as_warehouse(true)
         .courier_phones(List.of())
@@ -162,7 +162,7 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequest 
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSAggregatorDeliveryMethodUpdate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSAggregatorDeliveryMethodUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -172,24 +172,24 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateResponse
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequest`
+`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `courier_comment` | `courier_comment` | String |  | 给快递员留言. |
 | `is_courier_phone_same_as_warehouse` | `is_courier_phone_same_as_warehouse` | Boolean |  | 如果如果是`is_courier_phone_same_as_warehouse = true`,当前的电话号码将显示在`courier_phones`，则为 `true` |
 | `courier_phones` | `courier_phones` | List<String> |  | 电话号码是为了联系快递员. |
-| `cut_in` | `cut_in` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequestCutin |  | 时间要组装. |
+| `cut_in` | `cut_in` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequestCutin |  | 时间要组装. |
 | `deliver_to_pvz` | `deliver_to_pvz` | Boolean |  | 如果送送Ozon Express到Ozon交付点，则为 `true` |
-| `delivery_costs` | `delivery_costs` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequestDeliveryCosts |  |  |
+| `delivery_costs` | `delivery_costs` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequestDeliveryCosts |  |  |
 | `delivery_method_id` | `delivery_method_id` | Long | 是 | 交货方式的标识符. |
 | `name` | `name` | String |  | 交货方式的名称. |
-| `return_settings` | `return_settings` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequestReturnSettings |  |  |
+| `return_settings` | `return_settings` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateRequestReturnSettings |  |  |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateResponse`
+返回类型：`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateResponse`
 
 ### 错误响应
 
@@ -217,7 +217,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequest request = com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequest.builder()
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequest request = io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequest.builder()
         .address_coordinates(V1WarehouseERFBSNonIntegratedCreateRequestAddressCoordinates.builder().build())
         .is_auto_assembly(true)
         .delivery_method(V1WarehouseERFBSNonIntegratedCreateRequestDeliveryMethod.builder().build())
@@ -225,7 +225,7 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequest request = c
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSNonIntegratedCreate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSNonIntegratedCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -235,21 +235,21 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequest`
+`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `address_coordinates` | `address_coordinates` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequestAddressCoordinates | 是 |  |
+| `address_coordinates` | `address_coordinates` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequestAddressCoordinates | 是 |  |
 | `is_auto_assembly` | `is_auto_assembly` | Boolean |  | 如果车库上可用，则为 `true` |
-| `delivery_method` | `delivery_method` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequestDeliveryMethod | 是 |  |
+| `delivery_method` | `delivery_method` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequestDeliveryMethod | 是 |  |
 | `min_order_value` | `min_order_value` | Long |  | 订单的最低价格是卢布. |
 | `name` | `name` | String | 是 | 仓库名称. |
 | `phone` | `phone` | String | 是 | 库存电话号码. |
-| `timetable_warehouse` | `timetable_warehouse` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequestTimetableWarehouse | 是 |  |
+| `timetable_warehouse` | `timetable_warehouse` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequestTimetableWarehouse | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateResponse`
 
 ### 错误响应
 
@@ -277,7 +277,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequest request = com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequest.builder()
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequest request = io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequest.builder()
         .courier_cutoff(V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequestCouriercutoff.N5)
         .cut_in(V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequestCutin.N15)
         .delivery_method_id(123L)
@@ -285,7 +285,7 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateReque
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSNonIntegratedDeliveryMethodUpdate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSNonIntegratedDeliveryMethodUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -295,20 +295,20 @@ com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRespo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequest`
+`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `courier_cutoff` | `courier_cutoff` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequestCouriercutoff | 是 | 运输速度. |
-| `cut_in` | `cut_in` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequestCutin | 是 | 时间要组装. |
+| `courier_cutoff` | `courier_cutoff` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequestCouriercutoff | 是 | 运输速度. |
+| `cut_in` | `cut_in` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequestCutin | 是 | 时间要组装. |
 | `delivery_method_id` | `delivery_method_id` | Long | 是 | 交货方式的标识符. |
 | `name` | `name` | String | 是 | 交货方式的名称. |
-| `return_settings` | `return_settings` | com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequestReturnSettings | 是 |  |
+| `return_settings` | `return_settings` | io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateRequestReturnSettings | 是 |  |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateResponse`
+返回类型：`io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateResponse`
 
 ### 错误响应
 
@@ -336,12 +336,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseRequest request = com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseRequest.builder()
+io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseRequest request = io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseRequest.builder()
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseResponse response = client.rfbsWarehouseSetupApi().warehouseRfbsPause(request);
+io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseResponse response = client.rfbsWarehouseSetupApi().warehouseRfbsPause(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -351,7 +351,7 @@ com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseRequest`
+`io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -359,7 +359,7 @@ com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseResponse`
+返回类型：`io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseResponse`
 
 ### 错误响应
 
@@ -391,12 +391,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseRequest request = com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseRequest.builder()
+io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseRequest request = io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseRequest.builder()
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseResponse response = client.rfbsWarehouseSetupApi().warehouseRfbsUnpause(request);
+io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseResponse response = client.rfbsWarehouseSetupApi().warehouseRfbsUnpause(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -406,7 +406,7 @@ com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseResponse response = cli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseRequest`
+`io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -414,7 +414,7 @@ com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseResponse response = cli
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseResponse`
+返回类型：`io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseResponse`
 
 ### 错误响应
 

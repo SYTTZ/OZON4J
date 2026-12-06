@@ -31,7 +31,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.cancelreason.V1CancelReasonListResponse response = client.cancelReasonAPIApi().cancelReasonList();
+io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListResponse response = client.cancelReasonAPIApi().cancelReasonList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -41,7 +41,7 @@ com.syt.ozon4j.model.cancelreason.V1CancelReasonListResponse response = client.c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.cancelreason.V1CancelReasonListResponse`
+返回类型：`io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListResponse`
 
 ### 错误响应
 
@@ -69,12 +69,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.cancelreason.V1CancelReasonListByOrderRequest request = com.syt.ozon4j.model.cancelreason.V1CancelReasonListByOrderRequest.builder()
+io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByOrderRequest request = io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByOrderRequest.builder()
         .order_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.cancelreason.V1CancelReasonListByOrderResponse response = client.cancelReasonAPIApi().cancelReasonListByOrder(request);
+io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByOrderResponse response = client.cancelReasonAPIApi().cancelReasonListByOrder(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -84,7 +84,7 @@ com.syt.ozon4j.model.cancelreason.V1CancelReasonListByOrderResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.cancelreason.V1CancelReasonListByOrderRequest`
+`io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByOrderRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -92,7 +92,7 @@ com.syt.ozon4j.model.cancelreason.V1CancelReasonListByOrderResponse response = c
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.cancelreason.V1CancelReasonListByOrderResponse`
+返回类型：`io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByOrderResponse`
 
 ### 错误响应
 
@@ -120,12 +120,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.cancelreason.V1CancelReasonListByPostingRequest request = com.syt.ozon4j.model.cancelreason.V1CancelReasonListByPostingRequest.builder()
+io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByPostingRequest request = io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByPostingRequest.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.cancelreason.V1CancelReasonListByPostingResponse response = client.cancelReasonAPIApi().cancelReasonListByPosting(request);
+io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByPostingResponse response = client.cancelReasonAPIApi().cancelReasonListByPosting(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -135,7 +135,7 @@ com.syt.ozon4j.model.cancelreason.V1CancelReasonListByPostingResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.cancelreason.V1CancelReasonListByPostingRequest`
+`io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByPostingRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -143,7 +143,7 @@ com.syt.ozon4j.model.cancelreason.V1CancelReasonListByPostingResponse response =
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.cancelreason.V1CancelReasonListByPostingResponse`
+返回类型：`io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByPostingResponse`
 
 ### 错误响应
 

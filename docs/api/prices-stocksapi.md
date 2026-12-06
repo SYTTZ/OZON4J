@@ -40,12 +40,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.Productv2ProductsStocksRequest request = com.syt.ozon4j.model.pricesstocks.Productv2ProductsStocksRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.Productv2ProductsStocksRequest request = io.github.syttz.ozon4j.model.pricesstocks.Productv2ProductsStocksRequest.builder()
         .stocks(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.Productv2ProductsStocksResponse response = client.pricesStocksAPIApi().productsStocksV2(request);
+io.github.syttz.ozon4j.model.pricesstocks.Productv2ProductsStocksResponse response = client.pricesStocksAPIApi().productsStocksV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -55,15 +55,15 @@ com.syt.ozon4j.model.pricesstocks.Productv2ProductsStocksResponse response = cli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.Productv2ProductsStocksRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.Productv2ProductsStocksRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `stocks` | `stocks` | List<com.syt.ozon4j.model.pricesstocks.Productv2ProductsStocksRequestStock> | 是 | 货物信息在仓库里. |
+| `stocks` | `stocks` | List<io.github.syttz.ozon4j.model.pricesstocks.Productv2ProductsStocksRequestStock> | 是 | 货物信息在仓库里. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.Productv2ProductsStocksResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.Productv2ProductsStocksResponse`
 
 ### 错误响应
 
@@ -95,14 +95,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequest request = com.syt.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequest request = io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequest.builder()
         .cursor("示例值")
         .filter(V4GetProductInfoStocksRequestFilter.builder().build())
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.V4GetProductInfoStocksResponse response = client.pricesStocksAPIApi().getProductInfoStocks(request);
+io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksResponse response = client.pricesStocksAPIApi().getProductInfoStocks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -112,17 +112,17 @@ com.syt.ozon4j.model.pricesstocks.V4GetProductInfoStocksResponse response = clie
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequestFilter | 是 |  |
 | `limit` | `limit` | Integer | 是 | 页面上的值数量. 最少是1,最多是1000. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.V4GetProductInfoStocksResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksResponse`
 
 ### 错误响应
 
@@ -150,7 +150,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboRequest request = com.syt.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboRequest request = io.github.syttz.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboRequest.builder()
         .cursor("示例值")
         .limit(123L)
         .offer_ids(List.of())
@@ -158,7 +158,7 @@ com.syt.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboReq
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboResponse response = client.pricesStocksAPIApi().getProductInfoStocksByWarehouseFbo(request);
+io.github.syttz.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboResponse response = client.pricesStocksAPIApi().getProductInfoStocksByWarehouseFbo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -168,7 +168,7 @@ com.syt.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboRes
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -179,7 +179,7 @@ com.syt.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboRes
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboResponse`
 
 ### 错误响应
 
@@ -207,14 +207,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksRequest request = com.syt.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksRequest request = io.github.syttz.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksRequest.builder()
         .cursor("示例值")
         .limit(123L)
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksResponse response = client.pricesStocksAPIApi().productInfoWarehouseStocks(request);
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksResponse response = client.pricesStocksAPIApi().productInfoWarehouseStocks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -224,7 +224,7 @@ com.syt.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -234,7 +234,7 @@ com.syt.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksResponse response 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksResponse`
 
 ### 错误响应
 
@@ -262,13 +262,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsRequest request = com.syt.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsRequest request = io.github.syttz.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsRequest.builder()
         .sku("示例值")
         .offer_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsResponse response = client.pricesStocksAPIApi().productStocksByWarehouseFbs(request);
+io.github.syttz.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsResponse response = client.pricesStocksAPIApi().productStocksByWarehouseFbs(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -278,7 +278,7 @@ com.syt.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsRe
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -287,7 +287,7 @@ com.syt.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsRe
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsResponse`
 
 ### 错误响应
 
@@ -319,7 +319,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsRequestV2 request = com.syt.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsRequestV2.builder()
+io.github.syttz.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsRequestV2 request = io.github.syttz.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsRequestV2.builder()
         .cursor("示例值")
         .limit(123L)
         .offer_id(List.of())
@@ -327,7 +327,7 @@ com.syt.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsRequestV2 
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsResponseV2 response = client.pricesStocksAPIApi().getProductInfoStocksByWarehouseFbsV2(request);
+io.github.syttz.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsResponseV2 response = client.pricesStocksAPIApi().getProductInfoStocksByWarehouseFbsV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -337,7 +337,7 @@ com.syt.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsResponseV2
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsRequestV2`
+`io.github.syttz.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsRequestV2`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -348,7 +348,7 @@ com.syt.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsResponseV2
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsResponseV2`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsResponseV2`
 
 ### 错误响应
 
@@ -380,12 +380,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.ProductImportProductsPricesRequest request = com.syt.ozon4j.model.pricesstocks.ProductImportProductsPricesRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.ProductImportProductsPricesRequest request = io.github.syttz.ozon4j.model.pricesstocks.ProductImportProductsPricesRequest.builder()
         .prices(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.ProductImportProductsPricesResponse response = client.pricesStocksAPIApi().importProductsPrices(request);
+io.github.syttz.ozon4j.model.pricesstocks.ProductImportProductsPricesResponse response = client.pricesStocksAPIApi().importProductsPrices(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -395,15 +395,15 @@ com.syt.ozon4j.model.pricesstocks.ProductImportProductsPricesResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.ProductImportProductsPricesRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.ProductImportProductsPricesRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `prices` | `prices` | List<com.syt.ozon4j.model.pricesstocks.ProductImportProductsPricesRequestPrice> |  | 商品价格信息. |
+| `prices` | `prices` | List<io.github.syttz.ozon4j.model.pricesstocks.ProductImportProductsPricesRequestPrice> |  | 商品价格信息. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.ProductImportProductsPricesResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.ProductImportProductsPricesResponse`
 
 ### 错误响应
 
@@ -435,7 +435,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerUpdateRequest request = com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerUpdateRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerUpdateRequest request = io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerUpdateRequest.builder()
         .product_ids(List.of())
         .build();
 
@@ -450,7 +450,7 @@ OzonHttpClient.Empty response = client.pricesStocksAPIApi().actionTimerUpdate(re
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerUpdateRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerUpdateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -482,12 +482,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerStatusRequest request = com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerStatusRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerStatusRequest request = io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerStatusRequest.builder()
         .product_ids("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerStatusResponse response = client.pricesStocksAPIApi().actionTimerStatus(request);
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerStatusResponse response = client.pricesStocksAPIApi().actionTimerStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -497,7 +497,7 @@ com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerStatusResponse response = 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerStatusRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -505,7 +505,7 @@ com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerStatusResponse response = 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.V1ProductActionTimerStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerStatusResponse`
 
 ### 错误响应
 
@@ -533,14 +533,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Request request = com.syt.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Request.builder()
+io.github.syttz.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Request request = io.github.syttz.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Request.builder()
         .cursor("示例值")
         .filter(Productv5Filter.builder().build())
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Response response = client.pricesStocksAPIApi().getProductInfoPrices(request);
+io.github.syttz.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Response response = client.pricesStocksAPIApi().getProductInfoPrices(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -550,17 +550,17 @@ com.syt.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Response respon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Request`
+`io.github.syttz.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.pricesstocks.Productv5Filter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.pricesstocks.Productv5Filter | 是 |  |
 | `limit` | `limit` | Integer | 是 | 页面上的值数量. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Response`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Response`
 
 ### 错误响应
 
@@ -592,12 +592,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedRequest request = com.syt.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedRequest request = io.github.syttz.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedRequest.builder()
         .discounted_skus("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedResponse response = client.pricesStocksAPIApi().getProductInfoDiscounted(request);
+io.github.syttz.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedResponse response = client.pricesStocksAPIApi().getProductInfoDiscounted(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -607,7 +607,7 @@ com.syt.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedResponse response = 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -615,7 +615,7 @@ com.syt.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedResponse response = 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedResponse`
 
 ### 错误响应
 
@@ -647,13 +647,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.pricesstocks.V1ProductUpdateDiscountRequest request = com.syt.ozon4j.model.pricesstocks.V1ProductUpdateDiscountRequest.builder()
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductUpdateDiscountRequest request = io.github.syttz.ozon4j.model.pricesstocks.V1ProductUpdateDiscountRequest.builder()
         .discount(123L)
         .product_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.pricesstocks.V1ProductUpdateDiscountResponse response = client.pricesStocksAPIApi().productUpdateDiscount(request);
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductUpdateDiscountResponse response = client.pricesStocksAPIApi().productUpdateDiscount(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -663,7 +663,7 @@ com.syt.ozon4j.model.pricesstocks.V1ProductUpdateDiscountResponse response = cli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.pricesstocks.V1ProductUpdateDiscountRequest`
+`io.github.syttz.ozon4j.model.pricesstocks.V1ProductUpdateDiscountRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -672,7 +672,7 @@ com.syt.ozon4j.model.pricesstocks.V1ProductUpdateDiscountResponse response = cli
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.pricesstocks.V1ProductUpdateDiscountResponse`
+返回类型：`io.github.syttz.ozon4j.model.pricesstocks.V1ProductUpdateDiscountResponse`
 
 ### 错误响应
 

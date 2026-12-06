@@ -35,12 +35,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.polygonapi.Polygonv1PolygonCreateRequest request = com.syt.ozon4j.model.polygonapi.Polygonv1PolygonCreateRequest.builder()
+io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonCreateRequest request = io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonCreateRequest.builder()
         .coordinates("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.polygonapi.Polygonv1PolygonCreateResponse response = client.polygonAPIApi().createPolygon(request);
+io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonCreateResponse response = client.polygonAPIApi().createPolygon(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -50,7 +50,7 @@ com.syt.ozon4j.model.polygonapi.Polygonv1PolygonCreateResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.polygonapi.Polygonv1PolygonCreateRequest`
+`io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -58,7 +58,7 @@ com.syt.ozon4j.model.polygonapi.Polygonv1PolygonCreateResponse response = client
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.polygonapi.Polygonv1PolygonCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonCreateResponse`
 
 ### 错误响应
 
@@ -90,14 +90,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.polygonapi.Polygonv1PolygonBindRequest request = com.syt.ozon4j.model.polygonapi.Polygonv1PolygonBindRequest.builder()
+io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonBindRequest request = io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonBindRequest.builder()
         .delivery_method_id(123L)
         .polygons(List.of())
         .warehouse_location(PolygonBindRequestwhlocation.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.polygonapi.Polygonv1Empty response = client.polygonAPIApi().bindPolygon(request);
+io.github.syttz.ozon4j.model.polygonapi.Polygonv1Empty response = client.polygonAPIApi().bindPolygon(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -107,17 +107,17 @@ com.syt.ozon4j.model.polygonapi.Polygonv1Empty response = client.polygonAPIApi()
 
 ### 请求参数
 
-`com.syt.ozon4j.model.polygonapi.Polygonv1PolygonBindRequest`
+`io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonBindRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `delivery_method_id` | `delivery_method_id` | Integer | 是 | 交货方式的标识符. |
-| `polygons` | `polygons` | List<com.syt.ozon4j.model.polygonapi.PolygonBindRequestpolygon> | 是 | 列出了场地. |
-| `warehouse_location` | `warehouse_location` | com.syt.ozon4j.model.polygonapi.PolygonBindRequestwhlocation | 是 |  |
+| `polygons` | `polygons` | List<io.github.syttz.ozon4j.model.polygonapi.PolygonBindRequestpolygon> | 是 | 列出了场地. |
+| `warehouse_location` | `warehouse_location` | io.github.syttz.ozon4j.model.polygonapi.PolygonBindRequestwhlocation | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.polygonapi.Polygonv1Empty`
+返回类型：`io.github.syttz.ozon4j.model.polygonapi.Polygonv1Empty`
 
 ### 错误响应
 
@@ -149,7 +149,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.polygonapi.V2PolygonBindRequest request = com.syt.ozon4j.model.polygonapi.V2PolygonBindRequest.builder()
+io.github.syttz.ozon4j.model.polygonapi.V2PolygonBindRequest request = io.github.syttz.ozon4j.model.polygonapi.V2PolygonBindRequest.builder()
         .delivery_method_id(123L)
         .polygon_id(123L)
         .time(V2PolygonBindRequestTime.N15)
@@ -167,13 +167,13 @@ OzonHttpClient.Empty response = client.polygonAPIApi().polygonBind(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.polygonapi.V2PolygonBindRequest`
+`io.github.syttz.ozon4j.model.polygonapi.V2PolygonBindRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `delivery_method_id` | `delivery_method_id` | Long | 是 | 交货方式的标识符. |
 | `polygon_id` | `polygon_id` | Long | 是 | 标识别站点. |
-| `time` | `time` | com.syt.ozon4j.model.polygonapi.V2PolygonBindRequestTime | 是 | 交货时间几分钟. |
+| `time` | `time` | io.github.syttz.ozon4j.model.polygonapi.V2PolygonBindRequestTime | 是 | 交货时间几分钟. |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 错误响应
@@ -202,7 +202,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.polygonapi.V1PolygonDeleteRequest request = com.syt.ozon4j.model.polygonapi.V1PolygonDeleteRequest.builder()
+io.github.syttz.ozon4j.model.polygonapi.V1PolygonDeleteRequest request = io.github.syttz.ozon4j.model.polygonapi.V1PolygonDeleteRequest.builder()
         .delivery_method_id(123L)
         .polygon_id(123L)
         .warehouse_id(123L)
@@ -219,7 +219,7 @@ OzonHttpClient.Empty response = client.polygonAPIApi().polygonDelete(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.polygonapi.V1PolygonDeleteRequest`
+`io.github.syttz.ozon4j.model.polygonapi.V1PolygonDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -253,13 +253,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.polygonapi.V1PolygonListRequest request = com.syt.ozon4j.model.polygonapi.V1PolygonListRequest.builder()
+io.github.syttz.ozon4j.model.polygonapi.V1PolygonListRequest request = io.github.syttz.ozon4j.model.polygonapi.V1PolygonListRequest.builder()
         .delivery_method_id(123L)
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.polygonapi.V1PolygonListResponse response = client.polygonAPIApi().polygonList(request);
+io.github.syttz.ozon4j.model.polygonapi.V1PolygonListResponse response = client.polygonAPIApi().polygonList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -269,7 +269,7 @@ com.syt.ozon4j.model.polygonapi.V1PolygonListResponse response = client.polygonA
 
 ### 请求参数
 
-`com.syt.ozon4j.model.polygonapi.V1PolygonListRequest`
+`io.github.syttz.ozon4j.model.polygonapi.V1PolygonListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -278,7 +278,7 @@ com.syt.ozon4j.model.polygonapi.V1PolygonListResponse response = client.polygonA
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.polygonapi.V1PolygonListResponse`
+返回类型：`io.github.syttz.ozon4j.model.polygonapi.V1PolygonListResponse`
 
 ### 错误响应
 
@@ -306,7 +306,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.polygonapi.V1PolygonTimeCoordinatesUpdateRequest request = com.syt.ozon4j.model.polygonapi.V1PolygonTimeCoordinatesUpdateRequest.builder()
+io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeCoordinatesUpdateRequest request = io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeCoordinatesUpdateRequest.builder()
         .coordinates("示例值")
         .delivery_method_id(123L)
         .polygon_id(123L)
@@ -324,7 +324,7 @@ OzonHttpClient.Empty response = client.polygonAPIApi().polygonTimeCoordinatesUpd
 
 ### 请求参数
 
-`com.syt.ozon4j.model.polygonapi.V1PolygonTimeCoordinatesUpdateRequest`
+`io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeCoordinatesUpdateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -359,7 +359,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.polygonapi.V1PolygonTimeSetRequest request = com.syt.ozon4j.model.polygonapi.V1PolygonTimeSetRequest.builder()
+io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeSetRequest request = io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeSetRequest.builder()
         .current_time(V1PolygonTimeSetRequestCurrenttime.N15)
         .delivery_method_id(123L)
         .new_time(V1PolygonTimeSetRequestNewtime.N15)
@@ -377,13 +377,13 @@ OzonHttpClient.Empty response = client.polygonAPIApi().polygonTimeSet(request);
 
 ### 请求参数
 
-`com.syt.ozon4j.model.polygonapi.V1PolygonTimeSetRequest`
+`io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeSetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `current_time` | `current_time` | com.syt.ozon4j.model.polygonapi.V1PolygonTimeSetRequestCurrenttime | 是 | 现在的交货时间是几分钟. |
+| `current_time` | `current_time` | io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeSetRequestCurrenttime | 是 | 现在的交货时间是几分钟. |
 | `delivery_method_id` | `delivery_method_id` | Long | 是 | 交货方式的标识符. |
-| `new_time` | `new_time` | com.syt.ozon4j.model.polygonapi.V1PolygonTimeSetRequestNewtime | 是 | 新的交货时间将在几分钟内. |
+| `new_time` | `new_time` | io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeSetRequestNewtime | 是 | 新的交货时间将在几分钟内. |
 | `polygon_id` | `polygon_id` | Long | 是 | 标识别站点. |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 

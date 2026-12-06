@@ -44,7 +44,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.PostingGetFboPostingListRequest request = com.syt.ozon4j.model.fbo.PostingGetFboPostingListRequest.builder()
+io.github.syttz.ozon4j.model.fbo.PostingGetFboPostingListRequest request = io.github.syttz.ozon4j.model.fbo.PostingGetFboPostingListRequest.builder()
         .dir("示例值")
         .filter(PostingGetFboPostingListRequestFilter.builder().build())
         .limit(123L)
@@ -52,7 +52,7 @@ com.syt.ozon4j.model.fbo.PostingGetFboPostingListRequest request = com.syt.ozon4
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V2FboPostingListResponse response = client.fboApi().getFboPostingList(request);
+io.github.syttz.ozon4j.model.fbo.V2FboPostingListResponse response = client.fboApi().getFboPostingList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -62,20 +62,20 @@ com.syt.ozon4j.model.fbo.V2FboPostingListResponse response = client.fboApi().get
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.PostingGetFboPostingListRequest`
+`io.github.syttz.ozon4j.model.fbo.PostingGetFboPostingListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `dir` | `dir` | String |  | 排序方向: - 随着增长的`ASC`,随着减少的`DESC`. |
-| `filter` | `filter` | com.syt.ozon4j.model.fbo.PostingGetFboPostingListRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.fbo.PostingGetFboPostingListRequestFilter | 是 |  |
 | `limit` | `limit` | Long | 是 | 答案中的值数: - 最多1000, - 最少1. |
 | `offset` | `offset` | Long |  | 答案中被遗漏的元素数量.例如,如果`offset = 10`,答案将从第11个元素开始.最大值是20000. |
 | `translit` | `translit` | Boolean |  | 如果已启用基里文中转换地址为拉丁文 `true`. |
-| `with` | `with` | com.syt.ozon4j.model.fbo.PostingFboPostingWithParams |  |  |
+| `with` | `with` | io.github.syttz.ozon4j.model.fbo.PostingFboPostingWithParams |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V2FboPostingListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V2FboPostingListResponse`
 
 ### 错误响应
 
@@ -107,7 +107,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.Postingv3PostingFboListRequest request = com.syt.ozon4j.model.fbo.Postingv3PostingFboListRequest.builder()
+io.github.syttz.ozon4j.model.fbo.Postingv3PostingFboListRequest request = io.github.syttz.ozon4j.model.fbo.Postingv3PostingFboListRequest.builder()
         .cursor("示例值")
         .filter(Postingv3PostingFboListRequestFilter.builder().build())
         .limit(123L)
@@ -115,7 +115,7 @@ com.syt.ozon4j.model.fbo.Postingv3PostingFboListRequest request = com.syt.ozon4j
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.Postingv3PostingFboListResponse response = client.fboApi().postingFboList(request);
+io.github.syttz.ozon4j.model.fbo.Postingv3PostingFboListResponse response = client.fboApi().postingFboList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -125,20 +125,20 @@ com.syt.ozon4j.model.fbo.Postingv3PostingFboListResponse response = client.fboAp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.Postingv3PostingFboListRequest`
+`io.github.syttz.ozon4j.model.fbo.Postingv3PostingFboListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.fbo.Postingv3PostingFboListRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.fbo.Postingv3PostingFboListRequestFilter |  |  |
 | `limit` | `limit` | Long |  | 答案中的数值. |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.fbo.Postingv3PostingFboListRequestSortDirEnum |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.fbo.Postingv3PostingFboListRequestSortDirEnum |  |  |
 | `translit` | `translit` | Boolean |  | 要将地址从基里文中转换为拉丁文，请传 `true` |
-| `with` | `with` | com.syt.ozon4j.model.fbo.Postingv3PostingFboListRequestWith |  |  |
+| `with` | `with` | io.github.syttz.ozon4j.model.fbo.Postingv3PostingFboListRequestWith |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.Postingv3PostingFboListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.Postingv3PostingFboListResponse`
 
 ### 错误响应
 
@@ -170,14 +170,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.PostingGetFboPostingRequest request = com.syt.ozon4j.model.fbo.PostingGetFboPostingRequest.builder()
+io.github.syttz.ozon4j.model.fbo.PostingGetFboPostingRequest request = io.github.syttz.ozon4j.model.fbo.PostingGetFboPostingRequest.builder()
         .posting_number("示例值")
         .translit(true)
         .with(PostingFboPostingWithParams.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V2FboPostingResponse response = client.fboApi().getFboPosting(request);
+io.github.syttz.ozon4j.model.fbo.V2FboPostingResponse response = client.fboApi().getFboPosting(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -187,17 +187,17 @@ com.syt.ozon4j.model.fbo.V2FboPostingResponse response = client.fboApi().getFboP
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.PostingGetFboPostingRequest`
+`io.github.syttz.ozon4j.model.fbo.PostingGetFboPostingRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `posting_number` | `posting_number` | String | 是 | 发货单号. |
 | `translit` | `translit` | Boolean |  | 如果已启用基里文中转换地址为拉丁文 `true`. |
-| `with` | `with` | com.syt.ozon4j.model.fbo.PostingFboPostingWithParams |  |  |
+| `with` | `with` | io.github.syttz.ozon4j.model.fbo.PostingFboPostingWithParams |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V2FboPostingResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V2FboPostingResponse`
 
 ### 错误响应
 
@@ -229,7 +229,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.fbo.V1CancelReasonListResponseFbo response = client.fboApi().getPostingFboCancelReasonList();
+io.github.syttz.ozon4j.model.fbo.V1CancelReasonListResponseFbo response = client.fboApi().getPostingFboCancelReasonList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -239,7 +239,7 @@ com.syt.ozon4j.model.fbo.V1CancelReasonListResponseFbo response = client.fboApi(
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1CancelReasonListResponseFbo`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1CancelReasonListResponseFbo`
 
 ### 错误响应
 
@@ -267,7 +267,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.fbo.V1SupplyOrderStatusCounterResponse response = client.fboApi().supplyOrderStatusCounter();
+io.github.syttz.ozon4j.model.fbo.V1SupplyOrderStatusCounterResponse response = client.fboApi().supplyOrderStatusCounter();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -277,7 +277,7 @@ com.syt.ozon4j.model.fbo.V1SupplyOrderStatusCounterResponse response = client.fb
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1SupplyOrderStatusCounterResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1SupplyOrderStatusCounterResponse`
 
 ### 错误响应
 
@@ -305,7 +305,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.V1GetSupplyOrderBundleRequest request = com.syt.ozon4j.model.fbo.V1GetSupplyOrderBundleRequest.builder()
+io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderBundleRequest request = io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderBundleRequest.builder()
         .bundle_ids(List.of())
         .is_asc(true)
         .item_tags_calculation(GetSupplyOrderBundleRequestItemTagsCalculation.builder().build())
@@ -313,7 +313,7 @@ com.syt.ozon4j.model.fbo.V1GetSupplyOrderBundleRequest request = com.syt.ozon4j.
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V1GetSupplyOrderBundleResponse response = client.fboApi().supplyOrderBundle(request);
+io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderBundleResponse response = client.fboApi().supplyOrderBundle(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -323,21 +323,21 @@ com.syt.ozon4j.model.fbo.V1GetSupplyOrderBundleResponse response = client.fboApi
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.V1GetSupplyOrderBundleRequest`
+`io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderBundleRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `bundle_ids` | `bundle_ids` | List<String> | 是 | 供应物品组合的标识符. |
 | `is_asc` | `is_asc` | Boolean |  | 要按增长排序，请传 `true` |
-| `item_tags_calculation` | `item_tags_calculation` | com.syt.ozon4j.model.fbo.GetSupplyOrderBundleRequestItemTagsCalculation |  |  |
+| `item_tags_calculation` | `item_tags_calculation` | io.github.syttz.ozon4j.model.fbo.GetSupplyOrderBundleRequestItemTagsCalculation |  |  |
 | `last_id` | `last_id` | String |  | 在页面上,最后一个 SKU 值的标识符. |
 | `limit` | `limit` | Integer | 是 | 页面上的商品数量. |
 | `query` | `query` | String |  | 搜索请求,例如:按名称,文章或 SKU. |
-| `sort_field` | `sort_field` | com.syt.ozon4j.model.fbo.V1ItemSortField |  |  |
+| `sort_field` | `sort_field` | io.github.syttz.ozon4j.model.fbo.V1ItemSortField |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1GetSupplyOrderBundleResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderBundleResponse`
 
 ### 错误响应
 
@@ -365,7 +365,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.V3SupplyOrderListRequest request = com.syt.ozon4j.model.fbo.V3SupplyOrderListRequest.builder()
+io.github.syttz.ozon4j.model.fbo.V3SupplyOrderListRequest request = io.github.syttz.ozon4j.model.fbo.V3SupplyOrderListRequest.builder()
         .filter(SupplyOrderListRequestFilter.builder().build())
         .last_id("示例值")
         .limit(123L)
@@ -373,7 +373,7 @@ com.syt.ozon4j.model.fbo.V3SupplyOrderListRequest request = com.syt.ozon4j.model
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V3SupplyOrderListResponse response = client.fboApi().supplyOrderList(request);
+io.github.syttz.ozon4j.model.fbo.V3SupplyOrderListResponse response = client.fboApi().supplyOrderList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -383,19 +383,19 @@ com.syt.ozon4j.model.fbo.V3SupplyOrderListResponse response = client.fboApi().su
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.V3SupplyOrderListRequest`
+`io.github.syttz.ozon4j.model.fbo.V3SupplyOrderListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.fbo.SupplyOrderListRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.fbo.SupplyOrderListRequestFilter | 是 |  |
 | `last_id` | `last_id` | String |  | 页面上最后值的识别符. 在第一个查询时,请空置这个字段. |
 | `limit` | `limit` | Integer | 是 | 页面上的值数量. |
-| `sort_by` | `sort_by` | com.syt.ozon4j.model.fbo.SupplyOrderListRequestSortByEnum | 是 |  |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.fbo.SupplyOrderListRequestSortDirEnum |  |  |
+| `sort_by` | `sort_by` | io.github.syttz.ozon4j.model.fbo.SupplyOrderListRequestSortByEnum | 是 |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.fbo.SupplyOrderListRequestSortDirEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V3SupplyOrderListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V3SupplyOrderListResponse`
 
 ### 错误响应
 
@@ -423,12 +423,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.V3SupplyOrderGetRequest request = com.syt.ozon4j.model.fbo.V3SupplyOrderGetRequest.builder()
+io.github.syttz.ozon4j.model.fbo.V3SupplyOrderGetRequest request = io.github.syttz.ozon4j.model.fbo.V3SupplyOrderGetRequest.builder()
         .order_ids(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V3SupplyOrderGetResponse response = client.fboApi().supplyOrderGet(request);
+io.github.syttz.ozon4j.model.fbo.V3SupplyOrderGetResponse response = client.fboApi().supplyOrderGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -438,7 +438,7 @@ com.syt.ozon4j.model.fbo.V3SupplyOrderGetResponse response = client.fboApi().sup
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.V3SupplyOrderGetRequest`
+`io.github.syttz.ozon4j.model.fbo.V3SupplyOrderGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -446,7 +446,7 @@ com.syt.ozon4j.model.fbo.V3SupplyOrderGetResponse response = client.fboApi().sup
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V3SupplyOrderGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V3SupplyOrderGetResponse`
 
 ### 错误响应
 
@@ -474,12 +474,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsRequest request = com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsRequest.builder()
+io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsRequest request = io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsRequest.builder()
         .supply_order_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsResponse response = client.fboApi().getSupplyOrderTimeslots(request);
+io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsResponse response = client.fboApi().getSupplyOrderTimeslots(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -489,7 +489,7 @@ com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsResponse response = client.fbo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsRequest`
+`io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -497,7 +497,7 @@ com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsResponse response = client.fbo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotsResponse`
 
 ### 错误响应
 
@@ -525,12 +525,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListRequest request = com.syt.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListRequest.builder()
+io.github.syttz.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListRequest request = io.github.syttz.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListRequest.builder()
         .order_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListResponse response = client.fboApi().supplyOrderTimeslotList(request);
+io.github.syttz.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListResponse response = client.fboApi().supplyOrderTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -540,7 +540,7 @@ com.syt.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListRequest`
+`io.github.syttz.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -548,7 +548,7 @@ com.syt.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListResponse response =
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.Supplyorderv2SupplyOrderTimeslotListResponse`
 
 ### 错误响应
 
@@ -580,13 +580,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotRequest request = com.syt.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotRequest.builder()
+io.github.syttz.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotRequest request = io.github.syttz.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotRequest.builder()
         .supply_order_id(123L)
         .timeslot(V1SupplyOrderTimeslot.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotResponse response = client.fboApi().updateSupplyOrderTimeslot(request);
+io.github.syttz.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotResponse response = client.fboApi().updateSupplyOrderTimeslot(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -596,16 +596,16 @@ com.syt.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotResponse response = client.f
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotRequest`
+`io.github.syttz.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `supply_order_id` | `supply_order_id` | Long | 是 | 供应申请的标识符. |
-| `timeslot` | `timeslot` | com.syt.ozon4j.model.fbo.V1SupplyOrderTimeslot | 是 |  |
+| `timeslot` | `timeslot` | io.github.syttz.ozon4j.model.fbo.V1SupplyOrderTimeslot | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1UpdateSupplyOrderTimeslotResponse`
 
 ### 错误响应
 
@@ -633,12 +633,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusRequest request = com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusRequest.builder()
+io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusRequest request = io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusRequest.builder()
         .operation_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusResponse response = client.fboApi().getSupplyOrderTimeslotStatus(request);
+io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusResponse response = client.fboApi().getSupplyOrderTimeslotStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -648,7 +648,7 @@ com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusRequest`
+`io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -656,7 +656,7 @@ com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1GetSupplyOrderTimeslotStatusResponse`
 
 ### 错误响应
 
@@ -684,13 +684,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.V1SupplyOrderPassCreateRequest request = com.syt.ozon4j.model.fbo.V1SupplyOrderPassCreateRequest.builder()
+io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassCreateRequest request = io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassCreateRequest.builder()
         .supply_order_id(123L)
         .vehicle(V1VehicleInfo.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V1SupplyOrderPassCreateResponse response = client.fboApi().supplyOrderPassCreate(request);
+io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassCreateResponse response = client.fboApi().supplyOrderPassCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -700,16 +700,16 @@ com.syt.ozon4j.model.fbo.V1SupplyOrderPassCreateResponse response = client.fboAp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.V1SupplyOrderPassCreateRequest`
+`io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `supply_order_id` | `supply_order_id` | Long | 是 | 供应申请的标识符. |
-| `vehicle` | `vehicle` | com.syt.ozon4j.model.fbo.V1VehicleInfo | 是 |  |
+| `vehicle` | `vehicle` | io.github.syttz.ozon4j.model.fbo.V1VehicleInfo | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1SupplyOrderPassCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassCreateResponse`
 
 ### 错误响应
 
@@ -737,12 +737,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.V1SupplyOrderPassStatusRequest request = com.syt.ozon4j.model.fbo.V1SupplyOrderPassStatusRequest.builder()
+io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassStatusRequest request = io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassStatusRequest.builder()
         .operation_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V1SupplyOrderPassStatusResponse response = client.fboApi().supplyOrderPassStatus(request);
+io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassStatusResponse response = client.fboApi().supplyOrderPassStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -752,7 +752,7 @@ com.syt.ozon4j.model.fbo.V1SupplyOrderPassStatusResponse response = client.fboAp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.V1SupplyOrderPassStatusRequest`
+`io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassStatusRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -760,7 +760,7 @@ com.syt.ozon4j.model.fbo.V1SupplyOrderPassStatusResponse response = client.fboAp
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1SupplyOrderPassStatusResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1SupplyOrderPassStatusResponse`
 
 ### 错误响应
 
@@ -788,12 +788,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.fbo.V1SupplyOrderDetailsRequest request = com.syt.ozon4j.model.fbo.V1SupplyOrderDetailsRequest.builder()
+io.github.syttz.ozon4j.model.fbo.V1SupplyOrderDetailsRequest request = io.github.syttz.ozon4j.model.fbo.V1SupplyOrderDetailsRequest.builder()
         .order_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.fbo.V1SupplyOrderDetailsResponse response = client.fboApi().supplyOrderDetails(request);
+io.github.syttz.ozon4j.model.fbo.V1SupplyOrderDetailsResponse response = client.fboApi().supplyOrderDetails(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -803,7 +803,7 @@ com.syt.ozon4j.model.fbo.V1SupplyOrderDetailsResponse response = client.fboApi()
 
 ### 请求参数
 
-`com.syt.ozon4j.model.fbo.V1SupplyOrderDetailsRequest`
+`io.github.syttz.ozon4j.model.fbo.V1SupplyOrderDetailsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -811,7 +811,7 @@ com.syt.ozon4j.model.fbo.V1SupplyOrderDetailsResponse response = client.fboApi()
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1SupplyOrderDetailsResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1SupplyOrderDetailsResponse`
 
 ### 错误响应
 
@@ -843,7 +843,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.fbo.V1SupplierAvailableWarehousesResponse response = client.fboApi().supplierAvailableWarehouses();
+io.github.syttz.ozon4j.model.fbo.V1SupplierAvailableWarehousesResponse response = client.fboApi().supplierAvailableWarehouses();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -853,7 +853,7 @@ com.syt.ozon4j.model.fbo.V1SupplierAvailableWarehousesResponse response = client
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.fbo.V1SupplierAvailableWarehousesResponse`
+返回类型：`io.github.syttz.ozon4j.model.fbo.V1SupplierAvailableWarehousesResponse`
 
 ### 错误响应
 

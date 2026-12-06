@@ -31,7 +31,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.deliveryfbpdraft.V1FbpWarehouseListResponse response = client.deliveryFBPDraftApi().fbpWarehouseList();
+io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpWarehouseListResponse response = client.deliveryFBPDraftApi().fbpWarehouseList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -41,7 +41,7 @@ com.syt.ozon4j.model.deliveryfbpdraft.V1FbpWarehouseListResponse response = clie
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbpdraft.V1FbpWarehouseListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpWarehouseListResponse`
 
 ### 错误响应
 
@@ -69,12 +69,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetRequest request = com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetRequest request = io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetRequest.builder()
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetResponse response = client.deliveryFBPDraftApi().fbpDraftGet(request);
+io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetResponse response = client.deliveryFBPDraftApi().fbpDraftGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -84,7 +84,7 @@ com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetResponse response = client.de
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetRequest`
+`io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -92,7 +92,7 @@ com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetResponse response = client.de
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetResponse`
 
 ### 错误响应
 
@@ -120,13 +120,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftListRequest request = com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftListRequest.builder()
+io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftListRequest request = io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftListRequest.builder()
         .count(123L)
         .last_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftListResponse response = client.deliveryFBPDraftApi().fbpDraftList(request);
+io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftListResponse response = client.deliveryFBPDraftApi().fbpDraftList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -136,7 +136,7 @@ com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftListResponse response = client.d
 
 ### 请求参数
 
-`com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftListRequest`
+`io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -145,7 +145,7 @@ com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftListResponse response = client.d
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.deliveryfbpdraft.V1FbpDraftListResponse`
+返回类型：`io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftListResponse`
 
 ### 错误响应
 

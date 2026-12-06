@@ -33,12 +33,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.categoryapi.V1GetTreeRequest request = com.syt.ozon4j.model.categoryapi.V1GetTreeRequest.builder()
+io.github.syttz.ozon4j.model.categoryapi.V1GetTreeRequest request = io.github.syttz.ozon4j.model.categoryapi.V1GetTreeRequest.builder()
         .language(LanguageLanguage.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.categoryapi.V1GetTreeResponse response = client.categoryAPIApi().getTree(request);
+io.github.syttz.ozon4j.model.categoryapi.V1GetTreeResponse response = client.categoryAPIApi().getTree(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -48,15 +48,15 @@ com.syt.ozon4j.model.categoryapi.V1GetTreeResponse response = client.categoryAPI
 
 ### 请求参数
 
-`com.syt.ozon4j.model.categoryapi.V1GetTreeRequest`
+`io.github.syttz.ozon4j.model.categoryapi.V1GetTreeRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `language` | `language` | com.syt.ozon4j.model.categoryapi.LanguageLanguage |  |  |
+| `language` | `language` | io.github.syttz.ozon4j.model.categoryapi.LanguageLanguage |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.categoryapi.V1GetTreeResponse`
+返回类型：`io.github.syttz.ozon4j.model.categoryapi.V1GetTreeResponse`
 
 ### 错误响应
 
@@ -84,14 +84,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.categoryapi.V1GetAttributesRequest request = com.syt.ozon4j.model.categoryapi.V1GetAttributesRequest.builder()
+io.github.syttz.ozon4j.model.categoryapi.V1GetAttributesRequest request = io.github.syttz.ozon4j.model.categoryapi.V1GetAttributesRequest.builder()
         .description_category_id(123L)
         .language(LanguageLanguage.builder().build())
         .type_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.categoryapi.V1GetAttributesResponse response = client.categoryAPIApi().getAttributes(request);
+io.github.syttz.ozon4j.model.categoryapi.V1GetAttributesResponse response = client.categoryAPIApi().getAttributes(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -101,17 +101,17 @@ com.syt.ozon4j.model.categoryapi.V1GetAttributesResponse response = client.categ
 
 ### 请求参数
 
-`com.syt.ozon4j.model.categoryapi.V1GetAttributesRequest`
+`io.github.syttz.ozon4j.model.categoryapi.V1GetAttributesRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `description_category_id` | `description_category_id` | Long | 是 | 类目标识符.可以使用 [/v1/description-category/tree]#operation/DescriptionCategoryAPI_GetTree来获取. |
-| `language` | `language` | com.syt.ozon4j.model.categoryapi.LanguageLanguage |  |  |
+| `language` | `language` | io.github.syttz.ozon4j.model.categoryapi.LanguageLanguage |  |  |
 | `type_id` | `type_id` | Long | 是 | 商品类型标识符.可以使用 [/v1/description-category/tree](#operation/DescriptionCategoryAPI_GetTree) 来获取. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.categoryapi.V1GetAttributesResponse`
+返回类型：`io.github.syttz.ozon4j.model.categoryapi.V1GetAttributesResponse`
 
 ### 错误响应
 
@@ -139,7 +139,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.categoryapi.V1GetAttributeValuesRequest request = com.syt.ozon4j.model.categoryapi.V1GetAttributeValuesRequest.builder()
+io.github.syttz.ozon4j.model.categoryapi.V1GetAttributeValuesRequest request = io.github.syttz.ozon4j.model.categoryapi.V1GetAttributeValuesRequest.builder()
         .attribute_id(123L)
         .description_category_id(123L)
         .language(LanguageLanguage.builder().build())
@@ -147,7 +147,7 @@ com.syt.ozon4j.model.categoryapi.V1GetAttributeValuesRequest request = com.syt.o
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.categoryapi.V1GetAttributeValuesResponse response = client.categoryAPIApi().getAttributeValues(request);
+io.github.syttz.ozon4j.model.categoryapi.V1GetAttributeValuesResponse response = client.categoryAPIApi().getAttributeValues(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -157,20 +157,20 @@ com.syt.ozon4j.model.categoryapi.V1GetAttributeValuesResponse response = client.
 
 ### 请求参数
 
-`com.syt.ozon4j.model.categoryapi.V1GetAttributeValuesRequest`
+`io.github.syttz.ozon4j.model.categoryapi.V1GetAttributeValuesRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `attribute_id` | `attribute_id` | Long | 是 | 描述标识符.可以使用 [/v1/description-category/attribute](#operation/DescriptionCategoryAPI_GetAttributes) 来获得. |
 | `description_category_id` | `description_category_id` | Long | 是 | 类目标识符.可以使用 [/v1/description-category/tree]#operation/DescriptionCategoryAPI_GetTree来获取. |
-| `language` | `language` | com.syt.ozon4j.model.categoryapi.LanguageLanguage |  |  |
+| `language` | `language` | io.github.syttz.ozon4j.model.categoryapi.LanguageLanguage |  |  |
 | `last_value_id` | `last_value_id` | Long |  | 如果`last_value_id`  10,则答案将由第十一开始的指南. |
 | `limit` | `limit` | Long | 是 | 答案中的值数: - 最多2000, - 最少1. |
 | `type_id` | `type_id` | Long | 是 | 商品类型标识符.可以使用 [/v1/description-category/tree](#operation/DescriptionCategoryAPI_GetTree) 来获取. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.categoryapi.V1GetAttributeValuesResponse`
+返回类型：`io.github.syttz.ozon4j.model.categoryapi.V1GetAttributeValuesResponse`
 
 ### 错误响应
 
@@ -198,7 +198,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.categoryapi.V1SearchAttributeValuesRequest request = com.syt.ozon4j.model.categoryapi.V1SearchAttributeValuesRequest.builder()
+io.github.syttz.ozon4j.model.categoryapi.V1SearchAttributeValuesRequest request = io.github.syttz.ozon4j.model.categoryapi.V1SearchAttributeValuesRequest.builder()
         .attribute_id(123L)
         .description_category_id(123L)
         .limit(123L)
@@ -206,7 +206,7 @@ com.syt.ozon4j.model.categoryapi.V1SearchAttributeValuesRequest request = com.sy
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.categoryapi.V1SearchAttributeValuesResponse response = client.categoryAPIApi().searchAttributeValues(request);
+io.github.syttz.ozon4j.model.categoryapi.V1SearchAttributeValuesResponse response = client.categoryAPIApi().searchAttributeValues(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -216,7 +216,7 @@ com.syt.ozon4j.model.categoryapi.V1SearchAttributeValuesResponse response = clie
 
 ### 请求参数
 
-`com.syt.ozon4j.model.categoryapi.V1SearchAttributeValuesRequest`
+`io.github.syttz.ozon4j.model.categoryapi.V1SearchAttributeValuesRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -228,7 +228,7 @@ com.syt.ozon4j.model.categoryapi.V1SearchAttributeValuesResponse response = clie
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.categoryapi.V1SearchAttributeValuesResponse`
+返回类型：`io.github.syttz.ozon4j.model.categoryapi.V1SearchAttributeValuesResponse`
 
 ### 错误响应
 
@@ -256,12 +256,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoRequest request = com.syt.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoRequest.builder()
+io.github.syttz.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoRequest request = io.github.syttz.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoRequest.builder()
         .skus(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoResponse response = client.categoryAPIApi().getProductPlacementZoneInfo(request);
+io.github.syttz.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoResponse response = client.categoryAPIApi().getProductPlacementZoneInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -271,7 +271,7 @@ com.syt.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoRequest`
+`io.github.syttz.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -279,7 +279,7 @@ com.syt.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoResponse response 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoResponse`
 
 ### 错误响应
 

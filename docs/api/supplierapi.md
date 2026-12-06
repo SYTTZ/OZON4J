@@ -32,7 +32,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Request request = com.syt.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Request.builder()
+io.github.syttz.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Request request = io.github.syttz.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Request.builder()
         .date(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .hs_codes(List.of())
         .number("示例值")
@@ -40,7 +40,7 @@ com.syt.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Request request = com.
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Response response = client.supplierAPIApi().invoiceCreateOrUpdateV2(request);
+io.github.syttz.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Response response = client.supplierAPIApi().invoiceCreateOrUpdateV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -50,12 +50,12 @@ com.syt.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Response response = cl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Request`
+`io.github.syttz.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `date` | `date` | OffsetDateTime | 是 | 账单日期. |
-| `hs_codes` | `hs_codes` | List<com.syt.ozon4j.model.supplierapi.V2HsCode> |  | 商品的HS代码. |
+| `hs_codes` | `hs_codes` | List<io.github.syttz.ozon4j.model.supplierapi.V2HsCode> |  | 商品的HS代码. |
 | `number` | `number` | String |  | 账单号码. 号码可以包含字母和数字,最大长度是50个符号. |
 | `posting_number` | `posting_number` | String | 是 | 发货单号. |
 | `price` | `price` | Double |  | 按账单的价值. 分分小部分的分数是点,在点之后的两个符号. |
@@ -64,7 +64,7 @@ com.syt.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Response response = cl
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Response`
+返回类型：`io.github.syttz.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Response`
 
 ### 错误响应
 
@@ -92,13 +92,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.supplierapi.V1InvoiceFileUploadRequest request = com.syt.ozon4j.model.supplierapi.V1InvoiceFileUploadRequest.builder()
+io.github.syttz.ozon4j.model.supplierapi.V1InvoiceFileUploadRequest request = io.github.syttz.ozon4j.model.supplierapi.V1InvoiceFileUploadRequest.builder()
         .base64_content("示例值")
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.supplierapi.V1InvoiceFileUploadResponse response = client.supplierAPIApi().upload(request);
+io.github.syttz.ozon4j.model.supplierapi.V1InvoiceFileUploadResponse response = client.supplierAPIApi().upload(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -108,7 +108,7 @@ com.syt.ozon4j.model.supplierapi.V1InvoiceFileUploadResponse response = client.s
 
 ### 请求参数
 
-`com.syt.ozon4j.model.supplierapi.V1InvoiceFileUploadRequest`
+`io.github.syttz.ozon4j.model.supplierapi.V1InvoiceFileUploadRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -117,7 +117,7 @@ com.syt.ozon4j.model.supplierapi.V1InvoiceFileUploadResponse response = client.s
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.supplierapi.V1InvoiceFileUploadResponse`
+返回类型：`io.github.syttz.ozon4j.model.supplierapi.V1InvoiceFileUploadResponse`
 
 ### 错误响应
 
@@ -145,12 +145,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.supplierapi.V1InvoiceGetRequest request = com.syt.ozon4j.model.supplierapi.V1InvoiceGetRequest.builder()
+io.github.syttz.ozon4j.model.supplierapi.V1InvoiceGetRequest request = io.github.syttz.ozon4j.model.supplierapi.V1InvoiceGetRequest.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.supplierapi.V2InvoiceGetV2Response response = client.supplierAPIApi().getV2(request);
+io.github.syttz.ozon4j.model.supplierapi.V2InvoiceGetV2Response response = client.supplierAPIApi().getV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -160,7 +160,7 @@ com.syt.ozon4j.model.supplierapi.V2InvoiceGetV2Response response = client.suppli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.supplierapi.V1InvoiceGetRequest`
+`io.github.syttz.ozon4j.model.supplierapi.V1InvoiceGetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -168,7 +168,7 @@ com.syt.ozon4j.model.supplierapi.V2InvoiceGetV2Response response = client.suppli
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.supplierapi.V2InvoiceGetV2Response`
+返回类型：`io.github.syttz.ozon4j.model.supplierapi.V2InvoiceGetV2Response`
 
 ### 错误响应
 
@@ -196,12 +196,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.supplierapi.V1InvoiceDeleteRequest request = com.syt.ozon4j.model.supplierapi.V1InvoiceDeleteRequest.builder()
+io.github.syttz.ozon4j.model.supplierapi.V1InvoiceDeleteRequest request = io.github.syttz.ozon4j.model.supplierapi.V1InvoiceDeleteRequest.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.supplierapi.V1InvoiceDeleteResponse response = client.supplierAPIApi().delete(request);
+io.github.syttz.ozon4j.model.supplierapi.V1InvoiceDeleteResponse response = client.supplierAPIApi().delete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -211,7 +211,7 @@ com.syt.ozon4j.model.supplierapi.V1InvoiceDeleteResponse response = client.suppl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.supplierapi.V1InvoiceDeleteRequest`
+`io.github.syttz.ozon4j.model.supplierapi.V1InvoiceDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -219,7 +219,7 @@ com.syt.ozon4j.model.supplierapi.V1InvoiceDeleteResponse response = client.suppl
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.supplierapi.V1InvoiceDeleteResponse`
+返回类型：`io.github.syttz.ozon4j.model.supplierapi.V1InvoiceDeleteResponse`
 
 ### 错误响应
 

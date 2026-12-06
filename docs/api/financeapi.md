@@ -38,13 +38,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.V2GetRealizationReportRequestV2 request = com.syt.ozon4j.model.financeapi.V2GetRealizationReportRequestV2.builder()
+io.github.syttz.ozon4j.model.financeapi.V2GetRealizationReportRequestV2 request = io.github.syttz.ozon4j.model.financeapi.V2GetRealizationReportRequestV2.builder()
         .month(123L)
         .year(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.financeapi.V2GetRealizationReportResponseV2 response = client.financeAPIApi().getRealizationReportV2(request);
+io.github.syttz.ozon4j.model.financeapi.V2GetRealizationReportResponseV2 response = client.financeAPIApi().getRealizationReportV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -54,7 +54,7 @@ com.syt.ozon4j.model.financeapi.V2GetRealizationReportResponseV2 response = clie
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.V2GetRealizationReportRequestV2`
+`io.github.syttz.ozon4j.model.financeapi.V2GetRealizationReportRequestV2`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -63,7 +63,7 @@ com.syt.ozon4j.model.financeapi.V2GetRealizationReportResponseV2 response = clie
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.financeapi.V2GetRealizationReportResponseV2`
+返回类型：`io.github.syttz.ozon4j.model.financeapi.V2GetRealizationReportResponseV2`
 
 ### 错误响应
 
@@ -95,13 +95,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.V1GetRealizationReportPostingRequest request = com.syt.ozon4j.model.financeapi.V1GetRealizationReportPostingRequest.builder()
+io.github.syttz.ozon4j.model.financeapi.V1GetRealizationReportPostingRequest request = io.github.syttz.ozon4j.model.financeapi.V1GetRealizationReportPostingRequest.builder()
         .month(123L)
         .year(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.financeapi.V1GetRealizationReportPostingResponse response = client.financeAPIApi().getRealizationReportV1(request);
+io.github.syttz.ozon4j.model.financeapi.V1GetRealizationReportPostingResponse response = client.financeAPIApi().getRealizationReportV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -111,7 +111,7 @@ com.syt.ozon4j.model.financeapi.V1GetRealizationReportPostingResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.V1GetRealizationReportPostingRequest`
+`io.github.syttz.ozon4j.model.financeapi.V1GetRealizationReportPostingRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -120,7 +120,7 @@ com.syt.ozon4j.model.financeapi.V1GetRealizationReportPostingResponse response =
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.financeapi.V1GetRealizationReportPostingResponse`
+返回类型：`io.github.syttz.ozon4j.model.financeapi.V1GetRealizationReportPostingResponse`
 
 ### 错误响应
 
@@ -152,14 +152,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Request request = com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Request.builder()
+io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Request request = io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Request.builder()
         .filter(FinanceTransactionListV3RequestFilter.builder().build())
         .page(123L)
         .page_size(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Response response = client.financeAPIApi().financeTransactionListV3(request);
+io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Response response = client.financeAPIApi().financeTransactionListV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -169,17 +169,17 @@ com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Response respon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Request`
+`io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.financeapi.FinanceTransactionListV3RequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.financeapi.FinanceTransactionListV3RequestFilter |  |  |
 | `page` | `page` | Long | 是 | 查询中返回的页面号码. |
 | `page_size` | `page_size` | Long | 是 | 页面上的元素数量. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Response`
+返回类型：`io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Response`
 
 ### 错误响应
 
@@ -211,14 +211,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Request request = com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Request.builder()
+io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Request request = io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Request.builder()
         .date(FinanceTransactionTotalsV3RequestDate.builder().build())
         .posting_number("示例值")
         .transaction_type("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Response response = client.financeAPIApi().financeTransactionTotalV3(request);
+io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Response response = client.financeAPIApi().financeTransactionTotalV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -228,17 +228,17 @@ com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Response resp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Request`
+`io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `date` | `date` | com.syt.ozon4j.model.financeapi.FinanceTransactionTotalsV3RequestDate |  |  |
+| `date` | `date` | io.github.syttz.ozon4j.model.financeapi.FinanceTransactionTotalsV3RequestDate |  |  |
 | `posting_number` | `posting_number` | String |  | 发货单号. |
 | `transaction_type` | `transaction_type` | String |  | 运营类型: - `all` 所有, - `orders` 订单, - `returns` 退款和取消, - `services` 服务费, - `compensation` 补偿, - `transferDelivery` 运输成本,... |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Response`
+返回类型：`io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Response`
 
 ### 错误响应
 
@@ -270,13 +270,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesReportRequest request = com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesReportRequest.builder()
+io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesReportRequest request = io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesReportRequest.builder()
         .date("示例值")
         .language(CommonLanguage.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.reportapi.CommonCreateReportResponse response = client.financeAPIApi().createDocumentB2BSalesReport(request);
+io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.financeAPIApi().createDocumentB2BSalesReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -286,16 +286,16 @@ com.syt.ozon4j.model.reportapi.CommonCreateReportResponse response = client.fina
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesReportRequest`
+`io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesReportRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `date` | `date` | String | 是 | 报表期为`YYYY-MM`. |
-| `language` | `language` | com.syt.ozon4j.model.financeapi.CommonLanguage |  |  |
+| `language` | `language` | io.github.syttz.ozon4j.model.financeapi.CommonLanguage |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reportapi.CommonCreateReportResponse`
+返回类型：`io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse`
 
 ### 错误响应
 
@@ -323,12 +323,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportRequest request = com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportRequest.builder()
+io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportRequest request = io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportRequest.builder()
         .date("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportResponse response = client.financeAPIApi().createDocumentB2BSalesJSONReport(request);
+io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportResponse response = client.financeAPIApi().createDocumentB2BSalesJSONReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -338,7 +338,7 @@ com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportResponse respo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportRequest`
+`io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -346,7 +346,7 @@ com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportResponse respo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportResponse`
+返回类型：`io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportResponse`
 
 ### 错误响应
 
@@ -378,13 +378,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.V1CreateMutualSettlementReportRequest request = com.syt.ozon4j.model.financeapi.V1CreateMutualSettlementReportRequest.builder()
+io.github.syttz.ozon4j.model.financeapi.V1CreateMutualSettlementReportRequest request = io.github.syttz.ozon4j.model.financeapi.V1CreateMutualSettlementReportRequest.builder()
         .date("示例值")
         .language(CommonLanguage.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.reportapi.CommonCreateReportResponse response = client.financeAPIApi().createMutualSettlementReport(request);
+io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.financeAPIApi().createMutualSettlementReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -394,16 +394,16 @@ com.syt.ozon4j.model.reportapi.CommonCreateReportResponse response = client.fina
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.V1CreateMutualSettlementReportRequest`
+`io.github.syttz.ozon4j.model.financeapi.V1CreateMutualSettlementReportRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `date` | `date` | String | 是 | 报表期为`YYYY-MM`. |
-| `language` | `language` | com.syt.ozon4j.model.financeapi.CommonLanguage |  |  |
+| `language` | `language` | io.github.syttz.ozon4j.model.financeapi.CommonLanguage |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.reportapi.CommonCreateReportResponse`
+返回类型：`io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse`
 
 ### 错误响应
 
@@ -431,13 +431,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutRequest request = com.syt.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutRequest.builder()
+io.github.syttz.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutRequest request = io.github.syttz.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutRequest.builder()
         .date_from("示例值")
         .date_to("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutResponse response = client.financeAPIApi().getFinanceProductsBuyout(request);
+io.github.syttz.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutResponse response = client.financeAPIApi().getFinanceProductsBuyout(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -447,7 +447,7 @@ com.syt.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutResponse response = cl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutRequest`
+`io.github.syttz.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -456,7 +456,7 @@ com.syt.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutResponse response = cl
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutResponse`
+返回类型：`io.github.syttz.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutResponse`
 
 ### 错误响应
 
@@ -484,13 +484,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.V1GetCompensationReportRequest request = com.syt.ozon4j.model.financeapi.V1GetCompensationReportRequest.builder()
+io.github.syttz.ozon4j.model.financeapi.V1GetCompensationReportRequest request = io.github.syttz.ozon4j.model.financeapi.V1GetCompensationReportRequest.builder()
         .date("示例值")
         .language(CompensationReportLanguage.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.financeapi.CreateReportResponse response = client.financeAPIApi().getCompensationReport(request);
+io.github.syttz.ozon4j.model.financeapi.CreateReportResponse response = client.financeAPIApi().getCompensationReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -500,16 +500,16 @@ com.syt.ozon4j.model.financeapi.CreateReportResponse response = client.financeAP
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.V1GetCompensationReportRequest`
+`io.github.syttz.ozon4j.model.financeapi.V1GetCompensationReportRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `date` | `date` | String | 是 | 报表期为`YYYY-MM`. |
-| `language` | `language` | com.syt.ozon4j.model.financeapi.CompensationReportLanguage |  |  |
+| `language` | `language` | io.github.syttz.ozon4j.model.financeapi.CompensationReportLanguage |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.financeapi.CreateReportResponse`
+返回类型：`io.github.syttz.ozon4j.model.financeapi.CreateReportResponse`
 
 ### 错误响应
 
@@ -537,13 +537,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.financeapi.V1GetDecompensationReportRequest request = com.syt.ozon4j.model.financeapi.V1GetDecompensationReportRequest.builder()
+io.github.syttz.ozon4j.model.financeapi.V1GetDecompensationReportRequest request = io.github.syttz.ozon4j.model.financeapi.V1GetDecompensationReportRequest.builder()
         .date("示例值")
         .language(CompensationReportLanguage.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.financeapi.CreateReportResponse response = client.financeAPIApi().getDecompensationReport(request);
+io.github.syttz.ozon4j.model.financeapi.CreateReportResponse response = client.financeAPIApi().getDecompensationReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -553,16 +553,16 @@ com.syt.ozon4j.model.financeapi.CreateReportResponse response = client.financeAP
 
 ### 请求参数
 
-`com.syt.ozon4j.model.financeapi.V1GetDecompensationReportRequest`
+`io.github.syttz.ozon4j.model.financeapi.V1GetDecompensationReportRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `date` | `date` | String | 是 | 报表期为`YYYY-MM`. |
-| `language` | `language` | com.syt.ozon4j.model.financeapi.CompensationReportLanguage |  |  |
+| `language` | `language` | io.github.syttz.ozon4j.model.financeapi.CompensationReportLanguage |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.financeapi.CreateReportResponse`
+返回类型：`io.github.syttz.ozon4j.model.financeapi.CreateReportResponse`
 
 ### 错误响应
 

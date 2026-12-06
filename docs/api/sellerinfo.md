@@ -30,7 +30,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.sellerinfo.V1SellerInfoResponse response = client.sellerInfoApi().sellerInfo();
+io.github.syttz.ozon4j.model.sellerinfo.V1SellerInfoResponse response = client.sellerInfoApi().sellerInfo();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -40,7 +40,7 @@ com.syt.ozon4j.model.sellerinfo.V1SellerInfoResponse response = client.sellerInf
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.sellerinfo.V1SellerInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.sellerinfo.V1SellerInfoResponse`
 
 ### 错误响应
 
@@ -68,7 +68,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.sellerinfo.V1SellerOzonLogisticsInfoResponse response = client.sellerInfoApi().sellerOzonLogisticsInfo();
+io.github.syttz.ozon4j.model.sellerinfo.V1SellerOzonLogisticsInfoResponse response = client.sellerInfoApi().sellerOzonLogisticsInfo();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -78,7 +78,7 @@ com.syt.ozon4j.model.sellerinfo.V1SellerOzonLogisticsInfoResponse response = cli
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.sellerinfo.V1SellerOzonLogisticsInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.sellerinfo.V1SellerOzonLogisticsInfoResponse`
 
 ### 错误响应
 

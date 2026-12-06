@@ -19,17 +19,17 @@ mvn clean install
 等价的手动命令：
 
 ```bash
-java -cp <classpath> com.syt.ozon4j.generator.GeneratorMain \
+java -cp <classpath> io.github.syttz.ozon4j.generator.GeneratorMain \
      --input  ozon4j-generator/src/main/resources/swagger.json \
      --output ozon4j-model/src/main/java \
      --client-output ozon4j-core/src/main/java \
-     --client-package com.syt.ozon4j.core
+     --client-package io.github.syttz.ozon4j.core
 ```
 
 ## 生成接口文档
 
 ```bash
-java -cp <classpath> com.syt.ozon4j.generator.GeneratorMain \
+java -cp <classpath> io.github.syttz.ozon4j.generator.GeneratorMain \
      --input  ozon4j-generator/src/main/resources/swagger.zh-CN.json \
      --output ozon4j-model/src/main/java \
      --models-only \
@@ -104,10 +104,10 @@ Ozon 文档 99% 是俄文。仓库内置本地翻译工具（NLLB 模型，无�
 
 ```bash
 # 统计待翻译量
-java -cp ... com.syt.ozon4j.generator.translate.TranslateMain --scan
+java -cp ... io.github.syttz.ozon4j.generator.translate.TranslateMain --scan
 
 # 增量翻译
-java -cp ... com.syt.ozon4j.generator.translate.TranslateMain \
+java -cp ... io.github.syttz.ozon4j.generator.translate.TranslateMain \
      --engine local --model /tmp/nllb
 ```
 

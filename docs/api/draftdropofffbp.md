@@ -36,7 +36,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequest request = com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequest.builder()
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequest request = io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequest.builder()
         .bundle_id("示例值")
         .delivery_details(V1FbpDraftDropOffCreateRequestDeliveryDetails.builder().build())
         .package_units_count(123L)
@@ -44,7 +44,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequest request = com.syt.
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateResponse response = client.draftDropOffFBPApi().fbpDraftDropOffCreate(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateResponse response = client.draftDropOffFBPApi().fbpDraftDropOffCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -54,18 +54,18 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequest`
+`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `bundle_id` | `bundle_id` | String | 是 | 商品的认证清单的标识符. |
-| `delivery_details` | `delivery_details` | com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequestDeliveryDetails | 是 |  |
+| `delivery_details` | `delivery_details` | io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequestDeliveryDetails | 是 |  |
 | `package_units_count` | `package_units_count` | Integer | 是 | 货物量. |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 卖家的仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateResponse`
 
 ### 错误响应
 
@@ -93,12 +93,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteRequest request = com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteRequest.builder()
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteRequest request = io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteRequest.builder()
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteResponse response = client.draftDropOffFBPApi().fbpDraftDropOffDelete(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteResponse response = client.draftDropOffFBPApi().fbpDraftDropOffDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -108,7 +108,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteRequest`
+`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -116,7 +116,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteResponse response = client
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteResponse`
 
 ### 错误响应
 
@@ -144,7 +144,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditRequest request = com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditRequest.builder()
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditRequest request = io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditRequest.builder()
         .drop_off_date("示例值")
         .drop_off_point_id(123L)
         .drop_off_province_uuid("示例值")
@@ -152,7 +152,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditRequest request = com.syt
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditResponse response = client.draftDropOffFBPApi().fbpDraftDropOffDlvEdit(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditResponse response = client.draftDropOffFBPApi().fbpDraftDropOffDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -162,7 +162,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditRequest`
+`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -174,7 +174,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditResponse`
 
 ### 错误响应
 
@@ -202,13 +202,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateRequest request = com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateRequest.builder()
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateRequest request = io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateRequest.builder()
         .row_version(123L)
         .supply_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateResponse response = client.draftDropOffFBPApi().fbpDraftDropOffRegistrate(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateResponse response = client.draftDropOffFBPApi().fbpDraftDropOffRegistrate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -218,7 +218,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateResponse response = cl
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateRequest`
+`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -227,7 +227,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateResponse response = cl
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateResponse`
 
 ### 错误响应
 
@@ -255,12 +255,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListRequest request = com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListRequest.builder()
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListRequest request = io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListRequest.builder()
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListResponse response = client.draftDropOffFBPApi().fbpDraftDropOffProvinceList(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListResponse response = client.draftDropOffFBPApi().fbpDraftDropOffProvinceList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -270,7 +270,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListResponse response = 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListRequest`
+`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -278,7 +278,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListResponse response = 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListResponse`
 
 ### 错误响应
 
@@ -306,7 +306,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListRequest request = com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListRequest.builder()
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListRequest request = io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListRequest.builder()
         .next_page_number(123L)
         .page_size(123L)
         .province_uuid("示例值")
@@ -314,7 +314,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListRequest request = com.s
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListResponse response = client.draftDropOffFBPApi().fbpDraftDropOffPointList(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListResponse response = client.draftDropOffFBPApi().fbpDraftDropOffPointList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -324,7 +324,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListResponse response = cli
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListRequest`
+`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -335,7 +335,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListResponse response = cli
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListResponse`
 
 ### 错误响应
 
@@ -363,14 +363,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableRequest request = com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableRequest.builder()
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableRequest request = io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableRequest.builder()
         .drop_off_point_id(123L)
         .province_uuid("示例值")
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableResponse response = client.draftDropOffFBPApi().fbpDraftDropOffPointTimetable(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableResponse response = client.draftDropOffFBPApi().fbpDraftDropOffPointTimetable(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -380,7 +380,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableRequest`
+`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -390,7 +390,7 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableResponse response 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableResponse`
 
 ### 错误响应
 
@@ -418,13 +418,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateRequest request = com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateRequest.builder()
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateRequest request = io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateRequest.builder()
         .skus(List.of())
         .warehouse_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateResponse response = client.draftDropOffFBPApi().fbpDraftDropOffProductValidate(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateResponse response = client.draftDropOffFBPApi().fbpDraftDropOffProductValidate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -434,16 +434,16 @@ com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateResponse response
 
 ### 请求参数
 
-`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateRequest`
+`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `skus` | `skus` | List<com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateRequestSkuItem> | 是 | 在Ozon系统中的商品标识符 |
+| `skus` | `skus` | List<io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateRequestSkuItem> | 是 | 在Ozon系统中的商品标识符 |
 | `warehouse_id` | `warehouse_id` | Long | 是 | 仓库标识符. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateResponse`
+返回类型：`io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateResponse`
 
 ### 错误响应
 

@@ -56,14 +56,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.V1AnalyticsManageStocksRequest request = com.syt.ozon4j.model.betamethod.V1AnalyticsManageStocksRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.V1AnalyticsManageStocksRequest request = io.github.syttz.ozon4j.model.betamethod.V1AnalyticsManageStocksRequest.builder()
         .filter(V1AnalyticsManageStocksRequestFilter.builder().build())
         .limit(123L)
         .offset(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.V1AnalyticsManageStocksResponse response = client.betaMethodApi().manageStocks(request);
+io.github.syttz.ozon4j.model.betamethod.V1AnalyticsManageStocksResponse response = client.betaMethodApi().manageStocks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -73,17 +73,17 @@ com.syt.ozon4j.model.betamethod.V1AnalyticsManageStocksResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.V1AnalyticsManageStocksRequest`
+`io.github.syttz.ozon4j.model.betamethod.V1AnalyticsManageStocksRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.betamethod.V1AnalyticsManageStocksRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.betamethod.V1AnalyticsManageStocksRequestFilter |  |  |
 | `limit` | `limit` | Integer |  | 答案中的数值. |
 | `offset` | `offset` | Integer |  | 答案中被遗漏的元素数量.例如,如果是`offset = 10`,答案将从找到的第11个元素开始. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.V1AnalyticsManageStocksResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.V1AnalyticsManageStocksResponse`
 
 ### 错误响应
 
@@ -115,7 +115,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequest request = com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequest request = io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequest.builder()
         .filter(Analyticsv1AnalyticsDecommissionedGoodsRequestFilter.builder().build())
         .page(123L)
         .page_size(123L)
@@ -123,7 +123,7 @@ com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequest r
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsResponse response = client.betaMethodApi().analyticsDecommissionedGoods(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsResponse response = client.betaMethodApi().analyticsDecommissionedGoods(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -133,19 +133,19 @@ com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsResponse 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequest`
+`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequestFilter | 是 |  |
 | `page` | `page` | Integer | 是 | 查询中返回的页面号码. |
 | `page_size` | `page_size` | Integer | 是 | 页面上的元素数量. |
-| `sort_by` | `sort_by` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequestSortByEnum |  |  |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequestSortDirEnum |  |  |
+| `sort_by` | `sort_by` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequestSortByEnum |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsRequestSortDirEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsResponse`
 
 ### 错误响应
 
@@ -173,7 +173,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequest request = com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequest request = io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequest.builder()
         .filter(Analyticsv1AnalyticsCategoryComparisonRequestFilter.builder().build())
         .group(Analyticsv1AnalyticsCategoryComparisonRequestGroupEnum.builder().build())
         .limit(123L)
@@ -181,7 +181,7 @@ com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequest re
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonResponse response = client.betaMethodApi().analyticsCategoryComparison(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonResponse response = client.betaMethodApi().analyticsCategoryComparison(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -191,21 +191,21 @@ com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonResponse r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequest`
+`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestFilter |  |  |
-| `group` | `group` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestGroupEnum |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestFilter |  |  |
+| `group` | `group` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestGroupEnum |  |  |
 | `limit` | `limit` | Long |  | 答案中的数值. |
-| `metric` | `metric` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestMetricEnum |  |  |
+| `metric` | `metric` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestMetricEnum |  |  |
 | `offset` | `offset` | Long |  | 如果答案中错过的元素数量,例如,如果 `offset = 10`,答案将从第11个发现的元素开始. |
-| `period` | `period` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestPeriodEnum | 是 |  |
-| `sort` | `sort` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestSortEnum | 是 |  |
+| `period` | `period` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestPeriodEnum | 是 |  |
+| `sort` | `sort` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRequestSortEnum | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonResponse`
 
 ### 错误响应
 
@@ -237,7 +237,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportRequest request = com.syt.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportRequest request = io.github.syttz.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportRequest.builder()
         .date_from("示例值")
         .date_to("示例值")
         .last_id("示例值")
@@ -245,7 +245,7 @@ com.syt.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportRequest request =
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportResponse response = client.betaMethodApi().getSupplyReturnsSummaryReport(request);
+io.github.syttz.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportResponse response = client.betaMethodApi().getSupplyReturnsSummaryReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -255,7 +255,7 @@ com.syt.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportResponse response
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportRequest`
+`io.github.syttz.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -266,7 +266,7 @@ com.syt.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportResponse response
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportResponse`
 
 ### 错误响应
 
@@ -294,7 +294,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportRequest request = com.syt.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportRequest request = io.github.syttz.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportRequest.builder()
         .date_from("示例值")
         .date_to("示例值")
         .last_id("示例值")
@@ -302,7 +302,7 @@ com.syt.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportRequest request
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportResponse response = client.betaMethodApi().getSupplierReturnsSummaryReport(request);
+io.github.syttz.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportResponse response = client.betaMethodApi().getSupplierReturnsSummaryReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -312,7 +312,7 @@ com.syt.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportResponse respon
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportRequest`
+`io.github.syttz.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -323,7 +323,7 @@ com.syt.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportResponse respon
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportResponse`
 
 ### 错误响应
 
@@ -351,13 +351,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityRequest request = com.syt.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityRequest request = io.github.syttz.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityRequest.builder()
         .stairways(List.of())
         .suppress_warnings(true)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityResponse response = client.betaMethodApi().setProductStairwayDiscountByQuantity(request);
+io.github.syttz.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityResponse response = client.betaMethodApi().setProductStairwayDiscountByQuantity(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -367,16 +367,16 @@ com.syt.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityResponse r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityRequest`
+`io.github.syttz.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `stairways` | `stairways` | List<com.syt.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityRequestStairways> | 是 | 关于商品量折扣的信息. |
+| `stairways` | `stairways` | List<io.github.syttz.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityRequestStairways> | 是 | 关于商品量折扣的信息. |
 | `suppress_warnings` | `suppress_warnings` | Boolean |  | 让`true`忽略警告,并获得折扣. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityResponse`
 
 ### 错误响应
 
@@ -408,12 +408,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityRequest request = com.syt.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityRequest request = io.github.syttz.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityRequest.builder()
         .skus(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityResponse response = client.betaMethodApi().getProductStairwayDiscountByQuantity(request);
+io.github.syttz.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityResponse response = client.betaMethodApi().getProductStairwayDiscountByQuantity(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -423,7 +423,7 @@ com.syt.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityResponse r
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityRequest`
+`io.github.syttz.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -431,7 +431,7 @@ com.syt.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityResponse r
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityResponse`
 
 ### 错误响应
 
@@ -463,13 +463,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.V1GetFinanceBalanceV1Request request = com.syt.ozon4j.model.betamethod.V1GetFinanceBalanceV1Request.builder()
+io.github.syttz.ozon4j.model.betamethod.V1GetFinanceBalanceV1Request request = io.github.syttz.ozon4j.model.betamethod.V1GetFinanceBalanceV1Request.builder()
         .date_from(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .date_to(OffsetDateTime.parse("2026-01-15T10:00:00Z"))
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.V1GetFinanceBalanceV1Response response = client.betaMethodApi().getFinanceBalanceV1(request);
+io.github.syttz.ozon4j.model.betamethod.V1GetFinanceBalanceV1Response response = client.betaMethodApi().getFinanceBalanceV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -479,7 +479,7 @@ com.syt.ozon4j.model.betamethod.V1GetFinanceBalanceV1Response response = client.
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.V1GetFinanceBalanceV1Request`
+`io.github.syttz.ozon4j.model.betamethod.V1GetFinanceBalanceV1Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -488,7 +488,7 @@ com.syt.ozon4j.model.betamethod.V1GetFinanceBalanceV1Response response = client.
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.V1GetFinanceBalanceV1Response`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.V1GetFinanceBalanceV1Response`
 
 ### 错误响应
 
@@ -516,14 +516,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.V2GetDiscountTaskListV2Request request = com.syt.ozon4j.model.betamethod.V2GetDiscountTaskListV2Request.builder()
+io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2Request request = io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2Request.builder()
         .last_id(123L)
         .limit(V2GetDiscountTaskListV2RequestLimit.N5)
         .status(V2GetDiscountTaskListV2RequestDiscountTaskStatusEnum.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.V2GetDiscountTaskListV2Response response = client.betaMethodApi().getDiscountTaskListV2(request);
+io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2Response response = client.betaMethodApi().getDiscountTaskListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -533,17 +533,17 @@ com.syt.ozon4j.model.betamethod.V2GetDiscountTaskListV2Response response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.V2GetDiscountTaskListV2Request`
+`io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2Request`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `last_id` | `last_id` | Long |  | 页面上最后值的标识符. |
-| `limit` | `limit` | com.syt.ozon4j.model.betamethod.V2GetDiscountTaskListV2RequestLimit |  | 页面上最多的申请数量. |
-| `status` | `status` | com.syt.ozon4j.model.betamethod.V2GetDiscountTaskListV2RequestDiscountTaskStatusEnum |  |  |
+| `limit` | `limit` | io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2RequestLimit |  | 页面上最多的申请数量. |
+| `status` | `status` | io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2RequestDiscountTaskStatusEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.V2GetDiscountTaskListV2Response`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2Response`
 
 ### 错误响应
 
@@ -571,12 +571,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Productv1ProductVisibilitySetRequest request = com.syt.ozon4j.model.betamethod.Productv1ProductVisibilitySetRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilitySetRequest request = io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilitySetRequest.builder()
         .item_placement(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Productv1ProductVisibilitySetResponse response = client.betaMethodApi().productVisibilitySet(request);
+io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilitySetResponse response = client.betaMethodApi().productVisibilitySet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -586,15 +586,15 @@ com.syt.ozon4j.model.betamethod.Productv1ProductVisibilitySetResponse response =
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Productv1ProductVisibilitySetRequest`
+`io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilitySetRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `item_placement` | `item_placement` | List<com.syt.ozon4j.model.betamethod.Productv1ProductVisibilitySetRequestItemPlacement> | 是 | 商品可见性信息. |
+| `item_placement` | `item_placement` | List<io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilitySetRequestItemPlacement> | 是 | 商品可见性信息. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Productv1ProductVisibilitySetResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilitySetResponse`
 
 ### 错误响应
 
@@ -622,7 +622,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListRequest request = com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListRequest request = io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListRequest.builder()
         .cursor("示例值")
         .filter(Postingv2PostingDigitalListRequestFilter.builder().build())
         .limit(123L)
@@ -630,7 +630,7 @@ com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListRequest request = com
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListResponse response = client.betaMethodApi().postingDigitalList(request);
+io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListResponse response = client.betaMethodApi().postingDigitalList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -640,19 +640,19 @@ com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListResponse response = c
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListRequest`
+`io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
 | `cursor` | `cursor` | String |  | 用于获取后续数据的游标. |
-| `filter` | `filter` | com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListRequestFilter |  |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListRequestFilter |  |  |
 | `limit` | `limit` | Long |  | 答案中的数值. |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListRequestSortDirEnum |  |  |
-| `with` | `with` | com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListRequestWith |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListRequestSortDirEnum |  |  |
+| `with` | `with` | io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListRequestWith |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Postingv2PostingDigitalListResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListResponse`
 
 ### 错误响应
 
@@ -684,12 +684,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsRequest request = com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsRequest request = io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsRequest.builder()
         .posting_numbers(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsResponse response = client.betaMethodApi().getFinanceAccrualPostings(request);
+io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsResponse response = client.betaMethodApi().getFinanceAccrualPostings(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -699,7 +699,7 @@ com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsResponse respo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsRequest`
+`io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -707,7 +707,7 @@ com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsResponse respo
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsResponse`
 
 ### 错误响应
 
@@ -735,7 +735,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualTypesResponse response = client.betaMethodApi().getFinanceAccrualTypes();
+io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualTypesResponse response = client.betaMethodApi().getFinanceAccrualTypes();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -745,7 +745,7 @@ com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualTypesResponse response
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualTypesResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualTypesResponse`
 
 ### 错误响应
 
@@ -773,13 +773,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayRequest request = com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayRequest request = io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayRequest.builder()
         .date("示例值")
         .last_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayResponse response = client.betaMethodApi().getFinanceAccrualByDay(request);
+io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayResponse response = client.betaMethodApi().getFinanceAccrualByDay(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -789,7 +789,7 @@ com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayResponse response
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayRequest`
+`io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -798,7 +798,7 @@ com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayResponse response
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayResponse`
 
 ### 错误响应
 
@@ -826,12 +826,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Productv1ProductVisibilityInfoRequest request = com.syt.ozon4j.model.betamethod.Productv1ProductVisibilityInfoRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilityInfoRequest request = io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilityInfoRequest.builder()
         .skus(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Productv1ProductVisibilityInfoResponse response = client.betaMethodApi().productVisibilityInfo(request);
+io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilityInfoResponse response = client.betaMethodApi().productVisibilityInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -841,7 +841,7 @@ com.syt.ozon4j.model.betamethod.Productv1ProductVisibilityInfoResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Productv1ProductVisibilityInfoRequest`
+`io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilityInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -849,7 +849,7 @@ com.syt.ozon4j.model.betamethod.Productv1ProductVisibilityInfoResponse response 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Productv1ProductVisibilityInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilityInfoResponse`
 
 ### 错误响应
 
@@ -877,12 +877,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Postingv1GetFbpPostingRequest request = com.syt.ozon4j.model.betamethod.Postingv1GetFbpPostingRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Postingv1GetFbpPostingRequest request = io.github.syttz.ozon4j.model.betamethod.Postingv1GetFbpPostingRequest.builder()
         .posting_number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Postingv1GetFbpPostingResponse response = client.betaMethodApi().getFbpPosting(request);
+io.github.syttz.ozon4j.model.betamethod.Postingv1GetFbpPostingResponse response = client.betaMethodApi().getFbpPosting(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -892,7 +892,7 @@ com.syt.ozon4j.model.betamethod.Postingv1GetFbpPostingResponse response = client
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Postingv1GetFbpPostingRequest`
+`io.github.syttz.ozon4j.model.betamethod.Postingv1GetFbpPostingRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -900,7 +900,7 @@ com.syt.ozon4j.model.betamethod.Postingv1GetFbpPostingResponse response = client
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Postingv1GetFbpPostingResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Postingv1GetFbpPostingResponse`
 
 ### 错误响应
 
@@ -928,13 +928,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesRequest request = com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesRequest request = io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesRequest.builder()
         .description_category_id(123L)
         .type_id(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesResponse response = client.betaMethodApi().descriptionCategoryDependentAttributes(request);
+io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesResponse response = client.betaMethodApi().descriptionCategoryDependentAttributes(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -944,7 +944,7 @@ com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependen
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesRequest`
+`io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -953,7 +953,7 @@ com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependen
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesResponse`
 
 ### 错误响应
 
@@ -985,7 +985,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesRequest request = com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesRequest request = io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesRequest.builder()
         .child_attribute_id(123L)
         .cursor("示例值")
         .description_category_id(123L)
@@ -993,7 +993,7 @@ com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependen
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesResponse response = client.betaMethodApi().descriptionCategoryDependentAttributesValues(request);
+io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesResponse response = client.betaMethodApi().descriptionCategoryDependentAttributesValues(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1003,7 +1003,7 @@ com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependen
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesRequest`
+`io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1016,7 +1016,7 @@ com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependen
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesResponse`
 
 ### 错误响应
 
@@ -1048,13 +1048,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequest request = com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequest request = io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequest.builder()
         .overpayment_items(Analyticsv1AnalyticsLocalSaleTotalRequestOverpaymentItem.builder().build())
         .period(Analyticsv1AnalyticsLocalSaleTotalRequestPeriod.builder().build())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalResponse response = client.betaMethodApi().analyticsLocalSaleTotal(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalResponse response = client.betaMethodApi().analyticsLocalSaleTotal(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1064,16 +1064,16 @@ com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalResponse respo
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequest`
+`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `overpayment_items` | `overpayment_items` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequestOverpaymentItem |  |  |
-| `period` | `period` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequestPeriod |  |  |
+| `overpayment_items` | `overpayment_items` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequestOverpaymentItem |  |  |
+| `period` | `period` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalRequestPeriod |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalResponse`
 
 ### 错误响应
 
@@ -1105,7 +1105,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequest request = com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequest request = io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequest.builder()
         .filter(Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequestFilter.builder().build())
         .limit(123L)
         .offset(123L)
@@ -1113,7 +1113,7 @@ com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRe
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoResponse response = client.betaMethodApi().analyticsLocalSaleClustersItemsInfo(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoResponse response = client.betaMethodApi().analyticsLocalSaleClustersItemsInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1123,19 +1123,19 @@ com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRe
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequest`
+`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequestFilter | 是 |  |
 | `limit` | `limit` | Long | 是 | 应对货物数量. |
 | `offset` | `offset` | Long |  | 如果答案中错过的元素数量,例如,如果 `offset = 10`,答案将从第11个发现的元素开始. |
-| `sort_by` | `sort_by` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequestSortByEnum |  |  |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequestSortDirEnum |  |  |
+| `sort_by` | `sort_by` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequestSortByEnum |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoRequestSortDirEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoResponse`
 
 ### 错误响应
 
@@ -1167,7 +1167,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequest request = com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequest request = io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequest.builder()
         .filter(Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequestFilter.builder().build())
         .limit(123L)
         .offset(123L)
@@ -1175,7 +1175,7 @@ com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRe
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoResponse response = client.betaMethodApi().analyticsLocalSaleItemsClustersInfo(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoResponse response = client.betaMethodApi().analyticsLocalSaleItemsClustersInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1185,19 +1185,19 @@ com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRe
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequest`
+`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filter` | `filter` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequestFilter | 是 |  |
+| `filter` | `filter` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequestFilter | 是 |  |
 | `limit` | `limit` | Long | 是 | 应对货物数量. |
 | `offset` | `offset` | Long |  | 如果答案中错过的元素数量,例如,如果 `offset = 10`,答案将从第11个发现的元素开始. |
-| `sort_by` | `sort_by` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequestSortByEnum |  |  |
-| `sort_dir` | `sort_dir` | com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequestSortDirEnum |  |  |
+| `sort_by` | `sort_by` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequestSortByEnum |  |  |
+| `sort_dir` | `sort_dir` | io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoRequestSortDirEnum |  |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoResponse`
 
 ### 错误响应
 
@@ -1229,14 +1229,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListRequest request = com.syt.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListRequest request = io.github.syttz.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListRequest.builder()
         .filters(V1WarehouseRfbsReturnPointListRequestFilters.builder().build())
         .last_id(123L)
         .limit(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListResponse response = client.betaMethodApi().warehouseRfbsReturnPointList(request);
+io.github.syttz.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListResponse response = client.betaMethodApi().warehouseRfbsReturnPointList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1246,17 +1246,17 @@ com.syt.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListRequest`
+`io.github.syttz.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
-| `filters` | `filters` | com.syt.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListRequestFilters | 是 |  |
+| `filters` | `filters` | io.github.syttz.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListRequestFilters | 是 |  |
 | `last_id` | `last_id` | Long |  | 页面上最后一个值的标识符. |
 | `limit` | `limit` | Integer | 是 | 答案中的数值. |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListResponse`
 
 ### 错误响应
 
@@ -1288,7 +1288,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-com.syt.ozon4j.model.betamethod.Supplyorderv1SupplyOrderShipmentPlanComplianceGetResponse response = client.betaMethodApi().supplyOrderShipmentPlanComplianceGet();
+io.github.syttz.ozon4j.model.betamethod.Supplyorderv1SupplyOrderShipmentPlanComplianceGetResponse response = client.betaMethodApi().supplyOrderShipmentPlanComplianceGet();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1298,7 +1298,7 @@ com.syt.ozon4j.model.betamethod.Supplyorderv1SupplyOrderShipmentPlanComplianceGe
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Supplyorderv1SupplyOrderShipmentPlanComplianceGetResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Supplyorderv1SupplyOrderShipmentPlanComplianceGetResponse`
 
 ### 错误响应
 
@@ -1330,12 +1330,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeRequest request = com.syt.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeRequest request = io.github.syttz.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeRequest.builder()
         .barcode(123L)
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeResponse response = client.betaMethodApi().boxGetByBarcode(request);
+io.github.syttz.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeResponse response = client.betaMethodApi().boxGetByBarcode(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1345,7 +1345,7 @@ com.syt.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeResponse response = clien
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeRequest`
+`io.github.syttz.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1353,7 +1353,7 @@ com.syt.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeResponse response = clien
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeResponse`
 
 ### 错误响应
 
@@ -1381,12 +1381,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Productv1ProductMismatchesListRequest request = com.syt.ozon4j.model.betamethod.Productv1ProductMismatchesListRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Productv1ProductMismatchesListRequest request = io.github.syttz.ozon4j.model.betamethod.Productv1ProductMismatchesListRequest.builder()
         .skus(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Productv1ProductMismatchesListResponse response = client.betaMethodApi().productMismatchesList(request);
+io.github.syttz.ozon4j.model.betamethod.Productv1ProductMismatchesListResponse response = client.betaMethodApi().productMismatchesList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1396,7 +1396,7 @@ com.syt.ozon4j.model.betamethod.Productv1ProductMismatchesListResponse response 
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Productv1ProductMismatchesListRequest`
+`io.github.syttz.ozon4j.model.betamethod.Productv1ProductMismatchesListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1404,7 +1404,7 @@ com.syt.ozon4j.model.betamethod.Productv1ProductMismatchesListResponse response 
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Productv1ProductMismatchesListResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Productv1ProductMismatchesListResponse`
 
 ### 错误响应
 
@@ -1436,13 +1436,13 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListRequest request = com.syt.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListRequest request = io.github.syttz.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListRequest.builder()
         .from("示例值")
         .to("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListResponse response = client.betaMethodApi().reportFinanceRealizationList(request);
+io.github.syttz.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListResponse response = client.betaMethodApi().reportFinanceRealizationList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1452,7 +1452,7 @@ com.syt.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListResponse res
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListRequest`
+`io.github.syttz.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1461,7 +1461,7 @@ com.syt.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListResponse res
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListResponse`
 
 ### 错误响应
 
@@ -1493,12 +1493,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportRequest request = com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportRequest request = io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportRequest.builder()
         .number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportResponse response = client.betaMethodApi().createFinanceRealizationNumberReport(request);
+io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportResponse response = client.betaMethodApi().createFinanceRealizationNumberReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1508,7 +1508,7 @@ com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportResp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportRequest`
+`io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1516,7 +1516,7 @@ com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportResp
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportResponse`
 
 ### 错误响应
 
@@ -1548,12 +1548,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportRequest request = com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportRequest.builder()
+io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportRequest request = io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportRequest.builder()
         .number("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportResponse response = client.betaMethodApi().createFinanceRealizationNumberPostingReport(request);
+io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportResponse response = client.betaMethodApi().createFinanceRealizationNumberPostingReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1563,7 +1563,7 @@ com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingRep
 
 ### 请求参数
 
-`com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportRequest`
+`io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -1571,7 +1571,7 @@ com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingRep
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportResponse`
+返回类型：`io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportResponse`
 
 ### 错误响应
 

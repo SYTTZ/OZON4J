@@ -31,12 +31,12 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.receipt.V1GetReceiptRequest request = com.syt.ozon4j.model.receipt.V1GetReceiptRequest.builder()
+io.github.syttz.ozon4j.model.receipt.V1GetReceiptRequest request = io.github.syttz.ozon4j.model.receipt.V1GetReceiptRequest.builder()
         .receipt_id("示例值")
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.receipt.V1GetReceiptResponse response = client.receiptApi().getReceipt(request);
+io.github.syttz.ozon4j.model.receipt.V1GetReceiptResponse response = client.receiptApi().getReceipt(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -46,7 +46,7 @@ com.syt.ozon4j.model.receipt.V1GetReceiptResponse response = client.receiptApi()
 
 ### 请求参数
 
-`com.syt.ozon4j.model.receipt.V1GetReceiptRequest`
+`io.github.syttz.ozon4j.model.receipt.V1GetReceiptRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -54,7 +54,7 @@ com.syt.ozon4j.model.receipt.V1GetReceiptResponse response = client.receiptApi()
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.receipt.V1GetReceiptResponse`
+返回类型：`io.github.syttz.ozon4j.model.receipt.V1GetReceiptResponse`
 
 ### 错误响应
 
@@ -82,14 +82,14 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.receipt.V1ReceiptsSellerListRequest request = com.syt.ozon4j.model.receipt.V1ReceiptsSellerListRequest.builder()
+io.github.syttz.ozon4j.model.receipt.V1ReceiptsSellerListRequest request = io.github.syttz.ozon4j.model.receipt.V1ReceiptsSellerListRequest.builder()
         .page(123L)
         .page_size(123L)
         .posting_numbers(List.of())
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.receipt.V1ReceiptsSellerListResponse response = client.receiptApi().receiptsSellerList(request);
+io.github.syttz.ozon4j.model.receipt.V1ReceiptsSellerListResponse response = client.receiptApi().receiptsSellerList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -99,7 +99,7 @@ com.syt.ozon4j.model.receipt.V1ReceiptsSellerListResponse response = client.rece
 
 ### 请求参数
 
-`com.syt.ozon4j.model.receipt.V1ReceiptsSellerListRequest`
+`io.github.syttz.ozon4j.model.receipt.V1ReceiptsSellerListRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -109,7 +109,7 @@ com.syt.ozon4j.model.receipt.V1ReceiptsSellerListResponse response = client.rece
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.receipt.V1ReceiptsSellerListResponse`
+返回类型：`io.github.syttz.ozon4j.model.receipt.V1ReceiptsSellerListResponse`
 
 ### 错误响应
 
@@ -137,7 +137,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 构造请求
-com.syt.ozon4j.model.receipt.V1UploadReceiptRequest request = com.syt.ozon4j.model.receipt.V1UploadReceiptRequest.builder()
+io.github.syttz.ozon4j.model.receipt.V1UploadReceiptRequest request = io.github.syttz.ozon4j.model.receipt.V1UploadReceiptRequest.builder()
         .content("示例值")
         .operation_type("示例值")
         .parent_receipt_id("示例值")
@@ -145,7 +145,7 @@ com.syt.ozon4j.model.receipt.V1UploadReceiptRequest request = com.syt.ozon4j.mod
         .build();
 
 // 3) 调用
-com.syt.ozon4j.model.receipt.V1UploadReceiptResponse response = client.receiptApi().uploadReceipt(request);
+io.github.syttz.ozon4j.model.receipt.V1UploadReceiptResponse response = client.receiptApi().uploadReceipt(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -155,7 +155,7 @@ com.syt.ozon4j.model.receipt.V1UploadReceiptResponse response = client.receiptAp
 
 ### 请求参数
 
-`com.syt.ozon4j.model.receipt.V1UploadReceiptRequest`
+`io.github.syttz.ozon4j.model.receipt.V1UploadReceiptRequest`
 
 | 字段 | JSON 名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | :---: | --- |
@@ -164,11 +164,11 @@ com.syt.ozon4j.model.receipt.V1UploadReceiptResponse response = client.receiptAp
 | `parent_receipt_id` | `parent_receipt_id` | String |  | 给我一个代币的标识符,给我一个代币的标识符, |
 | `posting_numbers` | `posting_numbers` | List<String> | 是 | 发货号码. |
 | `receipt_number` | `receipt_number` | String | 是 | 这是一个支票号码. |
-| `type` | `type` | com.syt.ozon4j.model.receipt.V1UploadReceiptRequestTypeEnum | 是 |  |
+| `type` | `type` | io.github.syttz.ozon4j.model.receipt.V1UploadReceiptRequestTypeEnum | 是 |  |
 
 ### 响应
 
-返回类型：`com.syt.ozon4j.model.receipt.V1UploadReceiptResponse`
+返回类型：`io.github.syttz.ozon4j.model.receipt.V1UploadReceiptResponse`
 
 ### 错误响应
 
