@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 public class ItemPricev5 {
 
     /**
-     * 如果产品自动使用股票已 включена，则为 {@code true}
+     * 如果产品自动使用股票已启用，则为 {@code true}
      */
     @JsonProperty("auto_action_enabled")
     private Boolean autoActionEnabled;

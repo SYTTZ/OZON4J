@@ -39,9 +39,13 @@ public final class TranslationService implements AutoCloseable {
     private final ObjectMapper mapper = SwaggerTranslator.relaxedMapper();
 
     public TranslationService(Path script, String engine, Map<String, String> opts) throws IOException {
+        // 显式用系统 python3：torch 是针对 /usr/bin/python3 (3.9) 安装的，
+        // 若 PATH 里存在其他版本（如 homebrew 的 3.15）会导致 "Failed to load PyTorch C extensions"
+        String python = opts.getOrDefault("python",
+                java.nio.file.Files.isExecutable(Path.of("/usr/bin/python3"))
+                        ? "/usr/bin/python3" : "python3");
         List<String> command = new ArrayList<>(List.of(
-                opts.getOrDefault("python", "python3"), script.toString(),
-                "--engine", engine, "--server"));
+                python, script.toString(), "--engine", engine, "--server"));
         if (opts.containsKey("model")) {
             command.add("--model");
             command.add(opts.get("model"));

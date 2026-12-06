@@ -39,7 +39,7 @@ public class ProductImportProductsPricesRequestPrice {
     private String currencyCode;
 
     /**
-     * 商品的公告价值. [详细介绍出售商知识库的公告价值]https://seller-edu.ozon.ru/libra/ceny-i-akcii/rabota-s-cenami/price-control#объявленная-стоимость)
+     * [详细介绍出售商知识库的商品价格]https://seller-edu.ozon.ru/libra/ceny-i-akcii/rabota-s-cenami/price-control#объявленная-стоимость)
      */
     @JsonProperty("declared_price")
     private String declaredPrice;

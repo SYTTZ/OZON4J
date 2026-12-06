@@ -67,7 +67,7 @@ public class V3FbsPostingAnalyticsData {
     private Boolean isPremium;
 
     /**
-     * 付款方式: - {@code картой онлайн}, - {@code карта Ozon Банка}, - {@code автосписание с карты Ozon Банка при выдаче}, - {@code сохранённой картой при получении}, - {@code Система Быстрых Платежей}, - {@code Ozon Рассрочка}, - {@code оплата на расчётный счёт}, - {@code SberPay}, - {@code предоплата на стороне внешнего продавца}.
+     * 付款方式: - {@code 卡在线}, - {@code 卡 Ozon 银行}, - {@code  签发时自动签订 Ozon 银行卡, - } 获得时保存的卡, - {@code  }快速支付系统{@code , - }Ozon 发行 {@code , - } 取消账户{@code , - }SberPay{@code , - }外卖家的预付 `.
      */
     @JsonProperty("payment_type_group_name")
     private String paymentTypeGroupName;

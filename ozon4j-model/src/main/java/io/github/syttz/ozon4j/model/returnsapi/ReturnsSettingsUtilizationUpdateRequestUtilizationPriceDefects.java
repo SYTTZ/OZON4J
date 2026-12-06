@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 public class ReturnsSettingsUtilizationUpdateRequestUtilizationPriceDefects {
 
     /**
-     * 如果缺陷的商品的自动利用已 включена，则为 {@code true}
+     * 如果缺陷的商品的自动利用已启用，则为 {@code true}
      */
     @JsonProperty("enabled")
     private Boolean enabled;

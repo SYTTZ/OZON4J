@@ -38,7 +38,7 @@ public class V2DraftTimeslotInfoRequest {
     private Long draftId;
 
     /**
-     * 供应类型: - {@code CROSSDOCK} 跨道кинг; - {@code DIRECT} 直线; - {@code MULTI_CLUSTER} 多个集群.
+     * 供应类型: - {@code CROSSDOCK} 跨道; - {@code DIRECT} 直; - {@code MULTI_CLUSTER} 多个集群.
      */
     @JsonProperty("supply_type")
     private V2DraftTimeslotInfoRequestSupplytype supplyType;

@@ -28,7 +28,7 @@ public class V1OrderCancelStatusResponse {
     private List<String> postingNumber;
 
     /**
-     * 取消订单的状态: - {@code Подтверждена}, - {@code На подтверждении}, - {@code Отклонена}, - {@code Ожидает обработки}.
+     * 取消订单的状态: - {@code  已确认, - } 在确认上, - {@code  已被关闭, - } 待处理.
      */
     @JsonProperty("state")
     private String state;

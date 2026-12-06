@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * 交付类型: - {@code CREATE_TYPE_CROSSDOCK} 跨道кинг, - {@code CREATE_TYPE_DIRECT} 直线.
+ * 交付类型: - {@code CREATE_TYPE_CROSSDOCK} 跨道, - {@code CREATE_TYPE_DIRECT} 直.
  */
 public enum V1CreateType {
 

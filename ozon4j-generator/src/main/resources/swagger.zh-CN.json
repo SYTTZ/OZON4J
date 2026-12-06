@@ -27308,7 +27308,7 @@
     },
     "/v1/product/mismatches/list" : {
       "post" : {
-        "description" : "方法返回商品特性不一致的信息.<br>[详细关于不一致的信息在卖家知识库]https://seller-edu.ozon.ru/libra/work-with-goods/zagruzka-tovarov/creating-goods/oshibki-pri-rabote-s-kartochkami#несоответствия-между-полями-карточки) 您可以在 [评论]https://dev.ozon.ru/community/2232-Novyi-metod-polucheniia-nesootvetstvii-po-tovaram/)的开发者社区留下方法的反.",
+        "description" : "方法返回有关产品特性不一致的信息.<br>[详细关于不一致的信息在卖家知识库]https://seller-edu.ozon.ru/libra/work-with-goods/zagruzka-tovarov/creating-goods/oshibki-pri-rabote-s-kartochkami#несоответствия-между-полями-карточки)",
         "tags" : [ "BetaMethod" ],
         "summary" : "获取商品的特征不符合",
         "operationId" : "ProductMismatchesList",
@@ -36470,7 +36470,7 @@
           },
           "currency" : {
             "type" : "string",
-            "description" : "货币: - `RUB` 俄罗斯卢布; - `EUR` 欧元; - `USD` 美元; - `CNY` 元; - `BYN` 白俄罗斯卢布; - `KZT`  тенге; - `KGS` 吉尔吉斯."
+            "description" : "货币: - `RUB` 俄罗斯卢布; - `EUR` 欧元; - `USD` 美元; - `CNY` 元; - `BYN` 白俄罗斯卢布; - `KZT`  坚戈; - `KGS` 吉尔吉斯."
           },
           "inn" : {
             "type" : "string",
@@ -38050,7 +38050,7 @@
         }
       },
       "ProductDeclaredPriceMoney" : {
-        "description" : "商品的公告价值. [详细介绍出售商知识库的公告价值]https://seller-edu.ozon.ru/libra/ceny-i-akcii/rabota-s-cenami/price-control#объявленная-стоимость)",
+        "description" : "[详细介绍出售商知识库的商品价格]https://seller-edu.ozon.ru/libra/ceny-i-akcii/rabota-s-cenami/price-control#объявленная-стоимость)",
         "type" : "object",
         "properties" : {
           "amount" : {
@@ -40339,7 +40339,7 @@
           },
           "declared_price" : {
             "type" : "string",
-            "description" : "商品的公告价值. [详细介绍出售商知识库的公告价值]https://seller-edu.ozon.ru/libra/ceny-i-akcii/rabota-s-cenami/price-control#объявленная-стоимость)"
+            "description" : "[详细介绍出售商知识库的商品价格]https://seller-edu.ozon.ru/libra/ceny-i-akcii/rabota-s-cenami/price-control#объявленная-стоимость)"
           },
           "manage_elastic_boosting_through_price" : {
             "type" : "boolean",
@@ -40521,7 +40521,7 @@
       "product.v5.Filter.PriceIndexCountry.Enum" : {
         "type" : "string",
         "default" : "RU",
-        "description" : "价格指数货币过器: - `RU` 卢布; - `KZ`  тенге.",
+        "description" : "价格指数货币过器: - `RU` 卢布; - `KZ`  坚戈.",
         "enum" : [ "RU", "KZ" ]
       },
       "productv5GetProductListRequestFilterFilterVisibility" : {
@@ -40715,7 +40715,7 @@
         "properties" : {
           "auto_action_enabled" : {
             "type" : "boolean",
-            "description" : "如果产品自动使用股票已 включена，则为 `true`"
+            "description" : "如果产品自动使用股票已启用，则为 `true`"
           },
           "auto_add_to_ozon_actions_list_enabled" : {
             "type" : "boolean",
@@ -46168,7 +46168,7 @@
       "WarehouseOZONListResponseWarehouseWarehouseTypeEnum" : {
         "type" : "string",
         "default" : "UNSPECIFIED",
-        "description" : "库类型: - `UNSPECIFIED` 未显示; - `FULL_FILLMENT`   完整片; - `FULL_FILLMENT_RETURNS`  返回库; - `FULL_FILLMENT_DEFECT`  结婚库; - `EXPRESS_DARK_STORE`  鲜货库; - `CROSS_DOCK`  跨道库; - `SORTING_CENTER`  分类中心; - `PHARMACY`  药房库; - `DISTRIBUTION_CENTER`  分类中心; - `ORDERS_RECEIVING_POINT`  订单接收点; - `OUTSOURCE_FF`   ау特сорс-库; - `B2B`  B2B-库; 现在,我们要做什么?",
+        "description" : "库类型: - `UNSPECIFIED` 未显示; - `FULL_FILLMENT`   完整片; - `FULL_FILLMENT_RETURNS`  返回库; - `FULL_FILLMENT_DEFECT`  结婚库; - `EXPRESS_DARK_STORE`  鲜货库; - `CROSS_DOCK`  跨道库; - `SORTING_CENTER`  分类中心; - `PHARMACY`  药房库; - `DISTRIBUTION_CENTER`  分类中心; - `ORDERS_RECEIVING_POINT`  订单接收点; - `OUTSOURCE_FF`   外包库; - `B2B`  B2B-库; 现在,我们要做什么?",
         "enum" : [ "UNSPECIFIED", "FULL_FILLMENT", "FULL_FILLMENT_RETURNS", "FULL_FILLMENT_DEFECT", "EXPRESS_DARK_STORE", "CROSS_DOCK", "SORTING_CENTER", "PHARMACY", "DISTRIBUTION_CENTER", "ORDERS_RECEIVING_POINT", "OUTSOURCE_FF", "B2B", "EXTERNAL_FF" ]
       },
       "v1WarehouseOZONListResponseWarehouse" : {
@@ -46471,7 +46471,7 @@
           },
           "payment_type_group_name" : {
             "type" : "string",
-            "description" : "付款方式: - `картой онлайн`, - `карта Ozon Банка`, - `автосписание с карты Ozon Банка при выдаче`, - `сохранённой картой при получении`, - `Система Быстрых Платежей`, - `Ozon Рассрочка`, - `оплата на расчётный счёт`, - `SberPay`, - `предоплата на стороне внешнего продавца`."
+            "description" : "付款方式: - `卡在线`, - `卡 Ozon 银行`, - ` 签发时自动签订 Ozon 银行卡, - ` 获得时保存的卡, - ` `快速支付系统`, - `Ozon 发行 `, - ` 取消账户`, - `SberPay`, - `外卖家的预付 `."
           },
           "warehouse_id" : {
             "format" : "int64",
@@ -46859,7 +46859,7 @@
           },
           "payment_type_group_name" : {
             "type" : "string",
-            "description" : "付款方式: - `картой онлайн`; - `карта Ozon Банка`; - `автосписание с карты Ozon Банка при выдаче`; - `сохранённой картой при получении`; - `Система Быстрых Платежей`; - `Ozon Рассрочка`; - `оплата на расчётный счёт`; - `SberPay`; - `предоплата на стороне внешнего продавца`."
+            "description" : "付款方式: - ` 网上 `; - ` ` 银行Ozon 卡`; - ` 发行时自动注册 Ozon 银行卡`; - ` 收到时保存的卡`; - ` 快速支付系统`; - ` Ozon 发行 `; - ` 支付账户`; - `SberPay`; - ` 外卖家的前付`."
           },
           "warehouse_id" : {
             "type" : "integer",
@@ -46882,7 +46882,7 @@
           },
           "cancellation_initiator" : {
             "type" : "string",
-            "description" : "取消的倡议者: - `Продавец`, - `Клиент`, - `Покупатель`, - `Ozon`, - `Система`, - `Служба доставки`."
+            "description" : "取消的发起人: - ` 卖家`, - ` 客户`, - ` 买家`, - `Ozon`, - ` 系统`, - ` 送货服务`."
           },
           "cancellation_type" : {
             "type" : "string",
@@ -48983,7 +48983,7 @@
       "v1CreateType" : {
         "type" : "string",
         "enum" : [ "CREATE_TYPE_CROSSDOCK", "CREATE_TYPE_DIRECT" ],
-        "description" : "交付类型: - `CREATE_TYPE_CROSSDOCK` 跨道кинг, - `CREATE_TYPE_DIRECT` 直线."
+        "description" : "交付类型: - `CREATE_TYPE_CROSSDOCK` 跨道, - `CREATE_TYPE_DIRECT` 直."
       },
       "v1DraftGetWarehouseFboListRequest" : {
         "type" : "object",
@@ -48994,7 +48994,7 @@
             "items" : {
               "$ref" : "#/components/schemas/v1CreateType"
             },
-            "description" : "交付类型: - `CREATE_TYPE_CROSSDOCK` 跨道кинг, - `CREATE_TYPE_DIRECT` 直线."
+            "description" : "交付类型: - `CREATE_TYPE_CROSSDOCK` 跨道, - `CREATE_TYPE_DIRECT` 直."
           },
           "search" : {
             "type" : "string",
@@ -49105,7 +49105,7 @@
       },
       "v1DraftCrossdockCreateRequestDeliveryInfoDropOffWarehouseWarehouseTypeEnum" : {
         "type" : "string",
-        "description" : "储藏,订单交付点或分类中心的类型: - `DELIVERY_POINT` 订单交付点; - `SORTING_CENTER` 分类中心; - `CROSS_DOCK` 跨道кинг; - `ORDERS_RECEIVING_POINT` 专业接收点; - `FULL_FILLMENT`  富尔菲尔门.",
+        "description" : "储藏,订单交付点或分类中心的类型: - `DELIVERY_POINT` 订单交付点; - `SORTING_CENTER` 分类中心; - `CROSS_DOCK` 跨转运; - `ORDERS_RECEIVING_POINT` 专业接收点; - `FULL_FILLMENT`  富尔菲尔门.",
         "default" : "DELIVERY_POINT",
         "enum" : [ "DELIVERY_POINT", "SORTING_CENTER", "CROSS_DOCK", "ORDERS_RECEIVING_POINT", "FULL_FILLMENT" ]
       },
@@ -49538,7 +49538,7 @@
             "format" : "int64"
           },
           "supply_type" : {
-            "description" : "供应类型: - `CROSSDOCK` 跨道кинг; - `DIRECT` 直线; - `MULTI_CLUSTER` 多个集群.",
+            "description" : "供应类型: - `CROSSDOCK` 跨道; - `DIRECT` 直; - `MULTI_CLUSTER` 多个集群.",
             "type" : "string",
             "enum" : [ "CROSSDOCK", "DIRECT", "MULTI_CLUSTER" ]
           },
@@ -49688,7 +49688,7 @@
             "format" : "int64"
           },
           "supply_type" : {
-            "description" : "供应类型: - `CROSSDOCK` 跨道кинг; - `DIRECT` 直线; - `MULTI_CLUSTER` 多个集群.",
+            "description" : "供应类型: - `CROSSDOCK` 跨道; - `DIRECT` 直; - `MULTI_CLUSTER` 多个集群.",
             "type" : "string",
             "enum" : [ "CROSSDOCK", "DIRECT", "MULTI_CLUSTER" ]
           },
@@ -51681,7 +51681,7 @@
             "$ref" : "#/components/schemas/v2DraftSupplyCreateRequestTimeslot"
           },
           "supply_type" : {
-            "description" : "供应类型: - `CROSSDOCK` 跨道кинг; - `DIRECT` 直线; - `MULTI_CLUSTER` 多个集群.",
+            "description" : "供应类型: - `CROSSDOCK` 跨道; - `DIRECT` 直; - `MULTI_CLUSTER` 多个集群.",
             "type" : "string",
             "enum" : [ "CROSSDOCK", "DIRECT", "MULTI_CLUSTER" ]
           }
@@ -55874,7 +55874,7 @@
           },
           "payment_type_group_name" : {
             "type" : "string",
-            "description" : "付款方式: - `картой онлайн`, - `карта Ozon Банка`, - `автосписание с карты Ozon Банка при выдаче`, - `сохранённой картой при получении`, - `Система Быстрых Платежей`, - `Ozon Рассрочка`, - `оплата на расчётный счёт`, - `SberPay`, - `предоплата на стороне внешнего продавца`."
+            "description" : "付款方式: - `卡在线`, - `卡 Ozon 银行`, - ` 签发时自动签订 Ozon 银行卡, - ` 获得时保存的卡, - ` `快速支付系统`, - `Ozon 发行 `, - ` 取消账户`, - `SberPay`, - `外卖家的预付 `."
           },
           "region" : {
             "type" : "string",
@@ -55945,7 +55945,7 @@
           },
           "cancellation_initiator" : {
             "type" : "string",
-            "description" : "取消的倡议者: - `Продавец`, - `Клиент`或 `покупатель`, - `Ozon`, - `Система`, - `Служба доставки`."
+            "description" : "取消的发起人: - ` 卖家`, - ` 客户`或 ` 买家`, - `Ozon`, - ` 系统`, - ` 送货服务`."
           },
           "cancellation_type" : {
             "type" : "string",
@@ -56386,7 +56386,7 @@
             "items" : {
               "type" : "string"
             },
-            "description" : "关于发送的可用行动和信息: - `arbitration` 打开争议; - `awaiting_delivery` 转换为状态 等着发货; - `can_create_chat` 开始与买方聊天; - `cancel` 取消发货; - `click_track_number` 通过特雷克号查看个人办公室的状态变化的历史; - `customer_phone_available` 买方的电话; - `has_weight_products` 发货中重量商品; - `hide_region_and_city` 隐藏买方的地区和城市在报表中; - `invoice_get` 从账单-фактура中获取信息; - `invoice_send` 创建账单-фактура; - `invoice_update` 编辑账单-фактура; - `label_download_big` 下载大标签; - `label_download_small` 下载小标签; - `label_download` 下载这个标签; - `non_int_delivered` 转换到状态   条例已交付; - `non_int_delivering` 转换为  交付; - `non_int_last_mile` 转换为  路上快递; - `product_cancel` 取消部分货物在发货; - `set_cutoff` 需要指定出货日期,使用 [/v1/posting/cutoff/set]方法; - `ship_async_in_process` 发送收集; - `ship_async_retry` 收集发送后再次组装错误; - `ship_async` 收集发送; - `ship_with_additional_info` 需要填写额外信息; - `ship` 收集发送; - `update_cis` 更改额外信息."
+            "description" : "关于发送的可用行动和信息: - `arbitration` 打开争议; - `awaiting_delivery` 转换为状态 等着发货; - `can_create_chat` 开始与买方聊天; - `cancel` 取消发货; - `click_track_number` 通过特雷克号查看个人办公室的状态变化的历史; - `customer_phone_available` 买方的电话; - `has_weight_products` 发货中重量商品; - `hide_region_and_city` 隐藏买方的地区和城市在报表中; - `invoice_get` 从发票中获取信息; - `invoice_send` 创建发票; - `invoice_update` 编辑发票; - `label_download_big` 下载大标签; - `label_download_small` 下载小标签; - `label_download` 下载这个标签; - `non_int_delivered` 转换到状态   条例已交付; - `non_int_delivering` 转换为  交付; - `non_int_last_mile` 转换为  路上快递; - `product_cancel` 取消部分货物在发货; - `set_cutoff` 需要指定出货日期,使用 [/v1/posting/cutoff/set]方法; - `ship_async_in_process` 发送收集; - `ship_async_retry` 收集发送后再次组装错误; - `ship_async` 收集发送; - `ship_with_additional_info` 需要填写额外信息; - `ship` 收集发送; - `update_cis` 更改额外信息."
           },
           "barcodes" : {
             "$ref" : "#/components/schemas/v3Barcodes"
@@ -56761,7 +56761,7 @@
           },
           "payment_type_group_name" : {
             "type" : "string",
-            "description" : "付款方式: - `картой онлайн`; - `карта Ozon Банка`; - `автосписание с карты Ozon Банка при выдаче`; - `сохранённой картой при получении`; - `Система Быстрых Платежей`; - `Ozon Рассрочка`; - `оплата на расчётный счёт`; - `SberPay`; - `предоплата на стороне внешнего продавца`."
+            "description" : "付款方式: - ` 网上 `; - ` ` 银行Ozon 卡`; - ` 发行时自动注册 Ozon 银行卡`; - ` 收到时保存的卡`; - ` 快速支付系统`; - ` Ozon 发行 `; - ` 支付账户`; - `SberPay`; - ` 外卖家的前付`."
           },
           "region" : {
             "type" : "string",
@@ -56820,7 +56820,7 @@
           },
           "cancellation_initiator" : {
             "type" : "string",
-            "description" : "取消的倡议者: - `Продавец`, - `Клиент`, - `Покупатель`, - `Ozon`, - `Система`, - `Служба доставки`."
+            "description" : "取消的发起人: - ` 卖家`, - ` 客户`, - ` 买家`, - `Ozon`, - ` 系统`, - ` 送货服务`."
           },
           "cancellation_type" : {
             "type" : "string",
@@ -57359,7 +57359,7 @@
           },
           "available_actions" : {
             "type" : "array",
-            "description" : "关于发送的可用行动和信息: - `arbitration` 打开争议; - `awaiting_delivery` 转换为状态 等着发货; - `can_create_chat` 开始与买方聊天; - `cancel` 取消发货; - `click_track_number` 通过特雷克号查看个人办公室的状态变化的历史; - `customer_phone_available` 买方的电话; - `has_weight_products` 发货中重量商品; - `hide_region_and_city` 隐藏买方的地区和城市在报表中; - `invoice_get` 从账单-фактура中获取信息; - `invoice_send` 创建账单-фактура; - `invoice_update` 编辑账单-фактура; - `label_download_big` 下载大标签; - `label_download_small` 下载小标签; - `label_download` 下载这个标签; - `non_int_delivered` 转换到状态   条例已交付; - `non_int_delivering` 转换为  交付; - `non_int_last_mile` 转换为  路上快递; - `product_cancel` 取消部分货物在发货; - `set_cutoff` 使用 [/v1/posting/cutoff/set]方式指定发货日期,不迟于 `shipment_date`参数中的日期; - `set_timeslot` 更改向买方的发货时间; - `set_track_number` 指定或更改行驶号码; - `ship_async_in_process` 发货收集; - `ship_async_retry` 收集发货后再次组装; - `ship_async` 收集发货; - `ship_with_additional_info` 填写附加信息方法 [/v6/fbs/posting/product/exemplar/set](https://docs.ozon.ru/api/seller/#operation/PostingAPI_FbsPostingProductExemplarSetV6); - `ship` 收集发货; - `update_cis` 更改附加信息; - `edit_seal_number` 更改发货的货物号; -,请给出货物封印号码.",
+            "description" : "关于发送的可用行动和信息: - `arbitration` 打开争议; - `awaiting_delivery` 转换为状态 等着发货; - `can_create_chat` 开始与买方聊天; - `cancel` 取消发货; - `click_track_number` 通过特雷克号查看个人办公室的状态变化的历史; - `customer_phone_available` 买方的电话; - `has_weight_products` 发货中重量商品; - `hide_region_and_city` 隐藏买方的地区和城市在报表中; - `invoice_get` 从发票中获取信息; - `invoice_send` 创建发票; - `invoice_update` 编辑发票; - `label_download_big` 下载大标签; - `label_download_small` 下载小标签; - `label_download` 下载这个标签; - `non_int_delivered` 转换到状态   条例已交付; - `non_int_delivering` 转换为  交付; - `non_int_last_mile` 转换为  路上快递; - `product_cancel` 取消部分货物在发货; - `set_cutoff` 使用 [/v1/posting/cutoff/set]方式指定发货日期,不迟于 `shipment_date`参数中的日期; - `set_timeslot` 更改向买方的发货时间; - `set_track_number` 指定或更改行驶号码; - `ship_async_in_process` 发货收集; - `ship_async_retry` 收集发货后再次组装; - `ship_async` 收集发货; - `ship_with_additional_info` 填写附加信息方法 [/v6/fbs/posting/product/exemplar/set](https://docs.ozon.ru/api/seller/#operation/PostingAPI_FbsPostingProductExemplarSetV6); - `ship` 收集发货; - `update_cis` 更改附加信息; - `edit_seal_number` 更改发货的货物号; -,请给出货物封印号码.",
             "items" : {
               "type" : "string"
             }
@@ -57908,7 +57908,7 @@
           },
           "payment_type_group_name" : {
             "type" : "string",
-            "description" : "付款方式: - `картой онлайн`; - `карта Ozon Банка`; - `автосписание с карты Ozon Банка при выдаче`; - `сохранённой картой при получении`; - `Система Быстрых Платежей`; - `Ozon Рассрочка`; - `оплата на расчётный счёт`; - `SberPay`; - `предоплата на стороне внешнего продавца`."
+            "description" : "付款方式: - ` 网上 `; - ` ` 银行Ozon 卡`; - ` 发行时自动注册 Ozon 银行卡`; - ` 收到时保存的卡`; - ` 快速支付系统`; - ` Ozon 发行 `; - ` 支付账户`; - `SberPay`; - ` 外卖家的前付`."
           },
           "region" : {
             "type" : "string",
@@ -57967,7 +57967,7 @@
           },
           "cancellation_initiator" : {
             "type" : "string",
-            "description" : "取消的倡议者: - `Продавец`, - `Клиент`, - `Покупатель`, - `Ozon`, - `Система`, - `Служба доставки`."
+            "description" : "取消的发起人: - ` 卖家`, - ` 客户`, - ` 买家`, - `Ozon`, - ` 系统`, - ` 送货服务`."
           },
           "cancellation_type" : {
             "type" : "string",
@@ -58423,7 +58423,7 @@
           },
           "available_actions" : {
             "type" : "array",
-            "description" : "关于发送的可用行动和信息: - `arbitration` 打开争议; - `awaiting_delivery` 转换为状态 等着发货; - `can_create_chat` 开始与买方聊天; - `cancel` 取消发货; - `click_track_number` 通过特雷克号查看个人办公室的状态变化的历史; - `customer_phone_available` 买方的电话; - `has_weight_products` 发货中重量商品; - `hide_region_and_city` 隐藏买方的地区和城市在报表中; - `invoice_get` 从账单-фактура中获取信息; - `invoice_send` 创建账单-фактура; - `invoice_update` 编辑账单-фактура; - `label_download_big` 下载大标签; - `label_download_small` 下载小标签; - `label_download` 下载这个标签; - `non_int_delivered` 转换到状态   条例已交付; - `non_int_delivering` 转换为  交付; - `non_int_last_mile` 转换为  路上快递; - `product_cancel` 取消部分货物在发货; - `set_cutoff` 使用 [/v1/posting/cutoff/set]方式指定发货日期,不迟于 `shipment_date`参数中的日期; - `set_timeslot` 更改向买方的发货时间; - `set_track_number` 指定或更改行驶号码; - `ship_async_in_process` 发货收集; - `ship_async_retry` 收集发货后再次组装; - `ship_async` 收集发货; - `ship_with_additional_info` 填写附加信息方法 [/v6/fbs/posting/product/exemplar/set](https://docs.ozon.ru/api/seller/#operation/PostingAPI_FbsPostingProductExemplarSetV6); - `ship` 收集发货; - `update_cis` 更改附加信息; - `edit_seal_number` 更改发货的货物号; -,请给出货物封印号码.",
+            "description" : "关于发送的可用行动和信息: - `arbitration` 打开争议; - `awaiting_delivery` 转换为状态 等着发货; - `can_create_chat` 开始与买方聊天; - `cancel` 取消发货; - `click_track_number` 通过特雷克号查看个人办公室的状态变化的历史; - `customer_phone_available` 买方的电话; - `has_weight_products` 发货中重量商品; - `hide_region_and_city` 隐藏买方的地区和城市在报表中; - `invoice_get` 从发票中获取信息; - `invoice_send` 创建发票; - `invoice_update` 编辑发票; - `label_download_big` 下载大标签; - `label_download_small` 下载小标签; - `label_download` 下载这个标签; - `non_int_delivered` 转换到状态   条例已交付; - `non_int_delivering` 转换为  交付; - `non_int_last_mile` 转换为  路上快递; - `product_cancel` 取消部分货物在发货; - `set_cutoff` 使用 [/v1/posting/cutoff/set]方式指定发货日期,不迟于 `shipment_date`参数中的日期; - `set_timeslot` 更改向买方的发货时间; - `set_track_number` 指定或更改行驶号码; - `ship_async_in_process` 发货收集; - `ship_async_retry` 收集发货后再次组装; - `ship_async` 收集发货; - `ship_with_additional_info` 填写附加信息方法 [/v6/fbs/posting/product/exemplar/set](https://docs.ozon.ru/api/seller/#operation/PostingAPI_FbsPostingProductExemplarSetV6); - `ship` 收集发货; - `update_cis` 更改附加信息; - `edit_seal_number` 更改发货的货物号; -,请给出货物封印号码.",
             "items" : {
               "type" : "string"
             }
@@ -59010,7 +59010,7 @@
             "items" : {
               "type" : "string"
             },
-            "description" : "关于发送的可用行动和信息: - `arbitration` 打开争议; - `awaiting_delivery` 转换为状态 等着发货; - `can_create_chat` 开始与买方聊天; - `cancel` 取消发货; - `click_track_number` 通过特雷克号查看个人办公室的状态变化的历史; - `customer_phone_available` 买方的电话; - `has_weight_products` 发货中重量商品; - `hide_region_and_city` 隐藏买方的地区和城市在报表中; - `invoice_get` 从账单-фактура中获取信息; - `invoice_send` 创建账单-фактура; - `invoice_update` 编辑账单-фактура; - `label_download_big` 下载大标签; - `label_download_small` 下载小标签; - `label_download` 下载这个标签; - `non_int_delivered` 转换到状态   条例已交付; - `non_int_delivering` 转换为  交付; - `non_int_last_mile` 转换为  路上快递; - `product_cancel` 取消部分货物在发货; - `set_cutoff` 需要指定出货日期,使用 [/v1/posting/cutoff/set]方法; - `ship_async_in_process`  发货收集; - `ship_async_retry`   收集发货后再次组装错误; - `ship_async`  收集发货; - `ship_with_additional_info`  需要填写额外信息; - `ship`  收集发货; - `update_cis`  改变额外信息; - `edit_seal_number`  改变发货的货物门号码; -,请给出货物封印号码."
+            "description" : "关于发送的可用行动和信息: - `arbitration` 打开争议; - `awaiting_delivery` 转换为状态 等着发货; - `can_create_chat` 开始与买方聊天; - `cancel` 取消发货; - `click_track_number` 通过特雷克号查看个人办公室的状态变化的历史; - `customer_phone_available` 买方的电话; - `has_weight_products` 发货中重量商品; - `hide_region_and_city` 隐藏买方的地区和城市在报表中; - `invoice_get` 从发票中获取信息; - `invoice_send` 创建发票; - `invoice_update` 编辑发票; - `label_download_big` 下载大标签; - `label_download_small` 下载小标签; - `label_download` 下载这个标签; - `non_int_delivered` 转换到状态   条例已交付; - `non_int_delivering` 转换为  交付; - `non_int_last_mile` 转换为  路上快递; - `product_cancel` 取消部分货物在发货; - `set_cutoff` 需要指定出货日期,使用 [/v1/posting/cutoff/set]方法; - `ship_async_in_process`  发货收集; - `ship_async_retry`   收集发货后再次组装错误; - `ship_async`  收集发货; - `ship_with_additional_info`  需要填写额外信息; - `ship`  收集发货; - `update_cis`  改变额外信息; - `edit_seal_number`  改变发货的货物门号码; -,请给出货物封印号码."
           },
           "barcodes" : {
             "$ref" : "#/components/schemas/v3Barcodes"
@@ -60861,7 +60861,7 @@
           },
           "visual_status_name" : {
             "type" : "string",
-            "description" : "返回状态过器: - `DisputeOpened` 与买方开了争端; - `OnSellerApproval`  经销商同意; - `ArrivedAtReturnPlace` 在出售点; - `OnSellerClarification` 经销商澄清; - `OnSellerClarificationAfterPartialCompensation` 经销商部分补偿后澄清; - `OfferedPartialCompensation` 提出部分补偿; - `ReturnMoneyApproved` 批准退款; - `PartialCompensationReturned` 回归部分钱; - `CancelledDisputeNotOpen` 退款被拒绝,争端未公开; - `Rejected` 申请被拒绝; - `CrmRejected` 申请被拒绝; - `Cancelled` 申请被取消; - `Approved` 申请被卖家批准; - `ApprovedByOzon` 申请被 Ozon批准; - `ReceivedBySeller` 卖家收回; - `MovingToSeller` 返回卖家的路上; - `ReturningToSellerByCourier` 快递送回卖家; - `Utilizing` 被 утилиза; - `Utilized` 被废弃; - `MoneyReturned` 回归给买方; - `PartialCompensationInProcess` 被批准部分退款; - `DisputeYouOpened` 卖家开了争议; - `CompensationRejected` 被拒绝补偿; - `DisputeOpening` 已发送支持请求; - `CompensationOffered` 等待您的补偿决定; - `WaitingCompensation` 等待补偿; - `SendingError` 在发送支持请求时错误; - `CompensationRejectedBySla`  决策期限已过期; - `CompensationRejectedBySeller`  卖家拒绝补偿; - `MovingToOzon`"
+            "description" : "返回状态过器: - `DisputeOpened` 与买方开了争端; - `OnSellerApproval`  经销商同意; - `ArrivedAtReturnPlace` 在出售点; - `OnSellerClarification` 经销商澄清; - `OnSellerClarificationAfterPartialCompensation` 经销商部分补偿后澄清; - `OfferedPartialCompensation` 提出部分补偿; - `ReturnMoneyApproved` 批准退款; - `PartialCompensationReturned` 回归部分钱; - `CancelledDisputeNotOpen` 退款被拒绝,争端未公开; - `Rejected` 申请被拒绝; - `CrmRejected` 申请被拒绝; - `Cancelled` 申请被取消; - `Approved` 申请被卖家批准; - `ApprovedByOzon` 申请被 Ozon批准; - `ReceivedBySeller` 卖家收回; - `MovingToSeller` 返回卖家的路上; - `ReturningToSellerByCourier` 快递送回卖家; - `Utilizing` 被回收; - `Utilized` 被废弃; - `MoneyReturned` 回归给买方; - `PartialCompensationInProcess` 被批准部分退款; - `DisputeYouOpened` 卖家开了争议; - `CompensationRejected` 被拒绝补偿; - `DisputeOpening` 已发送支持请求; - `CompensationOffered` 等待您的补偿决定; - `WaitingCompensation` 等待补偿; - `SendingError` 在发送支持请求时错误; - `CompensationRejectedBySla`  决策期限已过期; - `CompensationRejectedBySeller`  卖家拒绝补偿; - `MovingToOzon`"
           },
           "warehouse_id" : {
             "type" : "integer",
@@ -61580,7 +61580,7 @@
         "properties" : {
           "enabled" : {
             "type" : "boolean",
-            "description" : "如果无缺陷的商品的自动利用已 включена，则为 `true`"
+            "description" : "如果无缺陷的商品的自动利用已启用，则为 `true`"
           },
           "value" : {
             "type" : "integer",
@@ -61596,7 +61596,7 @@
         "properties" : {
           "enabled" : {
             "type" : "boolean",
-            "description" : "如果缺陷的商品的自动利用已 включена，则为 `true`"
+            "description" : "如果缺陷的商品的自动利用已启用，则为 `true`"
           },
           "value" : {
             "type" : "integer",
@@ -62840,7 +62840,7 @@
         "properties" : {
           "name" : {
             "type" : "string",
-            "description" : "运营名称. 可能的含义: - `MarketplaceServiceItemDirectFlowLogisticSum` 物流, - `MarketplaceServiceItemDirectFlowLogisticDC` 物流, - `MarketplaceServiceItemDropoff` 处理送货 Drop-off, - `MarketplaceServiceItemDirectFlowTrans`  магистра路, - `MarketplaceServiceDCFlowTrans` 中央 магистра路, - `MarketplaceServiceItemFulfillment` 订单组装, - `MarketplaceServiceItemDelivToCustomer` 最后一英里."
+            "description" : "运营名称. 可能的含义: - `MarketplaceServiceItemDirectFlowLogisticSum` 物流, - `MarketplaceServiceItemDirectFlowLogisticDC` 物流, - `MarketplaceServiceItemDropoff` 处理送货 Drop-off, - `MarketplaceServiceItemDirectFlowTrans`  干线路, - `MarketplaceServiceDCFlowTrans` 中央 干线路, - `MarketplaceServiceItemFulfillment` 订单组装, - `MarketplaceServiceItemDelivToCustomer` 最后一英里."
           },
           "price" : {
             "type" : "number",
@@ -65633,7 +65633,7 @@
             "type" : "boolean"
           },
           "payment_type_group_name" : {
-            "description" : "付款方式: - `картой онлайн`, - `карта Ozon Банка`, - `автосписание с карты Ozon Банка при выдаче`, - `сохранённой картой при получении`, - `Система Быстрых Платежей`, - `Ozon Рассрочка`, - `оплата на расчётный счёт`, - `SberPay`.",
+            "description" : "付款方式: - `卡在线`, - `卡 Ozon 银行`, - ` 签发时自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自动自",
             "type" : "string"
           },
           "region" : {
@@ -67648,7 +67648,7 @@
             "format" : "double"
           },
           "box_state" : {
-            "description" : "盒子的状态: - `доступно к вывозу`; - `уже в заявке на вывоз`; - `подготовка к вывозу`; - `потеряна`; - `в пути`; - `компенсировано продавцу`; - `утилизирована`; - `собрано`; - `на СЦ`; - `у курьера`; - `неудачная попытка доставки`; - `получена`; - `отменено`; - `в процессе утилизации`; - `в пункте выдачи`; - `расформирована`.",
+            "description" : "箱的状态: - `可出口`; - `已经出口申请; - `已经准备出口`; - `失去了`; - `在路上`; - `被销售者补偿`; - `被利用`; - `收藏`; - `在SCC`; - `在宅配`; - `未成功的出货尝试`; - `收到`; - `取消`; - `在退货过程`; - `在出货点`; - `被形成`.",
             "type" : "string"
           },
           "box_volume" : {
@@ -67675,7 +67675,7 @@
             "type" : "string"
           },
           "delivery_type" : {
-            "description" : "输出方式: - `самовывоз`; - `ПВЗ`; - `СЦ`; - `курьерская доставка`.",
+            "description" : "输出方式: - `自带`; - `PVZ`; - `SC`; - `宅配送`.",
             "type" : "string"
           },
           "destination_warehouse_address" : {
@@ -67727,7 +67727,7 @@
             "format" : "int64"
           },
           "return_state" : {
-            "description" : "输出申请的状态. 流出自带出口的可能值: - `создана`; - `собирается на складе`; - `собрана складом`; - `завершена`; - `заполнение данных`; - `утилизирована`. 流出自带出口的可能值: - `создаётся`; - `собирается на складке`; - `передаём в логистику`; - `в пути`; - `завершено`; - `можно забирать часть`; - `можно забирать все`; - `утилизирована`. 输出自带出的可能值: - ZZX114; - ZZZX115ZZ; 子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子",
+            "description" : "输出申请的状态. 流量自带出货的可能含义: - `创意`; - `在仓库上收集`; - `由仓库收集`; - `完成`; - `填充数据`; - `被利用`. 流量中自带出货的可能含义: - `创意`; - `在仓库收集`; - `转移到逻辑`; - `通路`; - `完成`; - `可以取出部分`; - `可以拿走一切; - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用.",
             "type" : "string"
           },
           "sku" : {
@@ -67736,7 +67736,7 @@
             "format" : "int64"
           },
           "stock_type" : {
-            "description" : "流动货物残留类型: - `доступно к продаже`; - `маркируемые товары, ожидающие действий`; - `истекает срок годности`; - `брак, доступный к вывозу со стока`. 箱子中的货物残留类型: - `брак`; - `опознанные излишки`; - `неопознанные излишки без SKU`.",
+            "description" : "流动商品的残留类型: - `可销售; - `标记的等待行动的商品; - `过期; - `结,可从流动中出口.",
             "type" : "string"
           },
           "utilization_date" : {
@@ -67813,7 +67813,7 @@
             "format" : "double"
           },
           "box_state" : {
-            "description" : "盒子的状态: - `доступно к вывозу`; - `уже в заявке на вывоз`; - `подготовка к вывозу`; - `потеряна`; - `в пути`; - `компенсировано продавцу`; - `утилизирована`; - `собрано`; - `на СЦ`; - `у курьера`; - `неудачная попытка доставки`; - `получена`; - `отменено`; - `в процессе утилизации`; - `в пункте выдачи`; - `расформирована`.",
+            "description" : "箱的状态: - `可出口`; - `已经出口申请; - `已经准备出口`; - `失去了`; - `在路上`; - `被销售者补偿`; - `被利用`; - `收藏`; - `在SCC`; - `在宅配`; - `未成功的出货尝试`; - `收到`; - `取消`; - `在退货过程`; - `在出货点`; - `被形成`.",
             "type" : "string"
           },
           "box_volume" : {
@@ -67840,7 +67840,7 @@
             "type" : "string"
           },
           "delivery_type" : {
-            "description" : "输出方式: - `самовывоз`; - `ПВЗ`; - `СЦ`; - `курьерская доставка`.",
+            "description" : "输出方式: - `自带`; - `PVZ`; - `SC`; - `宅配送`.",
             "type" : "string"
           },
           "destination_warehouse_address" : {
@@ -67892,7 +67892,7 @@
             "format" : "int64"
           },
           "return_state" : {
-            "description" : "输出申请的状态. 流出自带出口的可能值: - `создана`; - `собирается на складе`; - `собрана складом`; - `завершена`; - `заполнение данных`; - `утилизирована`. 流出自带出口的可能值: - `создаётся`; - `собирается на складке`; - `передаём в логистику`; - `в пути`; - `завершено`; - `можно забирать часть`; - `можно забирать все`; - `утилизирована`. 输出自带出的可能值: - ZZX114; - ZZZX115ZZ; 子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子",
+            "description" : "输出申请的状态. 流量自带出货的可能含义: - `创意`; - `在仓库上收集`; - `由仓库收集`; - `完成`; - `填充数据`; - `被利用`. 流量中自带出货的可能含义: - `创意`; - `在仓库收集`; - `转移到逻辑`; - `通路`; - `完成`; - `可以取出部分`; - `可以拿走一切; - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用. - `可以用.",
             "type" : "string"
           },
           "sku" : {
@@ -67901,7 +67901,7 @@
             "format" : "int64"
           },
           "stock_type" : {
-            "description" : "流动货物残留类型: - `доступно к продаже`; - `маркируемые товары, ожидающие действий`; - `истекает срок годности`; - `брак, доступный к вывозу со стока`. 箱子中的货物残留类型: - `брак`; - `опознанные излишки`; - `неопознанные излишки без SKU`.",
+            "description" : "流动商品的残留类型: - `可销售; - `标记的等待行动的商品; - `过期; - `结,可从流动中出口.",
             "type" : "string"
           },
           "utilization_date" : {
@@ -68881,7 +68881,7 @@
           },
           "payment_type_group_name" : {
             "type" : "string",
-            "description" : "付款方式: - `картой онлайн`; - `карта Ozon Банка`; - `автосписание с карты Ozon Банка при выдаче`; - `сохранённой картой при получении`; - `Система Быстрых Платежей`; - `Ozon Рассрочка`; - `оплата на расчётный счёт`; - `SberPay`; - `предоплата на стороне внешнего продавца`."
+            "description" : "付款方式: - ` 网上 `; - ` ` 银行Ozon 卡`; - ` 发行时自动注册 Ozon 银行卡`; - ` 收到时保存的卡`; - ` 快速支付系统`; - ` Ozon 发行 `; - ` 支付账户`; - `SberPay`; - ` 外卖家的前付`."
           },
           "region" : {
             "type" : "string",
@@ -68904,7 +68904,7 @@
         "properties" : {
           "cancellation_initiator" : {
             "type" : "string",
-            "description" : "取消的倡议者: - `Продавец`, - `Клиент`, - `Покупатель`, - `Ozon`, - `Система`, - `Служба доставки`."
+            "description" : "取消的发起人: - ` 卖家`, - ` 客户`, - ` 买家`, - `Ozon`, - ` 系统`, - ` 送货服务`."
           },
           "cancellation_type" : {
             "type" : "string",
@@ -82719,7 +82719,7 @@
           },
           "state" : {
             "type" : "string",
-            "description" : "取消订单的状态: - `Подтверждена`, - `На подтверждении`, - `Отклонена`, - `Ожидает обработки`."
+            "description" : "取消订单的状态: - ` 已确认, - ` 在确认上, - ` 已被关闭, - ` 待处理."
           }
         }
       },
@@ -83142,7 +83142,7 @@
             }
           },
           "state" : {
-            "description" : "取消发货的状态: - `Подтверждена`, - `На подтверждении`, - `Отклонена`, - `Ожидает обработки`.",
+            "description" : "取消发送状态: - ` 已确认 `, - ` 在确认 `, - ` 已被关闭 `, - ` 待处理 `.",
             "type" : "string"
           }
         }

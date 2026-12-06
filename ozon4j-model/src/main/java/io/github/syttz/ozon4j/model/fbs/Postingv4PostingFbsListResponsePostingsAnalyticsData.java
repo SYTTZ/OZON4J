@@ -91,7 +91,7 @@ public class Postingv4PostingFbsListResponsePostingsAnalyticsData {
     private Boolean isPremium;
 
     /**
-     * 付款方式: - {@code картой онлайн}; - {@code карта Ozon Банка}; - {@code автосписание с карты Ozon Банка при выдаче}; - {@code сохранённой картой при получении}; - {@code Система Быстрых Платежей}; - {@code Ozon Рассрочка}; - {@code оплата на расчётный счёт}; - {@code SberPay}; - {@code предоплата на стороне внешнего продавца}.
+     * 付款方式: - {@code  网上 }; - {@code  } 银行Ozon 卡{@code ; - } 发行时自动注册 Ozon 银行卡{@code ; - } 收到时保存的卡{@code ; - } 快速支付系统{@code ; - } Ozon 发行 {@code ; - } 支付账户{@code ; - }SberPay{@code ; - } 外卖家的前付`.
      */
     @JsonProperty("payment_type_group_name")
     private String paymentTypeGroupName;

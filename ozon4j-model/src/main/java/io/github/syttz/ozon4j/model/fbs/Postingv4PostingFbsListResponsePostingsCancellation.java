@@ -36,7 +36,7 @@ public class Postingv4PostingFbsListResponsePostingsCancellation {
     private Long cancelReasonId;
 
     /**
-     * 取消的倡议者: - {@code Продавец}, - {@code Клиент}, - {@code Покупатель}, - {@code Ozon}, - {@code Система}, - {@code Служба доставки}.
+     * 取消的发起人: - {@code  卖家}, - {@code  客户}, - {@code  买家}, - {@code Ozon}, - {@code  系统}, - {@code  送货服务}.
      */
     @JsonProperty("cancellation_initiator")
     private String cancellationInitiator;

@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 public class V1DraftGetWarehouseFboListRequest {
 
     /**
-     * 交付类型: - {@code CREATE_TYPE_CROSSDOCK} 跨道кинг, - {@code CREATE_TYPE_DIRECT} 直线.
+     * 交付类型: - {@code CREATE_TYPE_CROSSDOCK} 跨道, - {@code CREATE_TYPE_DIRECT} 直.
      */
     @JsonProperty("filter_by_supply_type")
     private List<V1CreateType> filterBySupplyType;

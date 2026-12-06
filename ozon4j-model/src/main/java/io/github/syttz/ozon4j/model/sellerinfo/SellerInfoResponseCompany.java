@@ -24,7 +24,7 @@ public class SellerInfoResponseCompany {
     private String country;
 
     /**
-     * 货币: - {@code RUB} 俄罗斯卢布; - {@code EUR} 欧元; - {@code USD} 美元; - {@code CNY} 元; - {@code BYN} 白俄罗斯卢布; - {@code KZT}  тенге; - {@code KGS} 吉尔吉斯.
+     * 货币: - {@code RUB} 俄罗斯卢布; - {@code EUR} 欧元; - {@code USD} 美元; - {@code CNY} 元; - {@code BYN} 白俄罗斯卢布; - {@code KZT}  坚戈; - {@code KGS} 吉尔吉斯.
      */
     @JsonProperty("currency")
     private String currency;

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * 储藏,订单交付点或分类中心的类型: - {@code DELIVERY_POINT} 订单交付点; - {@code SORTING_CENTER} 分类中心; - {@code CROSS_DOCK} 跨道кинг; - {@code ORDERS_RECEIVING_POINT} 专业接收点; - {@code FULL_FILLMENT}  富尔菲尔门.
+ * 储藏,订单交付点或分类中心的类型: - {@code DELIVERY_POINT} 订单交付点; - {@code SORTING_CENTER} 分类中心; - {@code CROSS_DOCK} 跨转运; - {@code ORDERS_RECEIVING_POINT} 专业接收点; - {@code FULL_FILLMENT}  富尔菲尔门.
  */
 public enum V1DraftCrossdockCreateRequestDeliveryInfoDropOffWarehouseWarehouseTypeEnum {
 

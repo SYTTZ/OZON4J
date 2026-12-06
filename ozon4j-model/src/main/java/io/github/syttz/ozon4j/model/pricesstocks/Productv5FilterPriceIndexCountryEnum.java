@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * 价格指数货币过器: - {@code RU} 卢布; - {@code KZ}  тенге.
+ * 价格指数货币过器: - {@code RU} 卢布; - {@code KZ}  坚戈.
  */
 public enum Productv5FilterPriceIndexCountryEnum {
 

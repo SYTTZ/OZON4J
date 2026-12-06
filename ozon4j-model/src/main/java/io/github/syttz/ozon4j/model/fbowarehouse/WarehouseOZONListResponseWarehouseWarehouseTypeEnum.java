@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * 库类型: - {@code UNSPECIFIED} 未显示; - {@code FULL_FILLMENT}   完整片; - {@code FULL_FILLMENT_RETURNS}  返回库; - {@code FULL_FILLMENT_DEFECT}  结婚库; - {@code EXPRESS_DARK_STORE}  鲜货库; - {@code CROSS_DOCK}  跨道库; - {@code SORTING_CENTER}  分类中心; - {@code PHARMACY}  药房库; - {@code DISTRIBUTION_CENTER}  分类中心; - {@code ORDERS_RECEIVING_POINT}  订单接收点; - {@code OUTSOURCE_FF}   ау特сорс-库; - {@code B2B}  B2B-库; 现在,我们要做什么?
+ * 库类型: - {@code UNSPECIFIED} 未显示; - {@code FULL_FILLMENT}   完整片; - {@code FULL_FILLMENT_RETURNS}  返回库; - {@code FULL_FILLMENT_DEFECT}  结婚库; - {@code EXPRESS_DARK_STORE}  鲜货库; - {@code CROSS_DOCK}  跨道库; - {@code SORTING_CENTER}  分类中心; - {@code PHARMACY}  药房库; - {@code DISTRIBUTION_CENTER}  分类中心; - {@code ORDERS_RECEIVING_POINT}  订单接收点; - {@code OUTSOURCE_FF}   外包库; - {@code B2B}  B2B-库; 现在,我们要做什么?
  */
 public enum WarehouseOZONListResponseWarehouseWarehouseTypeEnum {
 

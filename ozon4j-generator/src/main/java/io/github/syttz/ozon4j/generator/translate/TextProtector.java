@@ -32,6 +32,9 @@ public final class TextProtector {
     );
 
     // 用独特的字母数字标记：模型对 ⟦0⟧ 这类符号容易丢弃，对 ZZXn 这种"词"保留率更高
+    /** 西里尔字母：用于判断"反引号里是代码还是俄文说明"。 */
+    private static final Pattern CYRILLIC = Pattern.compile("[А-Яа-яЁё]");
+
     private static final String OPEN = "ZZX";
     private static final String CLOSE = "XZZ";
 
@@ -51,6 +54,12 @@ public final class TextProtector {
             StringBuilder sb = new StringBuilder();
             while (matcher.find()) {
                 String segment = matcher.group();
+                // 反引号里也可能是俄文说明（如 `Продавец`、`картой онлайн`），
+                // 这种要翻译，不能当代码保护起来。判据：含西里尔字母即视为自然语言。
+                if (segment.startsWith("`") && CYRILLIC.matcher(segment).find()) {
+                    matcher.appendReplacement(sb, Matcher.quoteReplacement(segment));
+                    continue;
+                }
                 String placeholder = OPEN + (placeholders.size() + 100) + CLOSE;
                 placeholders.put(placeholder, segment);
                 matcher.appendReplacement(sb, Matcher.quoteReplacement(placeholder));

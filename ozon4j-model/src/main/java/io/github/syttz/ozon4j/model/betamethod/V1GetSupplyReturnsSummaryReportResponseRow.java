@@ -45,7 +45,7 @@ public class V1GetSupplyReturnsSummaryReportResponseRow {
     private Double boxLength;
 
     /**
-     * 盒子的状态: - {@code доступно к вывозу}; - {@code уже в заявке на вывоз}; - {@code подготовка к вывозу}; - {@code потеряна}; - {@code в пути}; - {@code компенсировано продавцу}; - {@code утилизирована}; - {@code собрано}; - {@code на СЦ}; - {@code у курьера}; - {@code неудачная попытка доставки}; - {@code получена}; - {@code отменено}; - {@code в процессе утилизации}; - {@code в пункте выдачи}; - {@code расформирована}.
+     * 箱的状态: - {@code 可出口}; - {@code 已经出口申请; - }已经准备出口{@code ; - }失去了{@code ; - }在路上{@code ; - }被销售者补偿{@code ; - }被利用{@code ; - }收藏{@code ; - }在SCC{@code ; - }在宅配{@code ; - }未成功的出货尝试{@code ; - }收到{@code ; - }取消{@code ; - }在退货过程{@code ; - }在出货点{@code ; - }被形成`.
      */
     @JsonProperty("box_state")
     private String boxState;
@@ -81,7 +81,7 @@ public class V1GetSupplyReturnsSummaryReportResponseRow {
     private String deliveryDate;
 
     /**
-     * 输出方式: - {@code самовывоз}; - {@code ПВЗ}; - {@code СЦ}; - {@code курьерская доставка}.
+     * 输出方式: - {@code 自带}; - {@code PVZ}; - {@code SC}; - {@code 宅配送}.
      */
     @JsonProperty("delivery_type")
     private String deliveryType;
@@ -153,7 +153,7 @@ public class V1GetSupplyReturnsSummaryReportResponseRow {
     private Long returnId;
 
     /**
-     * 输出申请的状态. 流出自带出口的可能值: - {@code создана}; - {@code собирается на складе}; - {@code собрана складом}; - {@code завершена}; - {@code заполнение данных}; - {@code утилизирована}. 流出自带出口的可能值: - {@code создаётся}; - {@code собирается на складке}; - {@code передаём в логистику}; - {@code в пути}; - {@code завершено}; - {@code можно забирать часть}; - {@code можно забирать все}; - {@code утилизирована}. 输出自带出的可能值: - ZZX114; - ZZZX115ZZ; 子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子子
+     * 输出申请的状态. 流量自带出货的可能含义: - {@code 创意}; - {@code 在仓库上收集}; - {@code 由仓库收集}; - {@code 完成}; - {@code 填充数据}; - {@code 被利用}. 流量中自带出货的可能含义: - {@code 创意}; - {@code 在仓库收集}; - {@code 转移到逻辑}; - {@code 通路}; - {@code 完成}; - {@code 可以取出部分}; - {@code 可以拿走一切; - }可以用. - {@code 可以用. - }可以用. - {@code 可以用. - }可以用. - {@code 可以用. - }可以用. - {@code 可以用. - }可以用. - {@code 可以用. - }可以用. - {@code 可以用. - }可以用. - {@code 可以用. - }可以用. - {@code 可以用. - }可以用. - {@code 可以用. - }可以用.
      */
     @JsonProperty("return_state")
     private String returnState;
@@ -165,7 +165,7 @@ public class V1GetSupplyReturnsSummaryReportResponseRow {
     private Long sku;
 
     /**
-     * 流动货物残留类型: - {@code доступно к продаже}; - {@code маркируемые товары, ожидающие действий}; - {@code истекает срок годности}; - {@code брак, доступный к вывозу со стока}. 箱子中的货物残留类型: - {@code брак}; - {@code опознанные излишки}; - {@code неопознанные излишки без SKU}.
+     * 流动商品的残留类型: - {@code 可销售; - }标记的等待行动的商品; - {@code 过期; - }结,可从流动中出口.
      */
     @JsonProperty("stock_type")
     private String stockType;
