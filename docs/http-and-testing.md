@@ -52,7 +52,7 @@ HttpClientKind type = c.getRequestType();
 <dependency>
     <groupId>com.syt</groupId>
     <artifactId>ozon4j-test</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.1.0</version>
     <scope>test</scope>
 </dependency>
 ```

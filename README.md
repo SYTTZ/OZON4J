@@ -15,7 +15,7 @@
 <dependency>
     <groupId>com.syt</groupId>
     <artifactId>ozon4j-spring-boot-starter</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.1.0</version>
 </dependency>
 ```
 
@@ -154,6 +154,7 @@ ozon4j-parent
 | [常见用法](docs/usage.md) | 时间处理、分页、回调、兜底、特殊接口 |
 | [HTTP 实现与测试](docs/http-and-testing.md) | 5 种 HTTP 实现、在测试中模拟 Ozon |
 | [开发与代码生成](docs/development.md) | 类型映射、重新生成、翻译、测试 |
+| [发布到 Maven Central](docs/publishing.md) | namespace 验证、GPG 签名、发布流程 |
 
 ---
 
@@ -179,7 +180,7 @@ ozon4j-parent
 - **2 个 multipart 接口**不支持直接调用，需用兜底自行构造请求。
 - **二进制响应**返回 Base64 字符串，而非 `byte[]`。
 - **无分页自动遍历**，列表接口需自行翻页。
-- **未发布**到 Maven 仓库，需 `mvn install` 到本地。
+- **尚未发布**到 Maven Central，目前需 `mvn install` 到本地（发布步骤见 [publishing.md](docs/publishing.md)）。
 - 中文 Javadoc 由机器翻译，**关键描述建议对照官方文档**。
 
 ---
