@@ -8,7 +8,7 @@ Ozon Seller API 的 Spring Boot 自动配置，基于 `ozon4j-core`。
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-spring-boot-starter</artifactId>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
 </dependency>
 ```
 

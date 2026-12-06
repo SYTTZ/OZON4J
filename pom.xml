@@ -6,7 +6,7 @@
 
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-parent</artifactId>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
     <packaging>pom</packaging> <!-- 关键：父工程必须是 pom -->
 
     <!-- ===== Maven Central 要求的元信息 ===== -->

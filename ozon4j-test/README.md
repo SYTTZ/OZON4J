@@ -13,7 +13,7 @@ Ozon SDK 的**测试支持模块**：提供一个假的 Ozon 服务器，用于�
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-test</artifactId>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
     <scope>test</scope>
 </dependency>
 ```
