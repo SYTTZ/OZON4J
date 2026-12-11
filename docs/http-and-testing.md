@@ -51,6 +51,66 @@ HttpClientKind type = c.getRequestType();
 
 ---
 
+## 连真实 Ozon 沙箱（可选）
+
+`OzonTestServer` 是进程内的假服务器。如果要验证「SDK 与真实 Ozon 是否兼容」，
+可以用 `ozon4j-test` 提供的 `OzonSandbox` 连官方沙箱。
+
+### 准备凭据
+
+沙箱需要 Ozon 应用的 Client ID / Client Secret，只放在环境变量里：
+
+```bash
+export OZON_SANDBOX_CLIENT_ID=你的 Client ID
+export OZON_SANDBOX_CLIENT_SECRET=你的 Client Secret
+```
+
+`OzonSandbox` 会用它们调 `POST /oauth/token` 换取 Bearer 令牌。
+
+### 用法
+
+```java
+if (OzonSandbox.isConfigured()) {
+    try (OzonSandbox sandbox = OzonSandbox.open()) {
+        OzonClient client = sandbox.client();
+        var info = client.sellerInfoApi().sellerInfo();
+        System.out.println(info.getCompany().getName());
+    }
+}
+```
+
+### 关于 OAuth 令牌
+
+SDK 支持两种鉴权方式，`accessToken` 优先：
+
+```java
+// 常规：Client-Id + Api-Key
+OzonClientConfig.builder().clientId("...").apiKey("...").build();
+
+// OAuth：Bearer 令牌（沙箱 / 私密应用）
+OzonClientConfig.builder()
+        .baseUrl("https://api-seller-sandbox.ozon.ru")
+        .accessToken("从 /oauth/token 拿到的令牌")
+        .build();
+```
+
+### 已知限制
+
+| 项 | 说明 |
+| --- | --- |
+| **人机校验** | 沙箱前置 `__rr` 反爬，非浏览器客户端可能收到 307 而非 API 响应 |
+| 网络依赖 | 需要能访问 `api-seller-sandbox.ozon.ru` |
+| 数据不稳定 | 沙箱数据会变，不适合做确定性断言 |
+
+遇到 307 时 `OzonSandbox` 会抛出带说明的 `IllegalStateException`，不会静默失败。
+
+因此它是**可选的集成测试**：`OzonSandboxIT` 只在设置了 `OZON_SANDBOX_CLIENT_ID`
+环境变量时才运行，否则自动跳过，不影响常规构建。
+
+```bash
+mvn test -Dtest=OzonSandboxIT     # 只跑沙箱集成测试
+```
+
 ## 在测试中模拟 Ozon
 
 引入 `ozon4j-test`（测试作用域），内置假 Ozon 服务器，**零第三方依赖**（基于 JDK `HttpServer`，不引入 Kotlin）：

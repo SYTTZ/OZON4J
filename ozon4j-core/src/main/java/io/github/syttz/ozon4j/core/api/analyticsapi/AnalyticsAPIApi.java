@@ -19,7 +19,7 @@ import java.io.IOException;
 public interface AnalyticsAPIApi {
 
     /**
-     * 剩余和商品报表
+       * 剩余和商品报表
      *
      * POST /v2/analytics/stock_on_warehouses
      */

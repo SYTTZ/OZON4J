@@ -23,6 +23,11 @@ public final class OzonClientConfig {
     final String baseUrl;
     final String clientId;
     final String apiKey;
+    /**
+     * OAuth2 Bearer 令牌（沙箱或私密应用走 OAuth 流程时使用）。
+     * 非空时改用 {@code Authorization: Bearer <token>} 鉴权，不再发 Client-Id / Api-Key。
+     */
+    final String accessToken;
     final Duration callTimeout;
     /** 重试相关字段用 volatile 保存，允许运行时通过 setter 调整（对齐 WxJava 的 setMaxRetryTimes）。 */
     private volatile int maxRetries;
@@ -34,6 +39,7 @@ public final class OzonClientConfig {
         this.baseUrl = trimTrailingSlash(b.baseUrl);
         this.clientId = b.clientId;
         this.apiKey = b.apiKey;
+        this.accessToken = b.accessToken;
         this.callTimeout = b.callTimeout;
         this.maxRetries = b.maxRetries;
         this.retryBaseMillis = b.retryBaseMillis;
@@ -97,6 +103,11 @@ public final class OzonClientConfig {
         return okHttpClient;
     }
 
+    /** OAuth2 Bearer 令牌；为 null 时使用 Client-Id + Api-Key 鉴权。 */
+    public String getAccessToken() {
+        return accessToken;
+    }
+
     private static String trimTrailingSlash(String s) {
         if (s == null || s.isBlank()) {
             return DEFAULT_BASE_URL;
@@ -112,6 +123,7 @@ public final class OzonClientConfig {
         private String baseUrl = DEFAULT_BASE_URL;
         private String clientId;
         private String apiKey;
+        private String accessToken;
         private Duration callTimeout = Duration.ofSeconds(60);
         private int maxRetries = 0;
         private long retryBaseMillis = 500;
@@ -164,12 +176,21 @@ public final class OzonClientConfig {
             return this;
         }
 
+        /** 使用 OAuth2 Bearer 令牌鉴权（沙箱/私密应用）。设置后无需 clientId/apiKey。 */
+        public Builder accessToken(String accessToken) {
+            this.accessToken = accessToken;
+            return this;
+        }
+
         public OzonClientConfig build() {
-            if (clientId == null || clientId.isBlank()) {
-                throw new IllegalStateException("clientId 不能为空");
-            }
-            if (apiKey == null || apiKey.isBlank()) {
-                throw new IllegalStateException("apiKey 不能为空");
+            boolean oauth = accessToken != null && !accessToken.isBlank();
+            if (!oauth) {
+                if (clientId == null || clientId.isBlank()) {
+                    throw new IllegalStateException("clientId 不能为空（或改用 accessToken 走 OAuth）");
+                }
+                if (apiKey == null || apiKey.isBlank()) {
+                    throw new IllegalStateException("apiKey 不能为空（或改用 accessToken 走 OAuth）");
+                }
             }
             return new OzonClientConfig(this);
         }

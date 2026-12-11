@@ -213,8 +213,13 @@ public abstract class AbstractOzonHttpClient implements OzonHttpClient {
     private OzonHttpRequest buildRequest(String path, String method, Object body) throws IOException {
         String url = config.getBaseUrl() + (path.startsWith("/") ? path : "/" + path);
         Map<String, String> headers = new LinkedHashMap<>();
-        headers.put("Client-Id", config.getClientId());
-        headers.put("Api-Key", config.getApiKey());
+        // OAuth 令牌优先（沙箱/私密应用）：用 Authorization: Bearer 替代 Client-Id + Api-Key
+        if (config.getAccessToken() != null && !config.getAccessToken().isBlank()) {
+            headers.put("Authorization", "Bearer " + config.getAccessToken());
+        } else {
+            headers.put("Client-Id", config.getClientId());
+            headers.put("Api-Key", config.getApiKey());
+        }
         headers.put("Accept", "application/json");
         String payload = null;
         byte[] binary = null;
