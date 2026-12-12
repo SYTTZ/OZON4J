@@ -43,3 +43,6 @@ build/
 
 # 翻译过程产物：译文缓存保留（可复用、便于增量），模型文件不入库
 /tools/translate/*.log
+
+### 本地沙箱凭据（勿提交） ###
+sandbox.properties

@@ -56,26 +56,35 @@ HttpClientKind type = c.getRequestType();
 `OzonTestServer` 是进程内的假服务器。如果要验证「SDK 与真实 Ozon 是否兼容」，
 可以用 `ozon4j-test` 提供的 `OzonSandbox` 连官方沙箱。
 
-### 准备凭据
+### 准备凭据（任选一种）
 
-沙箱需要 Ozon 应用的 Client ID / Client Secret，只放在环境变量里：
+**方式一：项目根目录 `sandbox.properties`**（推荐，已加入 .gitignore）
 
-```bash
-export OZON_SANDBOX_CLIENT_ID=你的 Client ID
-export OZON_SANDBOX_CLIENT_SECRET=你的 Client Secret
+```properties
+client.id=你的 Client ID
+client.secret=你的 Client Secret
 ```
 
-`OzonSandbox` 会用它们调 `POST /oauth/token` 换取 Bearer 令牌。
+**方式二：环境变量**（CI 用）
+
+```bash
+export OZON_SANDBOX_CLIENT_ID=...
+export OZON_SANDBOX_CLIENT_SECRET=...
+```
+
+**方式三：代码里直接给**
+
+```java
+OzonSandbox sandbox = OzonSandbox.withCredentials("你的 Client ID", "你的 Client Secret");
+```
 
 ### 用法
 
 ```java
-if (OzonSandbox.isConfigured()) {
-    try (OzonSandbox sandbox = OzonSandbox.open()) {
-        OzonClient client = sandbox.client();
-        var info = client.sellerInfoApi().sellerInfo();
-        System.out.println(info.getCompany().getName());
-    }
+try (OzonSandbox sandbox = OzonSandbox.open()) {     // 自动读 sandbox.properties 或环境变量
+    OzonClient client = sandbox.client();
+    var info = client.sellerInfoApi().sellerInfo();
+    System.out.println(info.getCompany().getName());
 }
 ```
 
@@ -108,8 +117,10 @@ OzonClientConfig.builder()
 环境变量时才运行，否则自动跳过，不影响常规构建。
 
 ```bash
-mvn test -Dtest=OzonSandboxIT     # 只跑沙箱集成测试
+mvn test -Dtest=OzonSandboxIT     # 只跑沙箱集成测试（类名 IT 结尾，常规 mvn test 不含）
 ```
+
+无凭据时整类跳过，不影响 `mvn test`。
 
 ## 在测试中模拟 Ozon
 

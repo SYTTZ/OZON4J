@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.syttz.ozon4j.core.api.OzonClient;
 import io.github.syttz.ozon4j.core.api.impl.OzonClientImpl;
 import io.github.syttz.ozon4j.core.config.OzonClientConfig;
-import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.http.HttpClientKind;
 
 import java.io.IOException;
@@ -15,49 +14,52 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Optional;
 
 /**
  * 连接 Ozon <b>沙箱环境</b>的客户端，用于真实接口的集成测试。
  *
- * <p>沙箱与本项目的 {@link OzonTestServer} 是两个不同层次的东西：</p>
- * <ul>
- *   <li>{@link OzonTestServer}：进程内的假服务器，确定性强、零网络，适合单元测试；</li>
- *   <li>{@code OzonSandbox}：连真实 Ozon 沙箱，验证「SDK 与真实服务是否兼容」，偶发受网络与
- *       Ozon 反爬策略影响，<b>只适合手动/CI 中的可选任务</b>。</li>
- * </ul>
+ * <p>与 {@link OzonTestServer}（进程内假服务器，确定性测试）互补：
+ * 这里连的是真实 Ozon，验证「SDK 与服务端是否兼容」。</p>
  *
- * <h2>准备凭据</h2>
- * 沙箱需要 Ozon 应用（私密应用 App）的 {@code Client ID} 与 {@code Client Secret}，
- * 通过 {@code POST /oauth/token} 换取访问令牌。凭据只放在环境变量里，不要提交到仓库：
+ * <h2>凭据配置（三种方式，按优先级）</h2>
  *
+ * <p><b>1. 代码直接给（最简单）</b></p>
  * <pre>
- * export OZON_SANDBOX_CLIENT_ID=你的 Client ID
- * export OZON_SANDBOX_CLIENT_SECRET=你的 Client Secret
- * # 如需覆盖默认沙箱地址（例如测试自己的代理）
- * export OZON_SANDBOX_BASE_URL=https://api-seller-sandbox.ozon.ru
+ * OzonSandbox sandbox = OzonSandbox.withCredentials("你的 Client ID", "你的 Client Secret");
+ * OzonClient client = sandbox.client();
  * </pre>
  *
- * <h2>用法</h2>
+ * <p><b>2. 本地配置文件（推荐，不进 Git）</b></p>
+ * <p>在项目根目录放 {@code sandbox.properties}（已在 .gitignore 中）：</p>
  * <pre>
- * if (OzonSandbox.isConfigured()) {
- *     try (OzonSandbox sandbox = OzonSandbox.open()) {
- *         OzonClient client = sandbox.client();
- *         System.out.println(client.sellerInfoApi().sellerInfo().getCompany().getName());
- *     }
- * }
+ * client.id=你的 Client ID
+ * client.secret=你的 Client Secret
+ * </pre>
+ * <p>然后直接 {@code OzonSandbox.open()} 即可，无需任何环境变量。</p>
+ *
+ * <p><b>3. 环境变量（CI 用）</b></p>
+ * <pre>
+ * export OZON_SANDBOX_CLIENT_ID=...
+ * export OZON_SANDBOX_CLIENT_SECRET=...
  * </pre>
  *
  * <h2>已知限制</h2>
- * Ozon 前置了人机校验（{@code __rr} 挑战）：非浏览器客户端偶尔会收到 307 重定向而非 API 响应。
- * 遇到这种情况本类会抛出带说明的 {@link IllegalStateException}，
- * 请换网络环境重试，或改用 {@link OzonTestServer}。
+ * Ozon 沙箱前置了人机校验（{@code __rr}）：非浏览器客户端可能收到 307 而非 API 响应。
+ * 此时本类会抛出带说明的 {@link IllegalStateException}。
  */
 public final class OzonSandbox implements AutoCloseable {
 
     /** 沙箱 API 地址。 */
     public static final String DEFAULT_BASE_URL = "https://api-seller-sandbox.ozon.ru";
+
+    /** 本地配置文件名（放在项目根目录，已在 .gitignore 中）。 */
+    public static final String CONFIG_FILE = "sandbox.properties";
 
     /** 环境变量：Client ID。 */
     public static final String ENV_CLIENT_ID = "OZON_SANDBOX_CLIENT_ID";
@@ -73,12 +75,9 @@ public final class OzonSandbox implements AutoCloseable {
     private OzonSandbox(String baseUrl, String accessToken, HttpClientKind kind) {
         this.baseUrl = baseUrl;
         this.accessToken = accessToken;
-       // 沙箱用 Bearer 令牌鉴权；OzonClientConfig 的 clientId/apiKey 仍必填（生产用），
-        // 这里通过额外请求头传 Bearer。
         this.client = new OzonClientImpl(OzonClientConfig.builder()
                 .baseUrl(baseUrl)
-                .clientId("sandbox")
-                .apiKey("sandbox")
+                .accessToken(accessToken)
                 .httpClientKind(kind)
                 .maxRetries(1)
                 .build());
@@ -99,39 +98,127 @@ public final class OzonSandbox implements AutoCloseable {
         return client;
     }
 
-    /** 凭据是否已通过环境变量配置。 */
-    public static boolean isConfigured() {
-        return env(ENV_CLIENT_ID).isPresent() && env(ENV_CLIENT_SECRET).isPresent();
+    // ------------------------------------------------------------------ 构造
+
+    /** 直接给凭据（最直接的方式，适合本地调试）。 */
+    public static OzonSandbox withCredentials(String clientId, String clientSecret) throws IOException {
+        return withCredentials(clientId, clientSecret, DEFAULT_BASE_URL, HttpClientKind.JDK_HTTP);
     }
 
-    /** 读取沙箱地址（可用环境变量覆盖）。 */
-    public static String configuredBaseUrl() {
-        return env(ENV_BASE_URL).orElse(DEFAULT_BASE_URL);
+    /** 直接给凭据 + 沙箱地址。 */
+    public static OzonSandbox withCredentials(String clientId, String clientSecret, String baseUrl)
+            throws IOException {
+        return withCredentials(clientId, clientSecret, baseUrl, HttpClientKind.JDK_HTTP);
     }
 
-    /** 使用环境变量中的凭据打开沙箱连接（默认 HTTP 实现）。 */
-    public static OzonSandbox open() throws IOException {
-        return open(HttpClientKind.JDK_HTTP);
-    }
-
-    /** 使用环境变量中的凭据打开沙箱连接，并指定 HTTP 实现。 */
-    public static OzonSandbox open(HttpClientKind kind) throws IOException {
-        String clientId = env(ENV_CLIENT_ID)
-                .orElseThrow(() -> new IllegalStateException(
-                        "未配置沙箱凭据：请设置环境变量 " + ENV_CLIENT_ID + " 与 " + ENV_CLIENT_SECRET));
-        String secret = env(ENV_CLIENT_SECRET)
-                .orElseThrow(() -> new IllegalStateException(
-                        "未配置沙箱凭据：请设置环境变量 " + ENV_CLIENT_ID + " 与 " + ENV_CLIENT_SECRET));
-        String baseUrl = configuredBaseUrl();
-        String token = fetchAccessToken(baseUrl, clientId, secret);
+    /** 直接给凭据 + 沙箱地址 + HTTP 实现。 */
+    public static OzonSandbox withCredentials(String clientId, String clientSecret, String baseUrl,
+                                              HttpClientKind kind) throws IOException {
+        String token = fetchAccessToken(baseUrl, clientId, clientSecret);
         return new OzonSandbox(trimSlash(baseUrl), token, kind);
     }
 
     /**
-     * 通过 {@code POST /oauth/token} 获取访问令牌。
+     * 自动从已有配置打开：本地 {@value #CONFIG_FILE} 优先，其次环境变量。
      *
-     * <p>Ozon 的沙箱用标准的 OAuth2 client_credentials 流程，
-     * 请求体为表单编码，响应里的 {@code access_token} 即令牌。</p>
+     * <p>两者都没有时抛出带指引的异常，告诉你该配哪个文件。</p>
+     */
+    public static OzonSandbox open() throws IOException {
+        return open(HttpClientKind.JDK_HTTP);
+    }
+
+    public static OzonSandbox open(HttpClientKind kind) throws IOException {
+        Credentials credentials = loadCredentials().orElseThrow(() -> new IllegalStateException(
+                "未找到沙箱凭据。任选一种方式配置：\n"
+                        + "  1) 代码里：OzonSandbox.withCredentials(\"clientId\", \"clientSecret\")\n"
+                        + "  2) 项目根目录 " + CONFIG_FILE + " 里写：client.id=...  client.secret=...\n"
+                        + "  3) 环境变量：export " + ENV_CLIENT_ID + "=...  export " + ENV_CLIENT_SECRET + "=..."));
+        String baseUrl = credentials.baseUrl() != null ? credentials.baseUrl() : configuredBaseUrl();
+        return withCredentials(credentials.clientId(), credentials.clientSecret(), baseUrl, kind);
+    }
+
+    /** 凭据三元组。 */
+    public record Credentials(String clientId, String clientSecret, String baseUrl) {
+    }
+
+    /** 是否已配置凭据（本地文件或环境变量任一存在）。 */
+    public static boolean isConfigured() {
+        return loadCredentials().isPresent();
+    }
+
+    /**
+     * 按优先级加载凭据：本地 {@value #CONFIG_FILE} → 环境变量。
+     *
+     * <p>本地文件用 {@code java.util.Properties} 解析，支持 {@code key=value}，
+     * 键名同时接受 {@code client.id} 与 {@code OZON_SANDBOX_CLIENT_ID} 两种写法。</p>
+     */
+    public static Optional<Credentials> loadCredentials() {
+        Optional<Credentials> fromFile = loadFromFile();
+        if (fromFile.isPresent()) {
+            return fromFile;
+        }
+        Optional<String> id = env(ENV_CLIENT_ID);
+        Optional<String> secret = env(ENV_CLIENT_SECRET);
+        if (id.isPresent() && secret.isPresent()) {
+            return Optional.of(new Credentials(id.get(), secret.get(), env(ENV_BASE_URL).orElse(null)));
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<Credentials> loadFromFile() {
+        for (Path candidate : configFileCandidates()) {
+            if (!Files.isRegularFile(candidate)) {
+                continue;
+            }
+            try (var in = Files.newInputStream(candidate)) {
+                var props = new java.util.Properties();
+                props.load(in);
+                String id = firstNonBlank(props.getProperty("client.id"), props.getProperty("clientId"),
+                        props.getProperty(ENV_CLIENT_ID));
+                String secret = firstNonBlank(props.getProperty("client.secret"), props.getProperty("clientSecret"),
+                        props.getProperty(ENV_CLIENT_SECRET));
+                if (id != null && secret != null) {
+                    String baseUrl = firstNonBlank(props.getProperty("base.url"), props.getProperty("baseUrl"));
+                    return Optional.of(new Credentials(id, secret, baseUrl));
+                }
+            } catch (IOException e) {
+                throw new IllegalStateException("读取 " + candidate + " 失败：" + e.getMessage(), e);
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** 依次尝试：工作目录、项目根目录（模块上一级）。 */
+    private static java.util.List<Path> configFileCandidates() {
+        java.util.List<Path> list = new java.util.ArrayList<>();
+        list.add(Path.of(CONFIG_FILE));
+        Path parent = Path.of("..", CONFIG_FILE);
+        list.add(parent);
+        Path grand = Path.of("..", "..", CONFIG_FILE);
+        list.add(grand);
+        return list;
+    }
+
+    private static String firstNonBlank(String... values) {
+        for (String v : values) {
+            if (v != null && !v.isBlank()) {
+                return v.strip();
+            }
+        }
+        return null;
+    }
+
+    /** 读取沙箱地址（可用环境变量或配置文件覆盖）。 */
+    public static String configuredBaseUrl() {
+        return loadCredentials().map(Credentials::baseUrl)
+                .filter(u -> u != null && !u.isBlank())
+                .orElseGet(() -> env(ENV_BASE_URL).orElse(DEFAULT_BASE_URL));
+    }
+
+    // ------------------------------------------------------------------ OAuth
+
+    /**
+     * 通过 {@code POST /oauth/token} 获取访问令牌（OAuth2 client_credentials）。
      */
     static String fetchAccessToken(String baseUrl, String clientId, String clientSecret) throws IOException {
         String body = "grant_type=client_credentials"
@@ -162,8 +249,8 @@ public final class OzonSandbox implements AutoCloseable {
         String text = response.body() == null ? "" : response.body();
         if (status == 307 || text.contains("__rr")) {
             throw new IllegalStateException(
-                    "沙箱拒绝了请求（HTTP " + status + "，疑似 Ozon 人机校验 __rr 挑战）。"
-                            + "这不是 SDK 的问题：沙箱前置了反爬，非浏览器客户端可能被拦。"
+                    "沙箱拒绝了请求（HTTP " + status + "，Ozon 人机校验 __rr 挑战）。"
+                            + "这不是凭据问题：沙箱前置了反爬，非浏览器客户端可能被拦。"
                             + "请换网络环境重试，或改用 OzonTestServer 做单元测试。");
         }
         if (status < 200 || status >= 300) {
