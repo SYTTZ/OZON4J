@@ -183,6 +183,55 @@ ozon4j-parent
 
 ---
 
+## 凭据安全
+
+**永远不要把凭据提交到仓库。**
+
+### Spring Boot 项目
+
+优先用环境变量或配置中心，不要写进 `application.yml` 后提交：
+
+```yaml
+ozon:
+  client-id: ${OZON_CLIENT_ID}          # 从环境变量读取
+  api-key: ${OZON_API_KEY}
+```
+
+### 沙箱集成测试
+
+在项目根目录创建 `sandbox.properties`（**已在 `.gitignore` 中**）：
+
+```properties
+client.id=your-client-id
+client.secret=your-client-secret
+```
+
+CI 里用 secrets 注入环境变量：
+
+```bash
+export OZON_SANDBOX_CLIENT_ID="${{ secrets.OZON_SANDBOX_CLIENT_ID }}"
+export OZON_SANDBOX_CLIENT_SECRET="${{ secrets.OZON_SANDBOX_CLIENT_SECRET }}"
+```
+
+### 已忽略的文件
+
+`.gitignore` 覆盖了常见的凭据载体：
+
+```
+sandbox.properties      *.asc / *.rev / *.gpg    GPG 私钥
+.env / .env.*           *.key / *.pem
+secrets/                application-local.yml
+```
+
+### 如果不慎泄露
+
+1. 立刻到 [Ozon 卖家后台](https://seller.ozon.ru) 重置 API 密钥 / Client Secret
+2. 如果已 `push`，仅删除文件**不够** —— Git 历史里仍有记录，需要
+   `git filter-repo` 重写历史并强制推送，同时通知协作者重新克隆
+3. Maven Central 的 GPG 私钥泄露需吊销密钥（见 [gpg-key-backup.md](docs/gpg-key-backup.md)）
+
+---
+
 ## 限制
 
 - **未在真实 Ozon 生产环境验证**：测试基于模拟服务器；可用 [官方沙箱](docs/http-and-testing.md#连真实-ozon-沙箱可选) 做集成验证（需自备凭据）。

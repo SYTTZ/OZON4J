@@ -44,5 +44,23 @@ build/
 # 翻译过程产物：译文缓存保留（可复用、便于增量），模型文件不入库
 /tools/translate/*.log
 
-### 本地沙箱凭据（勿提交） ###
+### 本地配置与密钥（绝不提交）###
+# 沙箱/测试凭据
 sandbox.properties
+**/sandbox.properties
+*.properties.local
+.env
+.env.*
+
+# GPG 私钥与证书（发布签名用）
+*.asc
+*.rev
+*.gpg
+*.key
+*.pem
+secrets/
+
+# 其他常见凭据文件
+credentials*.json
+application-local.yml
+application-local.properties

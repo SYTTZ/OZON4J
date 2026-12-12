@@ -19,7 +19,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p><b>未配置凭据时整类自动跳过</b>，不影响常规构建。</p>
  *
- * <h2>怎么配凭据（任选一种）</h2>
+ * <h2>⚠️ 凭据安全</h2>
+ * <p><b>不要把 Client ID / Secret 写在这个文件里</b>——这个类会提交到仓库。
+ * 凭据只放 {@code sandbox.properties}（已 .gitignore）或 CI secrets。</p>
+ *
+ * <h2>怎么配凭据</h2>
  *
  * <p><b>方式一：项目根目录放 {@code sandbox.properties}</b>（推荐）</p>
  * <pre>
@@ -35,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * export OZON_SANDBOX_CLIENT_SECRET=...
  * </pre>
  *
- * <p><b>方式三：在普通 main 方法里直接调</b></p>
+ * <p><b>方式三：从配置中心读取后传参</b>（不要在调用处写死）</p>
  * <pre>
  * try (OzonSandbox sb = OzonSandbox.withCredentials("你的 Client ID", "你的 Client Secret")) {
  *     System.out.println(sb.client().sellerInfoApi().sellerInfo().getCompany().getName());

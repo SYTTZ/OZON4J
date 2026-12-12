@@ -27,27 +27,26 @@ import java.util.Optional;
  * <p>与 {@link OzonTestServer}（进程内假服务器，确定性测试）互补：
  * 这里连的是真实 Ozon，验证「SDK 与服务端是否兼容」。</p>
  *
- * <h2>凭据配置（三种方式，按优先级）</h2>
+ * <h2>凭据配置</h2>
  *
- * <p><b>1. 代码直接给（最简单）</b></p>
+ * <p><b>⚠️ 绝不要把凭据写进代码或提交到仓库。</b>泄露后请立刻到 Ozon 卖家后台重置。</p>
+ *
+ * <p><b>推荐：本地 {@code sandbox.properties}</b>（已在 .gitignore 中）</p>
+ * <p>项目根目录创建该文件：</p>
  * <pre>
- * OzonSandbox sandbox = OzonSandbox.withCredentials("你的 Client ID", "你的 Client Secret");
- * OzonClient client = sandbox.client();
+ * client.id=your-client-id
+ * client.secret=your-client-secret
  * </pre>
+ * <p>然后直接 {@code OzonSandbox.open()}，无需任何环境变量。</p>
  *
- * <p><b>2. 本地配置文件（推荐，不进 Git）</b></p>
- * <p>在项目根目录放 {@code sandbox.properties}（已在 .gitignore 中）：</p>
+ * <p><b>CI：环境变量</b></p>
  * <pre>
- * client.id=你的 Client ID
- * client.secret=你的 Client Secret
- * </pre>
- * <p>然后直接 {@code OzonSandbox.open()} 即可，无需任何环境变量。</p>
- *
- * <p><b>3. 环境变量（CI 用）</b></p>
- * <pre>
- * export OZON_SANDBOX_CLIENT_ID=...
+ * export OZON_SANDBOX_CLIENT_ID=...     # 从 CI secrets 注入
  * export OZON_SANDBOX_CLIENT_SECRET=...
  * </pre>
+ *
+ * <p>{@link #withCredentials} 也可用，但只应从配置中心 / 密钥管理服务读取后传入，
+ * <b>不要在调用处写死字面量</b>。</p>
  *
  * <h2>已知限制</h2>
  * Ozon 沙箱前置了人机校验（{@code __rr}）：非浏览器客户端可能收到 307 而非 API 响应。
