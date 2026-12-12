@@ -1,6 +1,13 @@
 # ozon4j-test
 
-Ozon SDK 的**测试支持模块**：提供一个假的 Ozon 服务器，用于在自己的单元测试里模拟接口响应。
+Ozon SDK 的**测试支持模块**，提供两个互补的能力：
+
+| 能力 | 类 | 用途 |
+| --- | --- | --- |
+| **假 Ozon 服务器** | `OzonTestServer` | 单元测试：确定性强、零网络、可断言请求 |
+| **真实沙箱连接** | `OzonSandbox` | 集成测试：验证 SDK 与真实 Ozon 是否兼容 |
+
+`OzonTestServer` 的特点：
 
 - **零第三方依赖**：基于 JDK 自带 `com.sun.net.httpserver.HttpServer`，不引入 OkHttp / MockWebServer（因此不会带进 `kotlin-stdlib`）
 - 内置**真实 Ozon 响应样本**（成功 / 400 / 429 / 500 / 各种错误体形态）
@@ -151,6 +158,95 @@ void worksWithEveryHttpClient(HttpClientKind kind) throws Exception {
 ### `OzonStub`
 
 `OzonStub.ok(json)` / `json(status, json)` / `text(body)` / `text(status, body)`
+
+## 连真实 Ozon 沙箱
+
+`OzonTestServer` 是假的。如果要验证「SDK 与真实 Ozon 是否兼容」，用 `OzonSandbox` 连官方沙箱。
+
+### ⚠️ 凭据安全
+
+**不要把 Client ID / Secret 写进代码或提交到仓库。** 泄露后请立刻到
+[Ozon 卖家后台](https://seller.ozon.ru) 重置。
+
+### 配置凭据
+
+在**本模块目录**创建 `sandbox.properties`（即 `ozon4j-test/sandbox.properties`）：
+
+```properties
+client.id=your-client-id
+client.secret=your-client-secret
+# 可选，默认就是官方沙箱
+# base.url=https://api-seller-sandbox.ozon.ru
+```
+
+该文件已被 `.gitignore` 忽略（规则 `**/sandbox.properties`），不会进入版本库。
+
+> 也支持环境变量 `OZON_SANDBOX_CLIENT_ID` / `OZON_SANDBOX_CLIENT_SECRET`（CI 用），
+> 但本地开发优先用上面这个文件。
+
+### 用法
+
+```java
+import io.github.syttz.ozon4j.test.OzonSandbox;
+
+try (OzonSandbox sandbox = OzonSandbox.open()) {   // 自动读取 sandbox.properties
+    OzonClient client = sandbox.client();
+    var info = client.sellerInfoApi().sellerInfo();
+    System.out.println(info.getCompany().getName());
+}
+```
+
+指定 HTTP 实现：
+
+```java
+try (OzonSandbox sandbox = OzonSandbox.open(HttpClientKind.OK_HTTP)) {
+    ...
+}
+```
+
+### 凭据加载顺序
+
+1. `sandbox.properties`（依次找：当前目录 → `ozon4j-test/` → 上一级）
+2. 环境变量 `OZON_SANDBOX_CLIENT_ID` + `OZON_SANDBOX_CLIENT_SECRET`
+
+都没有时 `open()` 会抛出带指引的异常。
+
+### OAuth 换取令牌
+
+沙箱走 OAuth2 client_credentials，`OzonSandbox` 内部会调用：
+
+```
+POST https://api-seller-sandbox.ozon.ru/oauth/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_id=...&client_secret=...
+```
+
+拿到 `access_token` 后用 `Authorization: Bearer <token>` 访问 API。
+SDK 侧通过 `OzonClientConfig.accessToken(...)` 支持这种鉴权。
+
+### 集成测试
+
+`OzonSandboxIT` 是本模块的集成测试：
+
+```bash
+mvn test -Dtest=OzonSandboxIT
+```
+
+- 类名以 `IT` 结尾，`mvn test` 默认**不会**执行
+- 未配置凭据时整类跳过
+- 覆盖：凭据加载、OAuth 令牌获取、`sellerInfo` 端到端、错误令牌、4 种 HTTP 实现
+
+### 已知限制
+
+| 项 | 说明 |
+| --- | --- |
+| **人机校验** | 沙箱前置 `__rr` 反爬，非浏览器客户端可能收到 **307** 而非 API 响应 |
+| 网络依赖 | 需要能访问 `api-seller-sandbox.ozon.ru` |
+| 数据不稳定 | 沙箱数据会变，不适合做确定性断言 |
+
+遇到 307 时 `OzonSandbox` 会抛 `IllegalStateException` 并说明原因，不会静默失败。
+这种情况下请换网络环境重试，或改用 `OzonTestServer` 做单元测试。
 
 ## 说明
 

@@ -187,14 +187,25 @@ public final class OzonSandbox implements AutoCloseable {
         return Optional.empty();
     }
 
-    /** 依次尝试：工作目录、项目根目录（模块上一级）。 */
+    /** 模块目录名，配置文件放在这里。 */
+    public static final String MODULE_DIR = "ozon4j-test";
+
+    /**
+     * 按优先级查找配置文件。
+     *
+     * <p>配置文件属于 {@code ozon4j-test} 模块，因此优先在模块目录里找；
+     * 同时兼容在模块目录内直接执行测试（工作目录就是模块目录）的情形。</p>
+     */
     private static java.util.List<Path> configFileCandidates() {
         java.util.List<Path> list = new java.util.ArrayList<>();
+        // 1) 当前就在模块目录里
         list.add(Path.of(CONFIG_FILE));
-        Path parent = Path.of("..", CONFIG_FILE);
-        list.add(parent);
-        Path grand = Path.of("..", "..", CONFIG_FILE);
-        list.add(grand);
+        // 2) 从仓库根目录执行：ozon4j-test/sandbox.properties
+        list.add(Path.of(MODULE_DIR, CONFIG_FILE));
+        // 3) 从模块子目录执行（最多退两级）
+        list.add(Path.of("..", CONFIG_FILE));
+        list.add(Path.of("..", MODULE_DIR, CONFIG_FILE));
+        list.add(Path.of("..", "..", MODULE_DIR, CONFIG_FILE));
         return list;
     }
 

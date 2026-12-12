@@ -199,14 +199,9 @@ ozon:
 
 ### 沙箱集成测试
 
-在项目根目录创建 `sandbox.properties`（**已在 `.gitignore` 中**）：
+配置方式、OAuth 流程与已知限制见 **[ozon4j-test/README.md](ozon4j-test/README.md#连真实-ozon-沙箱)**。
 
-```properties
-client.id=your-client-id
-client.secret=your-client-secret
-```
-
-CI 里用 secrets 注入环境变量：
+凭据放在 `ozon4j-test/sandbox.properties`（已忽略），或 CI secrets 注入环境变量：
 
 ```bash
 export OZON_SANDBOX_CLIENT_ID="${{ secrets.OZON_SANDBOX_CLIENT_ID }}"

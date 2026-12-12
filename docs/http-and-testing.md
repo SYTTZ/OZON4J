@@ -53,74 +53,20 @@ HttpClientKind type = c.getRequestType();
 
 ## 连真实 Ozon 沙箱（可选）
 
-`OzonTestServer` 是进程内的假服务器。如果要验证「SDK 与真实 Ozon 是否兼容」，
-可以用 `ozon4j-test` 提供的 `OzonSandbox` 连官方沙箱。
-
-### 准备凭据（任选一种）
-
-**方式一：项目根目录 `sandbox.properties`**（推荐，已加入 .gitignore）
-
-```properties
-client.id=你的 Client ID
-client.secret=你的 Client Secret
-```
-
-**方式二：环境变量**（CI 用）
-
-```bash
-export OZON_SANDBOX_CLIENT_ID=...
-export OZON_SANDBOX_CLIENT_SECRET=...
-```
-
-**方式三：代码里直接给**
+`ozon4j-test` 提供 `OzonSandbox`，用于验证「SDK 与真实 Ozon 是否兼容」：
 
 ```java
-OzonSandbox sandbox = OzonSandbox.withCredentials("你的 Client ID", "你的 Client Secret");
-```
-
-### 用法
-
-```java
-try (OzonSandbox sandbox = OzonSandbox.open()) {     // 自动读 sandbox.properties 或环境变量
+try (OzonSandbox sandbox = OzonSandbox.open()) {     // 自动读 ozon4j-test/sandbox.properties
     OzonClient client = sandbox.client();
-    var info = client.sellerInfoApi().sellerInfo();
-    System.out.println(info.getCompany().getName());
+    System.out.println(client.sellerInfoApi().sellerInfo().getCompany().getName());
 }
 ```
 
-### 关于 OAuth 令牌
+凭据放在 `ozon4j-test/sandbox.properties`（已 `.gitignore`），或环境变量
+`OZON_SANDBOX_CLIENT_ID` / `OZON_SANDBOX_CLIENT_SECRET`。
 
-SDK 支持两种鉴权方式，`accessToken` 优先：
-
-```java
-// 常规：Client-Id + Api-Key
-OzonClientConfig.builder().clientId("...").apiKey("...").build();
-
-// OAuth：Bearer 令牌（沙箱 / 私密应用）
-OzonClientConfig.builder()
-        .baseUrl("https://api-seller-sandbox.ozon.ru")
-        .accessToken("从 /oauth/token 拿到的令牌")
-        .build();
-```
-
-### 已知限制
-
-| 项 | 说明 |
-| --- | --- |
-| **人机校验** | 沙箱前置 `__rr` 反爬，非浏览器客户端可能收到 307 而非 API 响应 |
-| 网络依赖 | 需要能访问 `api-seller-sandbox.ozon.ru` |
-| 数据不稳定 | 沙箱数据会变，不适合做确定性断言 |
-
-遇到 307 时 `OzonSandbox` 会抛出带说明的 `IllegalStateException`，不会静默失败。
-
-因此它是**可选的集成测试**：`OzonSandboxIT` 只在设置了 `OZON_SANDBOX_CLIENT_ID`
-环境变量时才运行，否则自动跳过，不影响常规构建。
-
-```bash
-mvn test -Dtest=OzonSandboxIT     # 只跑沙箱集成测试（类名 IT 结尾，常规 mvn test 不含）
-```
-
-无凭据时整类跳过，不影响 `mvn test`。
+完整说明（OAuth 流程、加载顺序、307 反爬限制）见
+**[ozon4j-test/README.md](../ozon4j-test/README.md#连真实-ozon-沙箱)**。
 
 ## 在测试中模拟 Ozon
 
