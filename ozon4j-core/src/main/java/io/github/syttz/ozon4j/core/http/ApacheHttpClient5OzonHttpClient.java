@@ -68,7 +68,7 @@ public final class ApacheHttpClient5OzonHttpClient extends AbstractOzonHttpClien
 
     @Override
     public HttpClientKind kind() {
-        return HttpClientKind.HTTP_COMPONENTS;
+        return HttpClientKind.APACHE_HTTP;
     }
 
     @Override

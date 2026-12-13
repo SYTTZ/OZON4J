@@ -7,7 +7,7 @@
 | `JDK_HTTP`（默认） | `JdkOzonHttpClient` | 无 | JDK 17 自带，**零第三方依赖** |
 | `JODD_HTTP` | `JoddOzonHttpClient` | `org.jodd:jodd-http` | 轻量 |
 | `OK_HTTP` | `OkHttpOzonHttpClient` | `com.squareup.okhttp3:okhttp` | 生态最广 |
-| `HTTP_COMPONENTS` | `ApacheHttpClient5OzonHttpClient` | `org.apache.httpcomponents.client5:httpclient5` | Apache HC5 |
+| `APACHE_HTTP` | `ApacheHttpClient5OzonHttpClient` | `org.apache.httpcomponents.client5:httpclient5` | Apache HC5 |
 
 除 `JDK_HTTP` 外都需自行引入依赖（SDK 里声明为 `provided`）：
 

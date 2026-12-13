@@ -61,12 +61,14 @@ OzonClientConfig.builder()
 
 ## HTTP 实现
 
+命名统一为「库名 + `_HTTP`」：
+
 | `HttpClientKind` | 依赖 | 说明 |
 | --- | --- | --- |
 | `JDK_HTTP`（默认） | 无 | `java.net.http`，零第三方依赖 |
 | `JODD_HTTP` | `org.jodd:jodd-http` | 轻量 |
 | `OK_HTTP` | `com.squareup.okhttp3:okhttp` | 生态成熟，可复用拦截器/连接池 |
-| `HTTP_COMPONENTS` | `org.apache.httpcomponents.client5:httpclient5` | Apache HC5 |
+| `APACHE_HTTP` | `org.apache.httpcomponents.client5:httpclient5` | Apache HC5 |
 
 除 `JDK_HTTP` 外均为 `optional` 依赖，通过**反射加载**：不引入就不会触发类加载。
 

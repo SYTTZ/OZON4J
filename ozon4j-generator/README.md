@@ -118,7 +118,7 @@ client.postRaw("/v1/raw", "{\"id\":1}");
 | 二进制响应 | PDF/PNG 等直接返回 **`byte[]`**（不做 Base64，避免非 UTF-8 字节损坏） |
 | multipart | 2 个上传接口用 `MultipartBody` 组装文件与文本分片 |
 | 已下线接口 | 服务端仍返回 404 的接口自动打 `@deprecated` 并注明替代版本（25 个） |
-| HTTP 实现 | 默认 `JDK_HTTP`（零第三方依赖）；另有 `JODD_HTTP` / `OK_HTTP` / `HTTP_COMPONENTS`，均需自行引入 |
+| HTTP 实现 | 默认 `JDK_HTTP`（零第三方依赖）；另有 `JODD_HTTP` / `OK_HTTP` / `APACHE_HTTP`，均需自行引入 |
 | Spring | `ozon4j-spring-boot-starter` 自动装配 `OzonClient`，配置项见 `OzonProperties` |
 
 ## 为什么不用现成的 openapi-generator

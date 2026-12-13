@@ -148,7 +148,7 @@ ozon:
 | `JDK_HTTP`（默认） | 无 | 零第三方依赖 |
 | `JODD_HTTP` | `jodd-http` | 轻量 |
 | `OK_HTTP` | `okhttp` | 生态最广 |
-| `HTTP_COMPONENTS` | `httpclient5` | Apache HC5 |
+| `APACHE_HTTP` | `httpclient5` | Apache HC5 |
 
 除 `JDK_HTTP` 外需自行引入依赖。OkHttp 会带进 `kotlin-stdlib`。
 

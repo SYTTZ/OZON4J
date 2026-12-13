@@ -66,12 +66,14 @@ public class SellerService {
 
 ## HTTP 实现切换
 
+命名统一为「库名 + `_HTTP`」：
+
 | 值 | 依赖 | 说明 |
 | --- | --- | --- |
 | `JDK_HTTP`（默认） | 无，JDK 17 自带 | 零第三方依赖，不引入 kotlin-stdlib |
 | `JODD_HTTP` | 需自行引入 `org.jodd:jodd-http` | 轻量，API 简洁 |
 | `OK_HTTP` | 需自行引入 `com.squareup.okhttp3:okhttp` | 复用企业已有的代理 / 拦截器 / 连接池 |
-| `HTTP_COMPONENTS` | 需自行引入 `org.apache.httpcomponents.client5:httpclient5` | Apache HC5，适合已有 Apache 生态的项目 |
+| `APACHE_HTTP` | 需自行引入 `org.apache.httpcomponents.client5:httpclient5` | Apache HC5，适合已有 Apache 生态的项目 |
 
 除 `JDK_HTTP` 外的实现都通过**反射加载**：未选择它时不会触发类加载，
 所以不引入对应依赖也能正常使用。

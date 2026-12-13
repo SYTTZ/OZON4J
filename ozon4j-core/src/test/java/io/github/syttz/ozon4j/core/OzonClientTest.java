@@ -261,8 +261,8 @@ class OzonClientTest {
                 assertEquals(kind, executor.kind(), "实现类型应为 " + kind);
             }
         }
-        // JDK_HTTP + JODD_HTTP + OK_HTTP + HTTP_COMPONENTS
-        // （不提供 APACHE_HTTP：HC4 已老旧，新项目无存量包袱）
+        // JDK_HTTP + JODD_HTTP + OK_HTTP + APACHE_HTTP（HC5）
+        // HC4 已停止维护，只保留 HC5，故 Apache 只有一种实现
         assertEquals(4, HttpClientKind.values().length);
     }
 

@@ -22,7 +22,7 @@ public final class OzonHttpClients {
                     "jodd-http", "org.jodd:jodd-http");
             case OK_HTTP -> createOptional("io.github.syttz.ozon4j.core.http.OkHttpOzonHttpClient", config,
                     "okhttp", "com.squareup.okhttp3:okhttp");
-            case HTTP_COMPONENTS -> createOptional("io.github.syttz.ozon4j.core.http.ApacheHttpClient5OzonHttpClient", config,
+            case APACHE_HTTP -> createOptional("io.github.syttz.ozon4j.core.http.ApacheHttpClient5OzonHttpClient", config,
                     "httpclient5", "org.apache.httpcomponents.client5:httpclient5");
         };
     }
