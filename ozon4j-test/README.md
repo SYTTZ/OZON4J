@@ -33,13 +33,22 @@ Ozon SDK 的**测试支持模块**：连真实 Ozon / LOTMI 环境，按业务�
 | `WarehouseRealTest` | 仓库列表 v2、配送方式、无效商品仓库 |
 | `PostingRealTest` | FBS/FBO/FBP 订单与取消原因 |
 | `FinanceRealTest` | 财务应计类型、报表列表与创建 |
+| **`ProductLifecycleRealTest`** | **商品完整生命周期：创建 → 轮询导入结果 → 列表 → 删除** |
 
 共同基类 `RealApiTestBase` 负责读凭据、建客户端。未配置凭据时**整类跳过**。
 
-### 只做可回滚的操作
+### 写操作：可完整回滚
 
-测试只读取数据，不做不可回滚的写操作（改价格、发货、订单状态变更）——
-那些会真实改动店铺且无法撤销。
+除只读用例，只有 `ProductLifecycleRealTest` 会写数据，且**完全可回滚**：
+
+1. 创建商品（offer_id 带唯一时间戳，售价 999999 CNY 避免误售）
+2. 轮询导入结果拿到 product_id
+3. 删除商品并断言 `isDeleted=true`
+4. `@AfterEach` 兜底清理——**用例失败也保证删除**
+
+实测每次跑完店铺商品总数回到 0。
+
+不可回滚的操作（改价格、发货、订单状态变更）不做。
 
 ### 运行
 
