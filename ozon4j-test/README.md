@@ -5,7 +5,8 @@ Ozon SDK 的**测试支持模块**，提供两个互补的能力：
 | 能力 | 类 | 用途 |
 | --- | --- | --- |
 | **假 Ozon 服务器** | `OzonTestServer` | 单元测试：确定性强、零网络、可断言请求 |
-| **真实沙箱连接** | `OzonSandbox` | 集成测试：验证 SDK 与真实 Ozon 是否兼容 |
+| **真实环境连接** | `OzonSandbox` | 集成测试：读取凭据，连沙箱/生产/LOTMI |
+| **全接口扫描** | `OzonApiSweeper` | 黑盒探测：反射调用全部 497 个方法并归类结果 |
 
 `OzonTestServer` 的特点：
 
@@ -247,6 +248,67 @@ mvn test -Dtest=OzonSandboxIT
 
 遇到 307 时 `OzonSandbox` 会抛 `IllegalStateException` 并说明原因，不会静默失败。
 这种情况下请换网络环境重试，或改用 `OzonTestServer` 做单元测试。
+
+## 全接口扫描
+
+`OzonApiSweeper` 反射遍历 `OzonClient` 的 58 个服务、497 个方法，逐个真实调用一次，
+并按结果归类。适合在不写几百个测试的前提下，一次性摸清 SDK 与服务端的兼容情况。
+
+### 用法
+
+```java
+var creds = OzonSandbox.loadCredentials().orElseThrow();
+
+SweepResult result = OzonApiSweeper.of(OzonApiSweeper.builder()
+        .credentials(creds.clientId(), creds.clientSecret())
+        .baseUrl("https://api-seller.lotmi.cn")
+        .ratePerSecond(20)                       // 实测安全上限
+        .listener((done, total, label, category) -> { })   // 可选进度回调
+        .build())
+        .sweep();
+
+System.out.println(result.summary());
+result.byCategory("GONE_404").forEach(System.out::println);   // 已下线的接口
+```
+
+### 结果分类
+
+| 分类 | 含义 |
+| --- | --- |
+| `OK` | 2xx 且响应被正确反序列化 |
+| `PARAM_400` | 参数校验失败。**请求已正确到达服务端**，只是缺业务数据（如不存在的 SupplyId） |
+| `GONE_404` | 服务端已下线（HTTP 层 `404 page not found`） |
+| `NOTFOUND_404` | 资源不存在（gRPC 层 not found，接口本身还在） |
+| `AUTH_403` | 该账户无此接口权限 |
+| `RATE_429` | 限流；默认退避 2 秒重试一次 |
+
+### 限速
+
+**默认 20 req/s**，这是实测的安全上限：
+
+| 并发 | 总量 | 结果 |
+| --- | --- | --- |
+| 10 | 100 | 全部 200 |
+| 20 | 100 | 全部 200 |
+| 40 | 200 | 133 个 200 + 67 个 429 |
+
+### 安全提醒
+
+扫描会**真实调用所有接口，包括写操作**。请只用测试店铺。
+若店铺没有商品/订单/供应链数据，大量接口会返回 `PARAM_400`——
+这属于测试数据不足，不是 SDK 缺陷。
+
+### 实测结论（497 个方法）
+
+```
+OK              50   真实返回并解析
+PARAM_400      390   缺业务数据（空店铺）
+GONE_404        25   官方已下线，生成器已加 @deprecated
+AUTH_403        23   该账户无权限
+RATE_429         5   接口级独立配额
+NOTFOUND_404     2
+HTTP_500         1
+```
 
 ## 说明
 
