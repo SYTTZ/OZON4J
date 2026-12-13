@@ -137,7 +137,7 @@ class OzonSandboxIT {
         String fromLotmi;
         String fromProd;
         try (OzonClient lotmi = client(OzonEnvironment.LOTMI, credentials);
-             OzonClient prod = client(OzonEnvironment.PRODUCTION, credentials)) {
+             OzonClient prod = client(OzonEnvironment.OZON, credentials)) {
             fromLotmi = lotmi.sellerInfoApi().sellerInfo().getCompany().getName();
             fromProd = prod.sellerInfoApi().sellerInfo().getCompany().getName();
         }

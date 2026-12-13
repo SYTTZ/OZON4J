@@ -20,7 +20,7 @@ ozon:
   api-key: "xxxxxxxx-xxxx"     # 必填，请求头 Api-Key
 
   # 环境二选一：environment 更直观，base-url 更灵活
-  environment: LOTMI                     # PRODUCTION | LOTMI | SANDBOX
+  environment: LOTMI                     # OZON | LOTMI | SANDBOX
   base-url: https://api-seller.ozon.ru   # 默认值；设置 environment 时以它为准
 
   # 以下均可选
@@ -35,7 +35,7 @@ ozon:
 
 | `ozon.environment` | 地址 | 用途 |
 | --- | --- | --- |
-| `PRODUCTION` | `https://api-seller.ozon.ru` | Ozon 全球站（默认） |
+| `OZON`（默认） | `https://api-seller.ozon.ru` | Ozon 全球站 |
 | `LOTMI` | `https://api-seller.lotmi.cn` | **Ozon 面向中国的跨境平台** |
 | `SANDBOX` | `https://api-seller-sandbox.ozon.ru` | 测试用沙箱 |
 

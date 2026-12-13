@@ -412,14 +412,14 @@ class OzonClientTest {
 
     @Test
     void environmentIsDetectedFromBaseUrl() {
-        assertEquals(OzonEnvironment.PRODUCTION,
+        assertEquals(OzonEnvironment.OZON,
                 OzonEnvironment.fromUrl("https://api-seller.ozon.ru"));
         assertEquals(OzonEnvironment.LOTMI,
                 OzonEnvironment.fromUrl("https://api-seller.lotmi.cn/"));
         assertEquals(OzonEnvironment.SANDBOX,
                 OzonEnvironment.fromUrl("https://api-seller-sandbox.ozon.ru"));
-        // 自定义地址归为 PRODUCTION（无法识别时）
-        assertEquals(OzonEnvironment.PRODUCTION,
+        // 自定义地址归为 OZON（无法识别时）
+        assertEquals(OzonEnvironment.OZON,
                 OzonEnvironment.fromUrl("https://custom.example.com"));
     }
 

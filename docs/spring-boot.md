@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | `ozon.client-id` | — | **必填**，Client-Id |
 | `ozon.api-key` | — | **必填**，Api-Key |
-| `ozon.environment` | — | 预置环境：`PRODUCTION` / **`LOTMI`**（中国跨境）/ `SANDBOX` |
+| `ozon.environment` | — | 预置环境：`OZON`（默认）/ **`LOTMI`**（中国跨境）/ `SANDBOX` |
 | `ozon.base-url` | `https://api-seller.ozon.ru` | 服务地址（`environment` 优先） |
 | `ozon.enabled` | `true` | 设为 `false` 关闭自动配置 |
 | `ozon.http-client` | `JDK_HTTP` | `JDK_HTTP` / `JODD_HTTP` / `OK_HTTP` / `HTTP_COMPONENTS` |
@@ -43,7 +43,7 @@ Ozon 有三套 API 端点，**接口契约完全一致**（同样的路径、`Cl
 
 | 环境 | 地址 | 用途 |
 | --- | --- | --- |
-| `PRODUCTION` | `https://api-seller.ozon.ru` | Ozon 全球站 |
+| `OZON`（默认） | `https://api-seller.ozon.ru` | Ozon 全球站 |
 | **`LOTMI`** | `https://api-seller.lotmi.cn` | **Ozon 面向中国的跨境平台** |
 | `SANDBOX` | `https://api-seller-sandbox.ozon.ru` | 全球站沙箱 |
 

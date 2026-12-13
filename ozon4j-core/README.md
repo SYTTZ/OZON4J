@@ -46,7 +46,7 @@ try {
 
 | 枚举 | 地址 | 用途 |
 | --- | --- | --- |
-| `OzonEnvironment.PRODUCTION` | `api-seller.ozon.ru` | Ozon 全球站 |
+| `OzonEnvironment.OZON`（默认） | `api-seller.ozon.ru` | Ozon 全球站 |
 | `OzonEnvironment.LOTMI` | `api-seller.lotmi.cn` | **Ozon 面向中国的跨境平台** |
 | `OzonEnvironment.SANDBOX` | `api-seller-sandbox.ozon.ru` | 测试沙箱 |
 

@@ -89,7 +89,7 @@ try {
 | --- | --- | --- |
 | `ozon.client-id` | — | **必填** |
 | `ozon.api-key` | — | **必填** |
-| `ozon.environment` | — | 预置环境：`PRODUCTION` / **`LOTMI`**（中国跨境）/ `SANDBOX` |
+| `ozon.environment` | — | 预置环境：`OZON`（默认）/ **`LOTMI`**（中国跨境）/ `SANDBOX` |
 | `ozon.base-url` | `https://api-seller.ozon.ru` | 服务地址 |
 | `ozon.enabled` | `true` | 关闭自动配置 |
 | `ozon.http-client` | `JDK_HTTP` | 见下方 HTTP 实现 |

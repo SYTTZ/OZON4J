@@ -16,7 +16,7 @@ import java.time.Duration;
  *   api-key: "xxxxxxxx-xxxx-..."
  *   # 以下都是可选
  *   # 二选一：environment 或 base-url（environment 更直观）
- *   environment: LOTMI        # PRODUCTION / LOTMI / SANDBOX
+ *   environment: LOTMI        # OZON / LOTMI / SANDBOX
  *   base-url: https://api-seller.ozon.ru
  *   call-timeout: 60s
  *   max-retries: 3
@@ -33,7 +33,7 @@ public class OzonProperties {
     private String apiKey;
 
     /**
-     * 预置环境：{@code PRODUCTION} / {@code LOTMI}（中国跨境）/ {@code SANDBOX}。
+     * 预置环境：{@code OZON} / {@code LOTMI}（中国跨境）/ {@code SANDBOX}。
      * 设置后覆盖 {@link #baseUrl}。凭据在生产与 LOTMI 间通用。
      */
     private OzonEnvironment environment;

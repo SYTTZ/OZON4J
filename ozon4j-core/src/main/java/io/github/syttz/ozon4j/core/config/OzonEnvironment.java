@@ -10,13 +10,13 @@ package io.github.syttz.ozon4j.core.config;
  * <table border="1">
  *   <caption>环境对照</caption>
  *   <tr><th>枚举</th><th>地址</th><th>用途</th></tr>
- *   <tr><td>{@link #PRODUCTION}</td><td>api-seller.ozon.ru</td><td>Ozon 全球站生产环境</td></tr>
+ *   <tr><td>{@link #OZON}</td><td>api-seller.ozon.ru</td><td>Ozon 全球站</td></tr>
  *   <tr><td>{@link #LOTMI}</td><td>api-seller.lotmi.cn</td><td><b>LOTMI</b>：Ozon 面向中国的跨境平台</td></tr>
  *   <tr><td>{@link #SANDBOX}</td><td>api-seller-sandbox.ozon.ru</td><td>全球站沙箱，用于测试</td></tr>
  * </table>
  *
  * <pre>
- * // 连 LOTMI（中国跨境）
+ * // 默认就是 Ozon 全球站；要连 LOTMI（中国跨境）时：
  * OzonClientConfig.builder()
  *         .environment(OzonEnvironment.LOTMI)     // 等价于 .baseUrl(OzonEnvironment.LOTMI.url())
  *         .clientId("...").apiKey("...")
@@ -29,7 +29,7 @@ package io.github.syttz.ozon4j.core.config;
 public enum OzonEnvironment {
 
     /** Ozon 全球站生产环境。 */
-    PRODUCTION("https://api-seller.ozon.ru", "Ozon 全球站"),
+    OZON("https://api-seller.ozon.ru", "Ozon 全球站"),
 
     /** LOTMI：Ozon 面向中国的跨境平台。 */
     LOTMI("https://api-seller.lotmi.cn", "LOTMI 中国跨境平台"),
@@ -60,7 +60,7 @@ public enum OzonEnvironment {
         return displayName;
     }
 
-    /** 按地址反查环境；不匹配任何预置环境时返回 {@link #PRODUCTION}。 */
+    /** 按地址反查环境；不匹配任何预置环境时返回 {@link #OZON}。 */
     public static OzonEnvironment fromUrl(String url) {
         if (url != null) {
             String normalized = url.strip();
@@ -73,8 +73,20 @@ public enum OzonEnvironment {
                 }
             }
         }
-        return PRODUCTION;
+        return OZON;
     }
+
+    /**
+     * 兼容别名，等同 {@link #OZON}。
+     *
+     * <p>0.2.1 里这个名字叫 {@code PRODUCTION}，但它实际指的是 Ozon 全球站
+     * （与 LOTMI、沙箱并列），叫 {@code OZON} 更准确，故 0.2.2 起改名。
+     * 保留此别名以免使用者的旧代码编译失败。</p>
+     *
+     * @deprecated 用 {@link #OZON} 代替
+     */
+    @Deprecated
+    public static final OzonEnvironment PRODUCTION = OZON;
 
     @Override
     public String toString() {

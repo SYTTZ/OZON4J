@@ -103,7 +103,7 @@ public final class OzonClientConfig {
         return okHttpClient;
     }
 
-    /** 当前 baseUrl 对应的预置环境；自定义地址时返回 {@link OzonEnvironment#PRODUCTION}。 */
+    /** 当前 baseUrl 对应的预置环境；自定义地址时返回 {@link OzonEnvironment#OZON}。 */
     public OzonEnvironment getEnvironment() {
         return OzonEnvironment.fromUrl(baseUrl);
     }
