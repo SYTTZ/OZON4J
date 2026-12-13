@@ -89,6 +89,7 @@ try {
 | --- | --- | --- |
 | `ozon.client-id` | — | **必填** |
 | `ozon.api-key` | — | **必填** |
+| `ozon.environment` | — | 预置环境：`PRODUCTION` / **`LOTMI`**（中国跨境）/ `SANDBOX` |
 | `ozon.base-url` | `https://api-seller.ozon.ru` | 服务地址 |
 | `ozon.enabled` | `true` | 关闭自动配置 |
 | `ozon.http-client` | `JDK_HTTP` | 见下方 HTTP 实现 |
@@ -97,6 +98,21 @@ try {
 | `ozon.retry-base-millis` | `500` | 重试退避基数 |
 
 ---
+
+## LOTMI 中国跨境
+
+**LOTMI** 是 Ozon 面向中国的跨境平台，API 在 `api-seller.lotmi.cn`。
+接口契约与全球站**完全一致**，切换只需一行配置：
+
+```yaml
+ozon:
+  environment: LOTMI
+  client-id: "你的 LOTMI Client-Id"
+  api-key: "你的 LOTMI Api-Key"
+```
+
+> LOTMI 与全球站的凭据**不通用**，需在各自后台单独申请。
+> 详见 [Spring Boot 集成](docs/spring-boot.md#环境切换含-lotmi-中国跨境)。
 
 ## 服务一览
 

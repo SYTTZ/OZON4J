@@ -1,6 +1,7 @@
 package io.github.syttz.ozon4j.spring.autoconfigure;
 
 import io.github.syttz.ozon4j.core.config.OzonClientConfig;
+import io.github.syttz.ozon4j.core.config.OzonEnvironment;
 import io.github.syttz.ozon4j.core.http.HttpClientKind;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
@@ -14,6 +15,8 @@ import java.time.Duration;
  *   client-id: "123456"
  *   api-key: "xxxxxxxx-xxxx-..."
  *   # 以下都是可选
+ *   # 二选一：environment 或 base-url（environment 更直观）
+ *   environment: LOTMI        # PRODUCTION / LOTMI / SANDBOX
  *   base-url: https://api-seller.ozon.ru
  *   call-timeout: 60s
  *   max-retries: 3
@@ -29,8 +32,27 @@ public class OzonProperties {
     /** Ozon API Key（请求头 Api-Key），必填。 */
     private String apiKey;
 
-    /** 网关地址，默认 https://api-seller.ozon.ru。 */
+    /**
+     * 预置环境：{@code PRODUCTION} / {@code LOTMI}（中国跨境）/ {@code SANDBOX}。
+     * 设置后覆盖 {@link #baseUrl}。LOTMI 的凭据需在 LOTMI 卖家后台单独申请。
+     */
+    private OzonEnvironment environment;
+
+    /** 网关地址，默认 https://api-seller.ozon.ru；设置了 environment 时以环境地址为准。 */
     private String baseUrl = OzonClientConfig.DEFAULT_BASE_URL;
+
+    /** 实际生效的 baseUrl（environment 优先）。 */
+    public String resolveBaseUrl() {
+        return environment != null ? environment.url() : baseUrl;
+    }
+
+    public OzonEnvironment getEnvironment() {
+        return environment;
+    }
+
+    public void setEnvironment(OzonEnvironment environment) {
+        this.environment = environment;
+    }
 
     /** 单次调用超时，默认 60 秒。 */
     private Duration callTimeout = Duration.ofSeconds(60);
@@ -45,8 +67,17 @@ public class OzonProperties {
      * HTTP 实现：默认 JDK_HTTP（零第三方依赖）；OK_HTTP 需要额外引入 okhttp。
      * name 显式指定为 http-client：Boot 对连续多个大写开头的字段名猜不出 kebab 形式。
      */
-    @org.springframework.boot.context.properties.bind.Name("http-client")
     private HttpClientKind httpClientKind = HttpClientKind.JDK_HTTP;
+
+    /**
+     * 别名 setter：让 {@code ozon.http-client} 与 {@code ozon.http-client-kind} 都能绑定。
+     *
+     * <p>Boot 3 对字段上的 {@code @Name} 不生效，因此用显式别名方法兜住常见的短写法。</p>
+     */
+    public void setHttpClient(HttpClientKind httpClientKind) {
+        // Boot 宽松绑定会先 setter(null)，此处不兜底默认值
+        this.httpClientKind = httpClientKind;
+    }
 
     public String getClientId() {
         return clientId;
@@ -111,7 +142,7 @@ public class OzonProperties {
         return OzonClientConfig.builder()
                 .clientId(clientId)
                 .apiKey(apiKey)
-                .baseUrl(baseUrl)
+                .baseUrl(resolveBaseUrl())
                 .callTimeout(callTimeout)
                 .maxRetries(maxRetries)
                 .retryBaseMillis(retryBaseMillis)

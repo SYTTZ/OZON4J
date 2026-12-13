@@ -103,6 +103,11 @@ public final class OzonClientConfig {
         return okHttpClient;
     }
 
+    /** 当前 baseUrl 对应的预置环境；自定义地址时返回 {@link OzonEnvironment#PRODUCTION}。 */
+    public OzonEnvironment getEnvironment() {
+        return OzonEnvironment.fromUrl(baseUrl);
+    }
+
     /** OAuth2 Bearer 令牌；为 null 时使用 Client-Id + Api-Key 鉴权。 */
     public String getAccessToken() {
         return accessToken;
@@ -172,6 +177,25 @@ public final class OzonClientConfig {
             this.okHttpClient = okHttpClient;
             if (okHttpClient != null) {
                 this.httpClientKind = HttpClientKind.OK_HTTP;
+            }
+            return this;
+        }
+
+        /**
+         * 指定环境（生产 / LOTMI 中国跨境 / 沙箱），等价于设置对应的 baseUrl。
+         *
+         * <pre>
+         * OzonClientConfig.builder()
+         *         .environment(OzonEnvironment.LOTMI)
+         *         .clientId("...").apiKey("...")
+         *         .build();
+         * </pre>
+         *
+         * <p>若同时调用 {@link #baseUrl(String)}，以最后调用的为准。</p>
+         */
+        public Builder environment(OzonEnvironment environment) {
+            if (environment != null) {
+                this.baseUrl = environment.url();
             }
             return this;
         }

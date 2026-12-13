@@ -3,6 +3,7 @@ package io.github.syttz.ozon4j.core;
 import io.github.syttz.ozon4j.core.api.OzonClient;
 import io.github.syttz.ozon4j.core.api.impl.OzonClientImpl;
 import io.github.syttz.ozon4j.core.config.OzonClientConfig;
+import io.github.syttz.ozon4j.core.config.OzonEnvironment;
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.http.HttpClientKind;
 import io.github.syttz.ozon4j.core.result.OzonError;
@@ -385,5 +386,59 @@ class OzonClientTest {
             return i;
         }
         return -1;
+    }
+
+    // ------------------------------------------------------------------ 环境切换
+
+    @Test
+    void environmentSetsBaseUrl() {
+        OzonClientConfig config = OzonClientConfig.builder()
+                .environment(OzonEnvironment.LOTMI)
+                .clientId("c").apiKey("k")
+                .build();
+        assertEquals("https://api-seller.lotmi.cn", config.getBaseUrl());
+        assertEquals(OzonEnvironment.LOTMI, config.getEnvironment());
+    }
+
+    @Test
+    void baseUrlOverridesEnvironment() {
+        OzonClientConfig config = OzonClientConfig.builder()
+                .environment(OzonEnvironment.LOTMI)
+                .baseUrl("https://custom.example.com")
+                .clientId("c").apiKey("k")
+                .build();
+        assertEquals("https://custom.example.com", config.getBaseUrl());
+    }
+
+    @Test
+    void environmentIsDetectedFromBaseUrl() {
+        assertEquals(OzonEnvironment.PRODUCTION,
+                OzonEnvironment.fromUrl("https://api-seller.ozon.ru"));
+        assertEquals(OzonEnvironment.LOTMI,
+                OzonEnvironment.fromUrl("https://api-seller.lotmi.cn/"));
+        assertEquals(OzonEnvironment.SANDBOX,
+                OzonEnvironment.fromUrl("https://api-seller-sandbox.ozon.ru"));
+        // 自定义地址归为 PRODUCTION（无法识别时）
+        assertEquals(OzonEnvironment.PRODUCTION,
+                OzonEnvironment.fromUrl("https://custom.example.com"));
+    }
+
+    @Test
+    void lotmiClientSendsSameAuthHeaders() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(200)
+                .setBody("{\"company\":{\"name\":\"ACME\"}}"));
+
+        try (OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
+                .environment(OzonEnvironment.LOTMI)
+                .baseUrl(server.url("/").toString())      // 指向 mock，验证请求头
+                .clientId("123").apiKey("key")
+                .build())) {
+            client.sellerInfoApi().sellerInfo();
+        }
+
+        RecordedRequest req = server.takeRequest();
+        // LOTMI 与 Ozon 用同样的认证头
+        assertEquals("123", req.getHeader("Client-Id"));
+        assertEquals("key", req.getHeader("Api-Key"));
     }
 }
