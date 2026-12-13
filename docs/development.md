@@ -156,6 +156,33 @@ mvn test
    （见 `DeadEndpoints`，共标注 25 个方法）
 4. **`/v1/warehouse/list` 等老版本在 Ozon 官方域名同样 404**，属于文档滞后而非 SDK 问题
 
+### 限流阈值实测
+
+用 `sellerInfo` 逐个压测，得到 LOTMI 的并发上限：
+
+| 并发 | 总量 | 结果 |
+| --- | --- | --- |
+| 10 | 100 | 全部 200（约 10 req/s） |
+| 20 | 100 | 全部 200（约 **20 req/s**，安全上限） |
+| 40 | 200 | 133 个 200 + **67 个 429**（超标） |
+
+**结论：安全速率约 20 req/s。** 之前按 50 req/s 扫描会导致 4-20 个请求被限流，
+降速到 20 req/s 后 429 从 20 个降到 3 个。
+
+### 接口级独立配额
+
+有 2 个接口即使**单独调用、间隔 60 秒**也持续返回 429：
+
+```
+/v1/notification/list          → 429 {"code":8,"message":"You have reached request rate limit per second"}
+/v1/product/info/subscription  → 429 {"code":8,...}
+```
+
+同一时刻 `/v1/seller/info` 返回 200，说明这不是全局限流，
+而是这两个接口在该账户上**单独的配额限制**（可能因账户等级或接口特性）。
+SDK 侧处理方式：这两个方法会抛 `OzonErrorException`（`code=8`、HTTP 429），
+调用方需自行降频或联系 Ozon 提升配额。
+
 ### 复现方式
 
 扫描程序是临时脚本，未入库。复现需要：
