@@ -172,5 +172,5 @@ mvn -pl ozon4j-core test
 
 - [ozon4j-model](../ozon4j-model/) —— 2422 个生成的 POJO
 - [ozon4j-generator](../ozon4j-generator/) —— 生成上述 client 与模型
-- [ozon4j-test](../ozon4j-test/) —— 模拟服务器与真实环境扫描
+- [ozon4j-test](../ozon4j-test/) —— 真实环境测试与全接口扫描
 - [接口文档](../docs/api/) —— 497 个接口的中文说明

@@ -144,7 +144,7 @@ class SellerServiceTest {
     static class Config {
         @Bean
         OzonClient mockClient() {
-            // 返回一个指向 OzonTestServer 的 client
+            // 返回自定义配置的 client
         }
     }
 }

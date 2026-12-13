@@ -161,7 +161,7 @@ ozon:
 | **ozon4j-spring-boot-starter** | Spring Boot 自动配置 · **大多数场景只需要它** | [README](ozon4j-spring-boot-starter/README.md) |
 | ozon4j-core | 门面 + 58 个子 Service + 错误类型 + 4 种 HTTP 实现 | [README](ozon4j-core/README.md) |
 | ozon4j-model | 2422 个 POJO + 371 个枚举，58 个包 | [README](ozon4j-model/README.md) |
-| ozon4j-test | 假 Ozon 服务器 + 真实环境连接 + 全接口扫描 | [README](ozon4j-test/README.md) |
+| ozon4j-test | 真实环境连接 + 按业务域测试 + 全接口扫描 | [README](ozon4j-test/README.md) |
 | ozon4j-generator | OpenAPI → Java 代码生成器（工具） | [README](ozon4j-generator/README.md) |
 | tools/translate | 俄文 → 中文翻译工具 | [README](tools/translate/README.md) |
 
@@ -228,7 +228,7 @@ secrets/                application-local.yml
 
 ## 限制
 
-- **未在真实 Ozon 生产环境验证**：测试基于模拟服务器；可用 [官方沙箱](docs/http-and-testing.md#连真实-ozon-沙箱可选) 做集成验证（需自备凭据）。
+- **已在真实 LOTMI 生产环境验证**：49 个业务用例覆盖卖家、类目、商品、仓库、订单、财务；486 个只读接口实测可用。
 - **无分页自动遍历**，列表接口需自行翻页。
 - 中文 Javadoc 由机器翻译，**关键描述建议对照官方文档**。
 

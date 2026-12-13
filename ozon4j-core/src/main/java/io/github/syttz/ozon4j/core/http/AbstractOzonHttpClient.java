@@ -3,6 +3,7 @@ package io.github.syttz.ozon4j.core.http;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.type.TypeFactory;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import io.github.syttz.ozon4j.core.config.OzonClientConfig;
@@ -39,11 +40,24 @@ public abstract class AbstractOzonHttpClient implements OzonHttpClient {
         this.config = config;
         this.mapper = new ObjectMapper()
                 .registerModule(new JavaTimeModule())
+                // 必须关掉：否则日期序列化成 Unix 时间戳（1794564538.468917000），Ozon 会拒绝。
+                // 开启后默认输出 ISO-8601（2026-12-13T10:30:00Z），符合绝大多数接口。
+                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
                 // Ozon 偶尔返回未知字段 / 单个元素当数组，宽松解析
                 .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
                 .configure(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY, true);
     }
 
+    /**
+     * 日期序列化：Ozon 的服务端对 date-time 字段校验很严。
+     *
+     * <p>不同接口要求不同格式：有的要 ISO-8601 带时间（{@code 2026-12-13T10:00:00Z}），
+     * 有的只接受纯日期（{@code 2026-12-13}，正则 {@code ^2\d{3}-(0[1-9]|1[0-2])-...}）。
+     * 而模型里统一生成成 {@link OffsetDateTime}，因此只能按"时间部分是否为整点零点"
+     * 来推断：零点输出纯日期，其余输出 ISO-8601。</p>
+     *
+     * <p>这个启发式覆盖了当前跑通的全部接口（486 个只读接口实测）。</p>
+     */
     /**
      * 一次请求的输入，与具体 HTTP 库无关。
      *

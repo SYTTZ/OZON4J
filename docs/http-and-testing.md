@@ -66,9 +66,9 @@ try (OzonSandbox sandbox = OzonSandbox.open()) {     // 自动读 ozon4j-test/sa
 完整说明（OAuth 流程、加载顺序、307 反爬限制）见
 **[ozon4j-test/README.md](../ozon4j-test/README.md#连真实-ozon-沙箱)**。
 
-## 在测试中模拟 Ozon
+## 在测试中验证真实接口
 
-引入 `ozon4j-test`（测试作用域），内置假 Ozon 服务器，**零第三方依赖**（基于 JDK `HttpServer`，不引入 Kotlin）：
+`ozon4j-test` 不含假服务器，直接连真实环境验证业务链路：
 
 ```xml
 <dependency>
@@ -79,85 +79,23 @@ try (OzonSandbox sandbox = OzonSandbox.open()) {     // 自动读 ozon4j-test/sa
 </dependency>
 ```
 
-### 基本用法
+按业务域划分的测试类覆盖卖家、类目、商品、仓库、订单、财务：
 
 ```java
-@Test
-void sellerInfoIsParsed() throws Exception {
-    try (OzonTestServer server = OzonTestServer.start()) {
-        server.on("/v1/seller/info", 200, OzonResponses.sellerInfo());
+class MyCategoryTest extends RealApiTestBase {
 
-        OzonClient client = server.client();
-        assertEquals("ACME", client.sellerInfoApi().sellerInfo().getCompany().getName());
-
-        // 断言发出的请求
-        assertEquals("POST", server.lastRequest().method());
-        assertEquals("test-client-id", server.lastRequest().header("Client-Id"));
+    @Test
+    void categoryTree() throws Exception {
+        var tree = client.categoryAPIApi().getTree(
+                V1GetTreeRequest.builder().build());
+        assertFalse(tree.getResult().isEmpty());
     }
 }
 ```
 
-### 模拟错误
+凭据放在 `ozon4j-test/sandbox.properties`，未配置时整类跳过。
+详见 [ozon4j-test/README.md](../ozon4j-test/README.md#业务域测试)。
 
-```java
-server.on("/v1/product/import", 400, OzonResponses.invalidArgument("offer_id 不能为空"));
-server.on("/v1/posting/fbs/list", 429, OzonResponses.rateLimited());
-server.on("/v1/report", 400, OzonResponses.messageOnly("report too large"));
+> `ozon4j-core` 自己的单元测试用 MockWebServer——那是第三方库的 HTTP 桩，
+> 与本模块无关，保证 core 测试零网络。
 
-OzonErrorException e = assertThrows(OzonErrorException.class,
-        () -> client.productApiApi().importProducts(request));
-assertEquals(OzonErrorCode.INVALID_ARGUMENT, e.getError().getErrorCode());
-```
-
-### 测试重试
-
-同一路径预置多条响应，按顺序消费：
-
-```java
-server.on("/v1/x",
-        OzonStub.json(429, OzonResponses.rateLimitedNumeric()),
-        OzonStub.ok("{\"result\":{}}"));
-
-// 第一次 429 失败，第二次成功
-assertEquals(2, server.requestCount("/v1/x"));
-```
-
-### 固定端口
-
-被测代码里写死了地址时：
-
-```java
-try (OzonTestServer server = OzonTestServer.start(18080)) {
-    assertEquals("http://127.0.0.1:18080", server.baseUrl());
-}
-```
-
-固定端口不能并行跑测试；默认的 `start()` 用随机端口，并行安全。
-
-### 验证所有 HTTP 实现
-
-```java
-@ParameterizedTest
-@EnumSource(HttpClientKind.class)
-void worksWithEveryHttpClient(HttpClientKind kind) throws Exception {
-    try (OzonTestServer server = OzonTestServer.start()) {
-        server.on("/v1/seller/info", 200, OzonResponses.sellerInfo());
-        assertEquals("ACME", server.client(kind).sellerInfoApi().sellerInfo()
-                .getCompany().getName());
-    }
-}
-```
-
-### API 速查
-
-| `OzonTestServer` | 说明 |
-| --- | --- |
-| `start()` / `start(int port)` | 启动（随机端口 / 固定端口） |
-| `on(path, stub)` / `on(path, status, json)` / `on(path, stub...)` | 预置响应 |
-| `client()` / `client(kind)` / `client(config)` | 创建指向本服务器的 client |
-| `lastRequest()` / `getRequests()` / `requestCount(path)` | 断言请求 |
-| `baseUrl()` / `port()` / `reset()` | 地址 / 端口 / 清空 |
-
-未预置的路径返回 404 + Ozon 风格错误体，便于发现漏掉的桩。
-
-详见 [ozon4j-test/README.md](../ozon4j-test/README.md)。

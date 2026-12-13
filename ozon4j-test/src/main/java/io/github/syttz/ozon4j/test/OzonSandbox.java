@@ -24,7 +24,7 @@ import java.util.Optional;
 /**
  * 连接 Ozon <b>沙箱环境</b>的客户端，用于真实接口的集成测试。
  *
- * <p>与 {@link OzonTestServer}（进程内假服务器，确定性测试）互补：
+ * <p>与直接连 LOTMI / 生产域名互补：
  * 这里连的是真实 Ozon，验证「SDK 与服务端是否兼容」。</p>
  *
  * <h2>凭据配置</h2>
@@ -261,7 +261,7 @@ public final class OzonSandbox implements AutoCloseable {
             throw new IllegalStateException(
                     "沙箱拒绝了请求（HTTP " + status + "，Ozon 人机校验 __rr 挑战）。"
                             + "这不是凭据问题：沙箱前置了反爬，非浏览器客户端可能被拦。"
-                            + "请换网络环境重试，或改用 OzonTestServer 做单元测试。");
+                            + "请改用 api-seller.lotmi.cn 或 api-seller.ozon.ru（无此校验）。");
         }
         if (status < 200 || status >= 300) {
             throw new IllegalStateException("获取沙箱令牌失败：HTTP " + status + "，响应：" + brief(text));

@@ -1,19 +1,14 @@
 # ozon4j-test
 
-Ozon SDK 的**测试支持模块**，提供两个互补的能力：
+Ozon SDK 的**测试支持模块**：连真实 Ozon / LOTMI 环境，按业务域验证接口。
 
 | 能力 | 类 | 用途 |
 | --- | --- | --- |
-| **假 Ozon 服务器** | `OzonTestServer` | 单元测试：确定性强、零网络、可断言请求 |
-| **真实环境连接** | `OzonSandbox` | 集成测试：读取凭据，连沙箱/生产/LOTMI |
-| **全接口扫描** | `OzonApiSweeper` | 黑盒探测：反射调用全部 497 个方法并归类结果 |
+| **真实环境连接** | `OzonSandbox` | 读取凭据，连生产 / LOTMI / 沙箱 |
+| **全接口扫描** | `OzonApiSweeper` | 反射调用全部 497 个方法并归类结果 |
+| **业务域测试** | `test/real/` 下的 6 个类 | 按业务域验证真实业务链路 |
 
-`OzonTestServer` 的特点：
-
-- **零第三方依赖**：基于 JDK 自带 `com.sun.net.httpserver.HttpServer`，不引入 OkHttp / MockWebServer（因此不会带进 `kotlin-stdlib`）
-- 内置**真实 Ozon 响应样本**（成功 / 400 / 429 / 500 / 各种错误体形态）
-- 支持预置多条响应，验证重试逻辑
-- 记录收到的请求，便于断言请求头与请求体
+测试策略：**以真实环境为主，沙箱为辅，不使用假服务器**。
 
 ## 引入
 
@@ -26,143 +21,39 @@ Ozon SDK 的**测试支持模块**，提供两个互补的能力：
 </dependency>
 ```
 
-## 基本用法
+## 业务域测试
 
-```java
-import io.github.syttz.ozon4j.test.OzonTestServer;
-import io.github.syttz.ozon4j.test.OzonResponses;
+`src/test/java/io/github/syttz/ozon4j/test/real/` 下按业务域组织，全部连真实环境：
 
-@Test
-void sellerInfoIsParsed() throws Exception {
-    try (OzonTestServer server = OzonTestServer.start()) {
-        server.on("/v1/seller/info", 200, OzonResponses.sellerInfo());
-
-        OzonClient client = server.client();
-        V1SellerInfoResponse resp = client.sellerInfoApi().sellerInfo();
-
-        assertEquals("ACME", resp.getCompany().getName());
-
-        // 断言 SDK 实际发出了什么请求
-        OzonTestServer.RecordedRequest req = server.lastRequest();
-        assertEquals("POST", req.method());
-        assertEquals("/v1/seller/info", req.path());
-        assertEquals("test-client-id", req.header("Client-Id"));
-        assertEquals("test-api-key", req.header("Api-Key"));
-    }
-}
-```
-
-## 固定端口
-
-默认 `start()` 绑定 `127.0.0.1` 的**随机端口**，适合绝大多数测试（并行安全、不会和本机服务冲突）。
-如果被测代码里写死了地址，用固定端口：
-
-```java
-try (OzonTestServer server = OzonTestServer.start(18080)) {
-    assertEquals("http://127.0.0.1:18080", server.baseUrl());
-
-    // 被测代码里配置的 baseUrl 写死为 http://127.0.0.1:18080
-    server.on("/v1/seller/info", 200, OzonResponses.sellerInfo());
-}
-```
-
-注意：
-
-- 端口被占用时会抛 `IOException`，消息里包含具体端口和"已被占用"提示，不会静默失败
-- 固定端口**不能并行**跑多个测试，`parallel` 模式下请用 `start()`
-- 只绑定 `127.0.0.1`（回环地址），不会暴露到局域网
-- 可用 `OzonTestServer.isPortAvailable(18080)` 先做检测
-
-## 模拟错误
-
-```java
-// 400 + rpcStatus（数字 code）
-server.on("/v1/product/import", 400, OzonResponses.invalidArgument("offer_id 不能为空"));
-
-// 429 + 字符串 code（官方示例的真实形态）
-server.on("/v1/posting/fbs/list", 429, OzonResponses.rateLimited());
-
-// 只有 message 的错误体
-server.on("/v1/report", 400, OzonResponses.messageOnly("report too large"));
-
-OzonErrorException e = assertThrows(OzonErrorException.class,
-        () -> client.productApiApi().importProducts(request));
-assertEquals(OzonErrorCode.INVALID_ARGUMENT, e.getError().getErrorCode());
-```
-
-## 测试重试
-
-同一路径预置多条响应，按顺序消费：
-
-```java
-server.on("/v1/posting/fbs/list",
-        OzonStub.json(429, OzonResponses.rateLimitedNumeric()),
-        OzonStub.ok("{\"result\":{\"postings\":[]}}"));
-
-OzonClient client = server.client(OzonClientConfig.builder()
-        .baseUrl(server.baseUrl()).clientId("c").apiKey("k")
-        .maxRetries(1).retryBaseMillis(0).build());
-
-Postingv4PostingFbsListResponse resp = client.fbsApi().postingFbsList(request);  // 第二次成功
-assertEquals(2, server.requestCount("/v1/posting/fbs/list"));
-```
-
-## 切换 HTTP 实现
-
-校验你的代码在三种实现下行为一致（排查 HC5 自动重试这类问题很有用）：
-
-```java
-@ParameterizedTest
-@EnumSource(HttpClientKind.class)
-void worksWithEveryHttpClient(HttpClientKind kind) throws Exception {
-    try (OzonTestServer server = OzonTestServer.start()) {
-        server.on("/v1/seller/info", 200, OzonResponses.sellerInfo());
-        OzonClient client = server.client();
-        assertEquals("ACME", client.sellerInfoApi().sellerInfo().getCompany().getName());
-    }
-}
-```
-
-## API 速查
-
-### `OzonTestServer`
-
-| 方法 | 说明 |
+| 测试类 | 覆盖 |
 | --- | --- |
-| `start()` | 启动，**端口由系统分配**（推荐，避免并行测试抢端口） |
-| `start(int port)` | 启动并**固定端口**，适合被测代码写死了 `127.0.0.1:端口` 的场景 |
-| `isPortAvailable(int port)` | 端口是否可用（提前检测） |
-| `on(path, stub)` / `on(path, status, json)` / `on(path, stub...)` | 预置响应 |
-| `client()` / `client(kind)` / `client(config)` | 创建指向本服务器的 `OzonClient` |
-| `lastRequest()` / `getRequests()` / `requestCount(path)` | 断言请求 |
-| `baseUrl()` / `port()` | 服务器地址 |
-| `reset()` | 清空预置与记录 |
-| `close()` | 停止（try-with-resources） |
+| `SellerInfoRealTest` | 卖家资料、账户币种、API Key 角色、卖家评级 |
+| `CategoryRealTest` | 三级类目树、type_id 查找、属性列表 |
+| `ProductRealTest` | 商品列表、价格、库存 |
+| `WarehouseRealTest` | 仓库列表 v2、配送方式、无效商品仓库 |
+| `PostingRealTest` | FBS/FBO/FBP 订单与取消原因 |
+| `FinanceRealTest` | 财务应计类型、报表列表与创建 |
 
-未预置的路径返回 **404 + Ozon 风格错误体**，方便发现漏掉的桩。
+共同基类 `RealApiTestBase` 负责读凭据、建客户端。未配置凭据时**整类跳过**。
 
-### `OzonResponses`
+### 只做可回滚的操作
 
-| 方法 | 内容 |
-| --- | --- |
-| `sellerInfo()` | `/v1/seller/info` 成功响应 |
-| `empty()` | `{}` |
-| `invalidArgument(msg)` | `{"code":3,...}` |
-| `notFound(what)` | `{"code":5,...}` |
-| `rateLimited()` | 429 官方示例（`code` 为**字符串**） |
-| `rateLimitedNumeric()` | `{"code":8,...}` |
-| `messageOnly(msg)` | 只有 `message` |
-| `internal(msg)` | `{"code":13,...}` |
-| `withInlineDetails()` | 带 `@type` 内联详情 |
-| `notJson()` | 合法状态码 + 非 JSON（测解析失败） |
+测试只读取数据，不做不可回滚的写操作（改价格、发货、订单状态变更）——
+那些会真实改动店铺且无法撤销。
 
-### `OzonStub`
+### 运行
 
-`OzonStub.ok(json)` / `json(status, json)` / `text(body)` / `text(status, body)`
+```bash
+# 只跑某个业务域
+mvn test -Dtest='CategoryRealTest'
+
+# 全部真实测试
+mvn test -Dtest='*RealTest'
+```
 
 ## 连真实 Ozon 沙箱
 
-`OzonTestServer` 是假的。如果要验证「SDK 与真实 Ozon 是否兼容」，用 `OzonSandbox` 连官方沙箱。
+`OzonSandbox` 也可以连官方沙箱做实验，但**沙箱前置了 `__rr` 人机校验**，普通 HTTP 客户端常被 307 拦截，因此在可用性上不如直接连 LOTMI 生产环境。
 
 ### ⚠️ 凭据安全
 
@@ -226,18 +117,6 @@ grant_type=client_credentials&client_id=...&client_secret=...
 拿到 `access_token` 后用 `Authorization: Bearer <token>` 访问 API。
 SDK 侧通过 `OzonClientConfig.accessToken(...)` 支持这种鉴权。
 
-### 集成测试
-
-`OzonSandboxIT` 是本模块的集成测试：
-
-```bash
-mvn test -Dtest=OzonSandboxIT
-```
-
-- 类名以 `IT` 结尾，`mvn test` 默认**不会**执行
-- 未配置凭据时整类跳过
-- 覆盖：凭据加载、OAuth 令牌获取、`sellerInfo` 端到端、错误令牌、4 种 HTTP 实现
-
 ### 已知限制
 
 | 项 | 说明 |
@@ -247,7 +126,7 @@ mvn test -Dtest=OzonSandboxIT
 | 数据不稳定 | 沙箱数据会变，不适合做确定性断言 |
 
 遇到 307 时 `OzonSandbox` 会抛 `IllegalStateException` 并说明原因，不会静默失败。
-这种情况下请换网络环境重试，或改用 `OzonTestServer` 做单元测试。
+这种情况下改用 `api-seller.lotmi.cn` 或 `api-seller.ozon.ru`——两者没有这个校验。
 
 ## 全接口扫描
 
@@ -312,5 +191,6 @@ HTTP_500         1
 
 ## 说明
 
-本模块**不替代**各模块自己的单元测试。它与 `ozon4j-core` 是单向依赖（`test → core`），
-core 自身的测试仍使用 MockWebServer，以保证 core 的测试不依赖任何其他模块。
+本模块与 `ozon4j-core` 是单向依赖（`test → core`）。
+`ozon4j-core` 自己的单元测试使用 MockWebServer（第三方库），保证 core 的测试零网络、
+不依赖其他模块；本模块只做真实环境验证，两者互补。
