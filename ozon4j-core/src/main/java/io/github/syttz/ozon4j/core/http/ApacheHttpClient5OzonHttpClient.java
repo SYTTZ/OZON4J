@@ -19,7 +19,7 @@ import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 
 /**
- * 基于 Apache HttpClient 5 的实现（对应 WxJava 的 {@code HTTP_COMPONENTS}）。
+ * 基于 Apache HttpClient 5 的实现。
  *
  * <p>适用场景：企业项目已统一使用 Apache HttpClient 管理代理、连接池、TLS 时，
  * 直接复用同一套基础设施，而不是再引入一套 HTTP 栈。</p>

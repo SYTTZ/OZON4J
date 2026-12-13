@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * 用 MockWebServer 验证 client 的核心行为（与 WxJava 一致：同步调用 + 受检异常）。
+ * 用 MockWebServer 验证 client 的核心行为（同步调用 + 受检异常）。
  * 网络相关用例对 JDK_HTTP 与 OK_HTTP 两套实现各跑一遍。
  */
 class OzonClientTest {
@@ -222,7 +222,7 @@ class OzonClientTest {
         server.enqueue(new MockResponse().setResponseCode(200).setBody("{\"company\":{\"name\":\"ACME\"}}"));
 
         try (OzonClient client = client(HttpClientKind.JDK_HTTP, 0)) {
-            // 构建时 0 次重试；运行中调大（对齐 WxJava 的 setMaxRetryTimes）
+            // 构建时 0 次重试；运行中调大
             client.setMaxRetryTimes(2);
             client.setRetrySleepMillis(5);
             assertNotNull(client.sellerInfoApi().sellerInfo());
@@ -250,7 +250,7 @@ class OzonClientTest {
 
     @Test
     void allHttpClientKindsCanBeCreated() throws Exception {
-        // 五种实现的工厂都能正常创建（对应 WxJava 的 HttpClientType 四种 + JDK）
+        // 四种实现的工厂都能正常创建
         for (HttpClientKind kind : HttpClientKind.values()) {
             try (io.github.syttz.ozon4j.core.http.OzonHttpClient executor =
                          io.github.syttz.ozon4j.core.http.OzonHttpClients.create(
@@ -262,7 +262,7 @@ class OzonClientTest {
             }
         }
         // JDK_HTTP + JODD_HTTP + OK_HTTP + HTTP_COMPONENTS
-        // （不提供 APACHE_HTTP：HC4 已老旧，新项目无存量包袱，与 WxJava 的差异见 HttpClientKind 注释）
+        // （不提供 APACHE_HTTP：HC4 已老旧，新项目无存量包袱）
         assertEquals(4, HttpClientKind.values().length);
     }
 

@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 /**
- * 基于 Jodd Http 的实现（对应 WxJava 的 {@code JODD_HTTP}）。
+ * 基于 Jodd Http 的实现。
  *
  * <p>需自行引入 {@code org.jodd:jodd-http}（本工程设为 provided）。</p>
  */

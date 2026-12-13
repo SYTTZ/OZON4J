@@ -60,7 +60,7 @@ public class SellerService {
 }
 ```
 
-方法是**同步**的，失败抛受检异常 `OzonErrorException`（与 WxJava 一致），
+方法是**同步**的，失败抛受检异常 `OzonErrorException`，
 通过 `e.getError()` 拿到 `httpStatus` / `code` / `message` / `details`；
 网络层问题抛 `IOException`，因此两个都要声明。
 

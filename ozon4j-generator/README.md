@@ -85,7 +85,7 @@ public enum RatingStatusEnum {
 
 ## 生成的 client
 
-结构参照 WxJava 的「门面 + 子 Service」模式，区别是方法由 paths **生成**而不是手写：
+结构采用「门面 + 子 Service」分层，方法由 paths **生成**而不是手写：
 
 ```java
 OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
@@ -149,7 +149,7 @@ src/main/java/io/github/syttz/ozon4j/generator/
 ├── GeneratorOptions.java     # 命令行参数
 ├── GenerationResult.java     # 统计
 ├── client/
-│   └── ClientRenderer.java  # paths -> 子 Service 接口 + 门面（WxJava 风格）
+│   └── ClientRenderer.java  # paths -> 子 Service 接口 + 门面
 ├── doc/
 │   ├── ApiDocGenerator.java # swagger -> Markdown 接口文档
 │   ├── DeadEndpoints.java   # 服务端已下线的接口清单（生成 @deprecated）

@@ -48,7 +48,7 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Apache HttpClient 5 实现同样可选（WxJava 的 HTTP_COMPONENTS） -->
+        <!-- Apache HttpClient 5 实现（可选） -->
         <dependency>
             <groupId>org.apache.httpcomponents.client5</groupId>
             <artifactId>httpclient5</artifactId>
@@ -56,7 +56,7 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Jodd Http 实现同样可选（WxJava 的 JODD_HTTP） -->
+        <!-- Jodd Http 实现（可选） -->
         <dependency>
             <groupId>org.jodd</groupId>
             <artifactId>jodd-http</artifactId>

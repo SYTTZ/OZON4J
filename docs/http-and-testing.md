@@ -31,10 +31,8 @@
 
 ### 为什么没有 Apache HC4
 
-WxJava 同时提供 `APACHE_HTTP`（HC4）和 `HTTP_COMPONENTS`（HC5），是因为它需要照顾
-2016 年以来的存量用户 —— HC4 到 HC5 不是平滑升级，包名和 API 都变了。
-
-ozon4j 是新项目（JDK 17+），没有存量包袱，因此只保留 HC5。
+HC4 与 HC5 之间不是平滑升级，包名和 API 都变了，同时维护两套成本很高。
+本项目面向 JDK 17+，没有历史包袱，因此只保留 HC5。
 如果确实需要 HC4，可以用 `JDK_HTTP` 或自行实现 `AbstractOzonHttpClient`。
 
 未引入对应依赖却选了该实现，会得到明确报错（提示应添加哪个 artifact）。

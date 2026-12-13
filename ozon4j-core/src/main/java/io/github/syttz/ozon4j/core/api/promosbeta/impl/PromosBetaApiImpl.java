@@ -25,7 +25,7 @@ public class PromosBetaApiImpl implements PromosBetaApi {
         this.httpClient = httpClient;
     }
 
-    /** 每次调用创建一个执行器（无状态），对应 WxJava 的 RequestExecutor.create(requestHttp)。 */
+    /** 每次调用创建一个执行器（无状态）。 */
     private <T> io.github.syttz.ozon4j.core.http.RequestExecutor<T, Object> newRequestExecutor(Class<T> type) {
         return httpClient.newExecutor(type);
     }

@@ -255,10 +255,10 @@ public interface OzonClient extends AutoCloseable {
 
     // ------------------------------------------------------------------ 运行时配置
 
-    /** 设置重试次数（对齐 WxJava 的 setMaxRetryTimes），对后续调用生效。 */
+    /** 设置重试次数，对后续调用生效。 */
     void setMaxRetryTimes(int maxRetryTimes);
 
-    /** 设置指数退避基准毫秒（对齐 WxJava 的 setRetrySleepMillis）。 */
+    /** 设置指数退避基准毫秒。 */
     void setRetrySleepMillis(long retrySleepMillis);
 
     /** 当前使用的 HTTP 实现。 */

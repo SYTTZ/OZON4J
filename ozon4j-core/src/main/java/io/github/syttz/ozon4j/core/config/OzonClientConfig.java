@@ -29,7 +29,7 @@ public final class OzonClientConfig {
      */
     final String accessToken;
     final Duration callTimeout;
-    /** 重试相关字段用 volatile 保存，允许运行时通过 setter 调整（对齐 WxJava 的 setMaxRetryTimes）。 */
+    /** 重试相关字段用 volatile 保存，允许运行时通过 setter 调整。 */
     private volatile int maxRetries;
     private volatile long retryBaseMillis;
     final HttpClientKind httpClientKind;
@@ -72,7 +72,7 @@ public final class OzonClientConfig {
         return maxRetries;
     }
 
-    /** 运行时修改重试次数（对齐 WxJava 的 {@code setMaxRetryTimes}）。 */
+    /** 运行时修改重试次数。 */
     public void setMaxRetries(int maxRetries) {
         this.maxRetries = Math.max(0, maxRetries);
     }
@@ -82,7 +82,7 @@ public final class OzonClientConfig {
         return retryBaseMillis;
     }
 
-    /** 运行时修改退避基准（对齐 WxJava 的 {@code setRetrySleepMillis}）。 */
+    /** 运行时修改退避基准。 */
     public void setRetryBaseMillis(long retryBaseMillis) {
         this.retryBaseMillis = Math.max(0, retryBaseMillis);
     }

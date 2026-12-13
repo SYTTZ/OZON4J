@@ -156,7 +156,7 @@ public class OzonError {
         return details;
     }
 
-    /** 与 WxJava 的 {@code WxError.toString()} 一致：输出错误体 JSON，便于日志排查。 */
+    /** 输出错误体 JSON，便于日志排查。 */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder("{");

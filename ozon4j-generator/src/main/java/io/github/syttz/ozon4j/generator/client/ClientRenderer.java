@@ -17,7 +17,7 @@ import java.util.TreeSet;
 /**
  * 从 paths 生成 client 子 Service 接口 + 门面分发。
  *
- * <p>结构参照 WxJava 的 {@code WxMpService} + {@code WxMpUserService} 等多子 Service 模式，
+ * <p>结构采用「门面 + 多子 Service」的分层，
  * 但 method 是<b>生成的</b>而不是手写：57 个 tag → 57 个子接口，每个 operation 一个
  * {@code T} 方法（同步，失败抛 {@link io.github.syttz.ozon4j.core.error.OzonErrorException}）。</p>
  *
@@ -379,7 +379,7 @@ public final class ClientRenderer {
                 body.append("        return httpClient.get(\"").append(escape(op.path)).append("\", ")
                         .append(responseClassLiteral(sig.responseType())).append(");\n");
             } else {
-                // POST：经 RequestExecutor 执行（对应 WxJava 的 executor.execute(uri, data, wxType)）
+                // POST：经 RequestExecutor 执行
                 body.append("        return newRequestExecutor(").append(responseClassLiteral(sig.responseType()))
                         .append(").execute(\"").append(escape(op.path)).append("\", ")
                         .append(sig.hasRequest() ? "request" : "null").append(");\n");
@@ -397,7 +397,7 @@ public final class ClientRenderer {
         sb.append("    public ").append(implName).append("(OzonHttpClient httpClient) {\n");
         sb.append("        this.httpClient = httpClient;\n");
         sb.append("    }\n\n");
-        sb.append("    /** 每次调用创建一个执行器（无状态），对应 WxJava 的 RequestExecutor.create(requestHttp)。 */\n");
+        sb.append("    /** 每次调用创建一个执行器（无状态）。 */\n");
         sb.append("    private <T> io.github.syttz.ozon4j.core.http.RequestExecutor<T, Object> newRequestExecutor(Class<T> type) {\n");
         sb.append("        return httpClient.newExecutor(type);\n");
         sb.append("    }\n\n");
@@ -446,9 +446,9 @@ public final class ClientRenderer {
         sb.append("    /** 通用 POST：返回原始响应文本，自行解析。 */\n");
         sb.append("    String postRaw(String path, Object body) throws OzonErrorException;\n\n");
         sb.append("    // ------------------------------------------------------------------ 运行时配置\n\n");
-        sb.append("    /** 设置重试次数（对齐 WxJava 的 setMaxRetryTimes），对后续调用生效。 */\n");
+        sb.append("    /** 设置重试次数，对后续调用生效。 */\n");
         sb.append("    void setMaxRetryTimes(int maxRetryTimes);\n\n");
-        sb.append("    /** 设置指数退避基准毫秒（对齐 WxJava 的 setRetrySleepMillis）。 */\n");
+        sb.append("    /** 设置指数退避基准毫秒。 */\n");
         sb.append("    void setRetrySleepMillis(long retrySleepMillis);\n\n");
         sb.append("    /** 当前使用的 HTTP 实现。 */\n");
         sb.append("    io.github.syttz.ozon4j.core.http.HttpClientKind getHttpClientKind();\n\n");

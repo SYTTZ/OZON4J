@@ -5,9 +5,9 @@ import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import java.io.IOException;
 
 /**
- * 单次 HTTP 请求的执行器（对应 WxJava 的 {@code RequestExecutor<T, E>}）。
+ * 单次 HTTP 请求的执行器。
  *
- * <p>WxJava 里每种 HTTP 实现各有一套执行器，由 {@code SimplePostRequestExecutor.create(requestHttp)}
+ * <p>部分实现里每种 HTTP 方式各有一套执行器，由 {@code SimplePostRequestExecutor.create(requestHttp)}
  * 按 {@code getRequestType()} 选择。ozon4j 保持同一结构，但把"执行细节"收敛到
  * {@link AbstractOzonHttpClient#send}，所以这里只需要一个通用实现
  * {@link DefaultRequestExecutor}，避免为 5 种实现各写一遍重复逻辑。</p>

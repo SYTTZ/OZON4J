@@ -3,10 +3,10 @@ package io.github.syttz.ozon4j.core.error;
 import io.github.syttz.ozon4j.core.result.OzonError;
 
 /**
- * Ozon 调用失败时抛出的受检异常（对齐 WxJava 的 {@code WxErrorException}）。
+ * Ozon 调用失败时抛出的受检异常。
  *
  * <p>设计：异常本身只承担“传递”，真正可编程判断的信息都在 {@link #getError()} 里，
- * 与 WxJava {@code WxErrorException.getError()} 返回 {@code WxError} 同构。</p>
+ * {@link #getError()} 返回结构化的 {@link io.github.syttz.ozon4j.core.result.OzonError}。</p>
  *
  * <pre>
  * try {
@@ -28,7 +28,7 @@ public class OzonErrorException extends Exception {
 
     private final transient OzonError error;
 
-    /** 只有一段描述、没有结构化错误体时使用（对应 WxJava 的 {@code WxErrorException(String message)}）。 */
+    /** 只有一段描述、没有结构化错误体时使用。 */
     public OzonErrorException(String message) {
         this(OzonError.builder().httpStatus(0).code(NO_ERROR_CODE).message(message).build());
     }

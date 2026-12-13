@@ -7,7 +7,7 @@ import io.github.syttz.ozon4j.core.result.OzonError;
 /**
  * Ozon 请求的 HTTP 执行抽象。
  *
- * <p>与 WxJava 的关系：每种具体实现<b>另行</b>实现 {@link RequestHttp<H,P>}（暴露底层客户端与代理），
+ * <p>每种具体实现<b>另行</b>实现 {@link RequestHttp<H,P>}（暴露底层客户端与代理），
  * 本接口只负责"发请求 + 解析 + 抛错"。（{@code OzonHttpClient} 不能直接继承带具体泛型的
  * {@code RequestHttp}，否则各实现无法再指定自己的 {@code <H,P>}。）</p>
  *
@@ -15,7 +15,7 @@ import io.github.syttz.ozon4j.core.result.OzonError;
  * 生成的子 Service 只依赖本接口，具体是 JDK HttpClient 还是 OkHttp 由配置决定。
  *
  * <p>所有方法都是<b>同步阻塞</b>的，失败统一抛 {@link OzonErrorException}，
- * 与 WxJava 的 {@code throws WxErrorException} 一致。</p>
+ * 失败抛受检异常 {@link io.github.syttz.ozon4j.core.error.OzonErrorException}。</p>
  */
 public interface OzonHttpClient extends AutoCloseable {
 
@@ -34,12 +34,12 @@ public interface OzonHttpClient extends AutoCloseable {
     /** 当前使用的实现类型，便于排查问题。 */
     HttpClientKind kind();
 
-    /** 创建一个执行器（对应 WxJava 的 {@code SimplePostRequestExecutor.create(requestHttp)}）。 */
+    /** 创建一个执行器。 */
     default <T, E> RequestExecutor<T, E> newExecutor(Class<T> responseType) {
         return new DefaultRequestExecutor<>(this, responseType);
     }
 
-    // ---------------------------------------------------------------- 运行时可调（对齐 WxJava 的 setter）
+    // ---------------------------------------------------------------- 运行时可调
 
     /** 重试次数；0 表示不重试。对后续调用生效。 */
     void setMaxRetryTimes(int maxRetryTimes);

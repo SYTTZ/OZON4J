@@ -8,7 +8,7 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 覆盖官方 OpenAPI 文档的全部 **497 个接口**，自动生成 **2422 个强类型模型**。
-设计对齐 [WxJava](https://github.com/binarywang/WxJava)：同步调用、受检异常、门面 + 子 Service 分层。
+设计要点：同步调用、受检异常、门面 + 子 Service 分层。
 
 > 已发布到 Maven Central：`io.github.syttz:ozon4j-spring-boot-starter:0.2.0`
 >
@@ -179,22 +179,6 @@ ozon:
 | [开发与代码生成](docs/development.md) | 类型映射、重新生成、翻译、测试 |
 | [发布到 Maven Central](docs/publishing.md) | namespace 验证、GPG 签名、发布流程 |
 | [GPG 密钥备份](docs/gpg-key-backup.md) | 签名密钥的备份、恢复与吊销 |
-
----
-
-## 与 WxJava 的对应关系
-
-| WxJava | ozon4j |
-| --- | --- |
-| `WxMpService`（门面） | `OzonClient` |
-| `WxMpUserService` 等子 Service | `SellerInfoApi`、`FbsApi` 等 57 个 |
-| `WxErrorException` / `WxError` | `OzonErrorException` / `OzonError` |
-| `WxMpErrorMsgEnum` | `OzonErrorCode` |
-| `RequestExecutor<T,E>`（内部执行器） | 同名同义，业务方法只返回结果 |
-| `RequestHttp<H,P>` | 同名同义（4 种实现都实现了） |
-| `HttpClientType`（4 种） | `HttpClientKind`（4 种：多 `JDK_HTTP`，少 `APACHE_HTTP`） |
-| `setMaxRetryTimes` / `setRetrySleepMillis` | 同名方法 |
-| 同步阻塞，无异步 API | 同 |
 
 ---
 

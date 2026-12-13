@@ -3,7 +3,7 @@ package io.github.syttz.ozon4j.core.result;
 import java.util.Arrays;
 
 /**
- * Ozon 错误码（对齐 WxJava 的 {@code WxMpErrorMsgEnum} / {@code WxCpErrorMsgEnum} 的做法）。
+ * Ozon 错误码枚举。
  *
  * <p>Ozon 的 {@code code} 采用 gRPC 状态码语义（数字），部分接口返回等价的字符串名
  * （例如 429 的官方示例是 {@code "RESOURCE_EXHAUSTED"}）。本枚举同时支持按数字和按名称查找。</p>

@@ -111,7 +111,7 @@ public abstract class AbstractOzonHttpClient implements OzonHttpClient {
     }
 
     /**
-     * 对应 WxJava {@code RequestHttp.getRequestType()} 的返回值。
+     * 返回本次实现所用的 HTTP 类型。
      * 注意：基类不实现 {@link RequestHttp}（带具体泛型），否则子类无法再指定自己的 {@code <H,P>}；
      * 各实现类在 {@code getRequestType()} 中直接返回本方法。
      */

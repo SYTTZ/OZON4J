@@ -14,7 +14,7 @@ import java.net.http.HttpResponse;
  * <ul>
  *   <li>零第三方依赖：不引入 OkHttp 也就不会带进 kotlin-stdlib；</li>
  *   <li>HTTP/2、连接池、超时都是 JDK 自带能力；</li>
- *   <li>同步阻塞调用（{@code send}），与 WxJava 的 {@code RequestExecutor} 语义一致。</li>
+ *   <li>同步阻塞调用（{@code send}），语义与其它实现一致。</li>
  * </ul>
  */
 public final class JdkOzonHttpClient extends AbstractOzonHttpClient
