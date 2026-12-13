@@ -156,15 +156,14 @@ ozon:
 
 ## 模块结构
 
-```
-ozon4j-parent
-├── ozon4j-spring-boot-starter   Spring Boot 自动配置  ← 大多数场景只需要它
-├── ozon4j-core                  门面 + 子 Service + 错误类型 + HTTP 抽象
-├── ozon4j-model                 2422 个 POJO / 枚举，57 个包
-├── ozon4j-test                  测试支持：假 Ozon 服务器（零依赖）
-├── ozon4j-generator             OpenAPI → Java 代码生成器（工具）
-└── tools/translate              俄文 → 中文翻译工具
-```
+| 模块 | 内容 | 文档 |
+| --- | --- | --- |
+| **ozon4j-spring-boot-starter** | Spring Boot 自动配置 · **大多数场景只需要它** | [README](ozon4j-spring-boot-starter/README.md) |
+| ozon4j-core | 门面 + 58 个子 Service + 错误类型 + 4 种 HTTP 实现 | [README](ozon4j-core/README.md) |
+| ozon4j-model | 2422 个 POJO + 371 个枚举，58 个包 | [README](ozon4j-model/README.md) |
+| ozon4j-test | 假 Ozon 服务器 + 真实环境连接 + 全接口扫描 | [README](ozon4j-test/README.md) |
+| ozon4j-generator | OpenAPI → Java 代码生成器（工具） | [README](ozon4j-generator/README.md) |
+| tools/translate | 俄文 → 中文翻译工具 | [README](tools/translate/README.md) |
 
 ---
 

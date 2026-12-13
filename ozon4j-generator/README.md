@@ -3,7 +3,7 @@
 把 OpenAPI / Swagger JSON 转换成 Java 代码的命令行工具：
 
 - **模型**：`ozon4j-model` 的全部 POJO + Enum（2422 个类）；
-- **client**：`ozon4j-core` 的 57 个子 Service 接口 + 门面（497 个同步方法，失败抛 `OzonErrorException`）。
+- **client**：`ozon4j-core` 的 58 个子 Service 接口 + 门面（497 个同步方法，失败抛 `OzonErrorException`）。
 
 `ozon4j-spring-boot-starter` 提供 `ozon.*` 配置的自动装配。
 
@@ -53,7 +53,7 @@ java -cp "ozon4j-generator/target/classes:<jackson-databind/core/annotations jar
 ## 生成结果
 
 - 2422 个模型类，按 operation 的 tag 分包（`io.github.syttz.ozon4j.model.fbs`、`...fbosupply`、`...sellerinfo` …），58 个包。
-- 121 个 client 文件：`OzonClient` 门面 + `OzonClientImpl` + 57 个 `<Tag>Api` 接口及其 `impl`。
+- 116 个 client 文件：`OzonClient` 门面 + `OzonClientImpl` + 57 个 `<Tag>Api` 接口及其 `impl`。
 - 每个 `components.schemas` 条目一个类；字段里内联的 object / enum 也会生成独立类，例如
   `SellerInfoResponseRating` + 内联 `ranking` 对象 → `SellerInfoResponseRatingRanking`。
 - 全量编译通过（`mvn -pl ozon4j-model compile`）。
@@ -114,10 +114,11 @@ client.postRaw("/v1/raw", "{\"id\":1}");
 | 重试 | 429/5xx/网络错误，指数退避；默认 `maxRetries=0`（不重试） |
 | 鉴权 | 自动注入 `Client-Id` / `Api-Key` 头 |
 | 无请求体的接口 | 自动发送 `{}`（Ozon 有 30 个） |
-| 没有响应结构 | 返回 `OzonHttpExecutor.Empty`（41 个） |
-| 二进制响应 | PDF/PNG 以 Base64 文本返回（`String`） |
-| multipart | 2 个接口无法直接调用，返回明确的失败错误，提示用兜底 |
-| HTTP 实现 | 默认 `JDK_HTTP`（零第三方依赖）；`OK_HTTP` 可选，需自行引入 okhttp |
+| 没有响应结构 | 返回 `OzonHttpClient.Empty`（41 个） |
+| 二进制响应 | PDF/PNG 等直接返回 **`byte[]`**（不做 Base64，避免非 UTF-8 字节损坏） |
+| multipart | 2 个上传接口用 `MultipartBody` 组装文件与文本分片 |
+| 已下线接口 | 服务端仍返回 404 的接口自动打 `@deprecated` 并注明替代版本（25 个） |
+| HTTP 实现 | 默认 `JDK_HTTP`（零第三方依赖）；另有 `JODD_HTTP` / `OK_HTTP` / `HTTP_COMPONENTS`，均需自行引入 |
 | Spring | `ozon4j-spring-boot-starter` 自动装配 `OzonClient`，配置项见 `OzonProperties` |
 
 ## 为什么不用现成的 openapi-generator
@@ -143,12 +144,18 @@ client.postRaw("/v1/raw", "{\"id\":1}");
 ## 代码结构
 
 ```
-src/main/java/com/syt/ozon4j/generator/
+src/main/java/io/github/syttz/ozon4j/generator/
 ├── GeneratorMain.java        # 入口 + 可复用的 Generator
 ├── GeneratorOptions.java     # 命令行参数
 ├── GenerationResult.java     # 统计
 ├── client/
 │   └── ClientRenderer.java  # paths -> 子 Service 接口 + 门面（WxJava 风格）
+├── doc/
+│   ├── ApiDocGenerator.java # swagger -> Markdown 接口文档
+│   ├── DeadEndpoints.java   # 服务端已下线的接口清单（生成 @deprecated）
+│   └── ServiceDisplayNames.java # 57 个 tag 的中文名
+├── translate/
+│   └── ...                  # swagger 俄文 -> 中文（见 tools/translate）
 ├── model/
 │   ├── RawSchema.java        # 宽松读取的 schema 快照（不抛异常）
 │   ├── SchemaReader.java     # JSON -> RawSchema，所有容错规则集中在这里
@@ -172,5 +179,6 @@ src/main/java/com/syt/ozon4j/generator/
 mvn -pl ozon4j-generator test
 ```
 
-41 个测试：命名规则、schema 归一化、分包规则、Javadoc 转义，以及对真实 `swagger.json` 生成结果的结构校验
-（类名全局唯一、引用可解析、无非法 token、空对象不带 `@AllArgsConstructor` 等）。
+50 个测试：命名规则、schema 归一化、分包规则、Javadoc 转义，以及对真实 `swagger.json`
+生成结果的结构校验（类名全局唯一、引用可解析、无非法 token、空对象不带
+`@AllArgsConstructor` 等）。
