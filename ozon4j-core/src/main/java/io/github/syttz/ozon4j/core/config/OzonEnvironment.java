@@ -76,18 +76,6 @@ public enum OzonEnvironment {
         return OZON;
     }
 
-    /**
-     * 兼容别名，等同 {@link #OZON}。
-     *
-     * <p>0.2.1 里这个名字叫 {@code PRODUCTION}，但它实际指的是 Ozon 全球站
-     * （与 LOTMI、沙箱并列），叫 {@code OZON} 更准确，故 0.2.2 起改名。
-     * 保留此别名以免使用者的旧代码编译失败。</p>
-     *
-     * @deprecated 用 {@link #OZON} 代替
-     */
-    @Deprecated
-    public static final OzonEnvironment PRODUCTION = OZON;
-
     @Override
     public String toString() {
         return name() + "(" + url + ")";

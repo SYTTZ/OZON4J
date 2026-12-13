@@ -30,17 +30,5 @@ public enum HttpClientKind {
     OK_HTTP,
 
     /** Apache HttpClient 5.x：需引入 {@code org.apache.httpcomponents.client5:httpclient5}。 */
-    APACHE_HTTP;
-
-    /**
-     * 兼容别名，等同 {@link #APACHE_HTTP}。
-     *
-     * <p>0.2.1 及更早版本用的是 Maven artifact 里的 {@code httpcomponents} 叫法，
-     * 与其它三个「库名 + HTTP」的命名不一致，故改名。
-     * 保留此别名以免使用者的旧代码编译失败。</p>
-     *
-     * @deprecated 用 {@link #APACHE_HTTP} 代替
-     */
-    @Deprecated
-    public static final HttpClientKind HTTP_COMPONENTS = APACHE_HTTP;
+    APACHE_HTTP
 }
