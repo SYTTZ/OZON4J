@@ -34,7 +34,7 @@ public class OzonProperties {
 
     /**
      * 预置环境：{@code PRODUCTION} / {@code LOTMI}（中国跨境）/ {@code SANDBOX}。
-     * 设置后覆盖 {@link #baseUrl}。LOTMI 的凭据需在 LOTMI 卖家后台单独申请。
+     * 设置后覆盖 {@link #baseUrl}。凭据在生产与 LOTMI 间通用。
      */
     private OzonEnvironment environment;
 

@@ -73,10 +73,11 @@ OzonClientConfig config = OzonClientConfig.builder()
         .build();
 ```
 
-### 凭据不通用
+### 凭据通用
 
-**LOTMI 的 Client-Id / Api-Key 需要在 LOTMI 卖家后台单独申请**，
-Ozon 全球站的凭据不能用于 LOTMI，反之亦然。
+**同一组 Client-Id / Api-Key 在两个域名上都可用**（已实测：同一中国卖家账户
+在两个环境返回相同的公司信息）。LOTMI 只是面向中国跨境卖家的入口域名，
+背后是同一套账户体系。
 
 ## 注入使用
 

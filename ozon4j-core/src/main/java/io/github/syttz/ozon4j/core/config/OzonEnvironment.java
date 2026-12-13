@@ -23,8 +23,8 @@ package io.github.syttz.ozon4j.core.config;
  *         .build();
  * </pre>
  *
- * <p><b>注意</b>：三套环境的凭据不通用，LOTMI 的 Client-Id / Api-Key
- * 需要在 LOTMI 卖家后台单独申请。</p>
+ * <p><b>凭据通用</b>：同一组 Client-Id / Api-Key 在生产与 LOTMI 域名上都能用
+ * （实测同一中国跨境卖家账户在两个域名返回相同数据）。沙箱凭据则需单独申请。</p>
  */
 public enum OzonEnvironment {
 

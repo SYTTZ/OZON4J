@@ -111,7 +111,7 @@ ozon:
   api-key: "你的 LOTMI Api-Key"
 ```
 
-> LOTMI 与全球站的凭据**不通用**，需在各自后台单独申请。
+> 同一组 Client-Id / Api-Key 在两个域名上**通用**（实测同一卖家账户返回相同数据）。
 > 详见 [Spring Boot 集成](docs/spring-boot.md#环境切换含-lotmi-中国跨境)。
 
 ## 服务一览

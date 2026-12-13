@@ -2,14 +2,18 @@ package io.github.syttz.ozon4j.test;
 
 import io.github.syttz.ozon4j.core.api.OzonClient;
 import io.github.syttz.ozon4j.core.api.impl.OzonClientImpl;
+import io.github.syttz.ozon4j.core.config.OzonEnvironment;
 import io.github.syttz.ozon4j.core.config.OzonClientConfig;
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.http.HttpClientKind;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIf;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -62,7 +66,13 @@ class OzonSandboxIT {
         assertNotNull(credentials.get().clientSecret());
     }
 
-    /** 能拿到 OAuth 令牌，说明表单流程与凭据都正确。 */
+    /**
+     * 能拿到 OAuth 令牌，说明表单流程与凭据都正确。
+     *
+     * <p>默认禁用：沙箱前置 {@code __rr} 人机校验，本机稳定返回 307。
+     * 换到能通过校验的网络后去掉 {@code @Disabled} 即可验证。</p>
+     */
+    @Disabled("沙箱前置 __rr 反爬，普通客户端稳定返回 307；LOTMI/生产不受影响")
     @Test
     void canFetchOAuthToken() throws Exception {
         var credentials = OzonSandbox.loadCredentials().orElseThrow();
@@ -72,7 +82,8 @@ class OzonSandboxIT {
         assertTrue(token.length() > 10, "令牌长度异常：" + token.length());
     }
 
-    /** sellerInfo 最轻，用它确认端到端（鉴权 + 序列化 + 反序列化）。 */
+    /** sellerInfo 最轻，用它确认端到端（鉴权 + 序列化 + 反序列化）。默认禁用，原因同上。 */
+    @Disabled("沙箱前置 __rr 反爬，普通客户端稳定返回 307；LOTMI/生产不受影响")
     @Test
     void sellerInfoReturnsTypedModel() throws Exception {
         try (OzonSandbox sandbox = OzonSandbox.open()) {
@@ -83,7 +94,8 @@ class OzonSandboxIT {
         }
     }
 
-    /** 错误令牌应得到结构化错误，而不是网络异常。 */
+    /** 错误令牌应得到结构化错误，而不是网络异常。默认禁用，原因同上。 */
+    @Disabled("沙箱前置 __rr 反爬，普通客户端稳定返回 307；LOTMI/生产不受影响")
     @Test
     void invalidTokenProducesStructuredError() {
         OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
@@ -101,12 +113,57 @@ class OzonSandboxIT {
         }
     }
 
-    /** 四种 HTTP 实现都应能与沙箱通信。 */
+    /** 四种 HTTP 实现都应能与沙箱通信。默认禁用，原因同上。 */
+    @Disabled("沙箱前置 __rr 反爬，普通客户端稳定返回 307；LOTMI/生产不受影响")
     @ParameterizedTest
     @EnumSource(HttpClientKind.class)
     void everyHttpClientWorksAgainstSandbox(HttpClientKind kind) throws Exception {
         try (OzonSandbox sandbox = OzonSandbox.open(kind)) {
             assertNotNull(sandbox.client().sellerInfoApi().sellerInfo(), kind + " 应能拿到沙箱响应");
         }
+    }
+
+    // ------------------------------------------------------------------ LOTMI
+
+    /**
+     * 生产与 LOTMI 用同一组凭据都能调通，且返回同一卖家。
+     *
+     * <p>这条用例验证「凭据通用」这一结论，也是 SDK 真实可用的最终证明。</p>
+     */
+    @Test
+    void lotmiAndProductionShareCredentials() throws Exception {
+        var credentials = OzonSandbox.loadCredentials().orElseThrow();
+
+        String fromLotmi;
+        String fromProd;
+        try (OzonClient lotmi = client(OzonEnvironment.LOTMI, credentials);
+             OzonClient prod = client(OzonEnvironment.PRODUCTION, credentials)) {
+            fromLotmi = lotmi.sellerInfoApi().sellerInfo().getCompany().getName();
+            fromProd = prod.sellerInfoApi().sellerInfo().getCompany().getName();
+        }
+        assertNotNull(fromLotmi);
+        assertEquals(fromProd, fromLotmi, "两个域名应返回同一卖家");
+    }
+
+    /** LOTMI 的类目树接口能返回真实数据。 */
+    @Test
+    void lotmiReturnsCategoryTree() throws Exception {
+        var credentials = OzonSandbox.loadCredentials().orElseThrow();
+        try (OzonClient lotmi = client(OzonEnvironment.LOTMI, credentials)) {
+            var tree = lotmi.categoryAPIApi().getTree(
+                    io.github.syttz.ozon4j.model.categoryapi.V1GetTreeRequest.builder().build());
+            assertNotNull(tree, "应返回类目树");
+            assertNotNull(tree.getResult(), "应解析出 result");
+            assertFalse(tree.getResult().isEmpty(), "类目树不应为空");
+        }
+    }
+
+    private static OzonClient client(OzonEnvironment env, OzonSandbox.Credentials credentials) {
+        return new OzonClientImpl(OzonClientConfig.builder()
+                .environment(env)
+                .clientId(credentials.clientId())
+                .apiKey(credentials.clientSecret())
+                .maxRetries(1)
+                .build());
     }
 }
