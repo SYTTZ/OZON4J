@@ -45,6 +45,10 @@ public interface FBOApi {
      * 发送列表
      *
      * POST /v2/posting/fbo/list
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v3/posting/fbo/list 取代。
+     *
+     * @deprecated 已被 /v3/posting/fbo/list 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     V2FboPostingListResponse getFboPostingList(PostingGetFboPostingListRequest request) throws OzonErrorException, IOException;
 

@@ -315,6 +315,11 @@ public final class ClientRenderer {
     private String renderMethodDoc(SpecDocument.ApiOperation op, Signature sig) {
         List<String> lines = new ArrayList<>();
         lines.add(op.method + " " + op.path);
+        String deadNote = io.github.syttz.ozon4j.generator.doc.DeadEndpoints.note(op.path);
+        if (deadNote != null) {
+            lines.add("**该接口已在服务端下线**（HTTP 404 page not found）：" + deadNote + "。");
+            lines.add("@deprecated " + deadNote + "，该接口在服务端已返回 404，请改用替代版本。");
+        }
         if (op.requestMediaType != null && !op.requestMediaType.contains("json")) {
             if (op.requestMediaType.contains("multipart")) {
                 lines.add("请求体是 multipart/form-data，用 {@code MultipartBody} 组装文件与文本分片。");

@@ -35,6 +35,10 @@ public interface WarehouseAPIApi {
      * 仓库列表
      *
      * POST /v1/warehouse/list
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v2/warehouse/list 取代。
+     *
+     * @deprecated 已被 /v2/warehouse/list 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     WarehouseWarehouseListResponse warehouseList(V1WarehouseListRequest request) throws OzonErrorException, IOException;
 
@@ -42,6 +46,10 @@ public interface WarehouseAPIApi {
      * 仓库运送方法列表
      *
      * POST /v1/delivery-method/list
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v2/delivery-method/list 取代。
+     *
+     * @deprecated 已被 /v2/delivery-method/list 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     WarehouseDeliveryMethodListResponse deliveryMethodList(WarehouseDeliveryMethodListRequest request) throws OzonErrorException, IOException;
 

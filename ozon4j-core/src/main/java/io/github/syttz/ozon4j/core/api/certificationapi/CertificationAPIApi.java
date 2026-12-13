@@ -74,6 +74,10 @@ public interface CertificationAPIApi {
      * 认证类目的列表
      *
      * POST /v1/product/certification/list
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v2/product/certification/list 取代。
+     *
+     * @deprecated 已被 /v2/product/certification/list 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     ProductProductCertificationListResponse v1ProductCertificationList(ProductProductCertificationListRequest request) throws OzonErrorException, IOException;
 
@@ -96,9 +100,13 @@ public interface CertificationAPIApi {
      *
      * POST /v1/product/certificate/create
      *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v2/product/certificate/create 取代。
+     *
      * 请求体是 multipart/form-data，用 {@code MultipartBody} 组装文件与文本分片。
      *
      * 文档未声明成功响应结构，只关心成功/失败。
+     *
+     * @deprecated 已被 /v2/product/certificate/create 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     OzonHttpClient.Empty productCertificateCreate(MultipartBody request) throws OzonErrorException, IOException;
 

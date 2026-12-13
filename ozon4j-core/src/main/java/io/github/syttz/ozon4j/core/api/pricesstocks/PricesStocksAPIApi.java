@@ -67,6 +67,10 @@ public interface PricesStocksAPIApi {
      * 卖家仓库剩余的信息 (FBS和rFBS)
      *
      * POST /v1/product/info/stocks-by-warehouse/fbs
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v2/product/info/stocks-by-warehouse/fbs 取代。
+     *
+     * @deprecated 已被 /v2/product/info/stocks-by-warehouse/fbs 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     Productsv1GetProductInfoStocksByWarehouseFbsResponse productStocksByWarehouseFbs(Productsv1GetProductInfoStocksByWarehouseFbsRequest request) throws OzonErrorException, IOException;
 

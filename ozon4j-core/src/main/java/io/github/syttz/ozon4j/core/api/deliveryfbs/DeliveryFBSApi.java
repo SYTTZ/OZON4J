@@ -95,6 +95,10 @@ public interface DeliveryFBSApi {
      * 送货和发货方式列表
      *
      * POST /v1/carriage/delivery/list
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v2/carriage/delivery/list 取代。
+     *
+     * @deprecated 已被 /v2/carriage/delivery/list 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     V1CarriageDeliveryListResponse carriageDeliveryList(V1CarriageDeliveryListRequest request) throws OzonErrorException, IOException;
 
@@ -109,6 +113,10 @@ public interface DeliveryFBSApi {
      * 确认发货和创建文件
      *
      * POST /v2/posting/fbs/act/create
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：官方已下线，无同路径替代。
+     *
+     * @deprecated 官方已下线，无同路径替代，该接口在服务端已返回 404，请改用替代版本。
      */
     PostingPostingFBSActCreateResponse postingFBSActCreate(PostingPostingFBSActCreateRequest request) throws OzonErrorException, IOException;
 
@@ -116,6 +124,10 @@ public interface DeliveryFBSApi {
      * 可用的运输列表
      *
      * POST /v1/posting/carriage-available/list
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：官方已下线，无同路径替代。
+     *
+     * @deprecated 官方已下线，无同路径替代，该接口在服务端已返回 404，请改用替代版本。
      */
     Postingv1GetCarriageAvailableListResponse getCarriageAvailableList(Postingv1GetCarriageAvailableListRequest request) throws OzonErrorException, IOException;
 
@@ -181,6 +193,10 @@ public interface DeliveryFBSApi {
      * 按形成的状态
      *
      * POST /v2/posting/fbs/digital/act/check-status
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：官方已下线，无同路径替代。
+     *
+     * @deprecated 官方已下线，无同路径替代，该接口在服务端已返回 404，请改用替代版本。
      */
     V2PostingFBSDigitalActCheckStatusResponse postingFBSDigitalActCheckStatus(V2PostingFBSDigitalActCheckStatusRequest request) throws OzonErrorException, IOException;
 
@@ -209,6 +225,10 @@ public interface DeliveryFBSApi {
      * 获取运输的发货单
      *
      * POST /v2/posting/fbs/digital/act/get-pdf
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：官方已下线，无同路径替代。
+     *
+     * @deprecated 官方已下线，无同路径替代，该接口在服务端已返回 404，请改用替代版本。
      */
     byte[] postingFBSGetDigitalAct(V2PostingFBSGetDigitalActRequest request) throws OzonErrorException, IOException;
 

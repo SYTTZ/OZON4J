@@ -61,6 +61,10 @@ public interface FBSApi {
      * 未经过处理的发送列表
      *
      * POST /v3/posting/fbs/unfulfilled/list
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v4/posting/fbs/unfulfilled/list 取代。
+     *
+     * @deprecated 已被 /v4/posting/fbs/unfulfilled/list 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     Postingv3GetFbsPostingUnfulfilledListResponse getFbsPostingUnfulfilledList(Postingv3GetFbsPostingUnfulfilledListRequest request) throws OzonErrorException, IOException;
 
@@ -75,6 +79,10 @@ public interface FBSApi {
      * 发送列表
      *
      * POST /v3/posting/fbs/list
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v4/posting/fbs/list 取代。
+     *
+     * @deprecated 已被 /v4/posting/fbs/list 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     V3GetFbsPostingListResponseV3 getFbsPostingListV3(Postingv3GetFbsPostingListRequest request) throws OzonErrorException, IOException;
 
@@ -138,6 +146,10 @@ public interface FBSApi {
      * 创建一个下载标签的任务
      *
      * POST /v1/posting/fbs/package-label/create
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v3/posting/fbs/package-label/create 取代。
+     *
+     * @deprecated 已被 /v3/posting/fbs/package-label/create 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     V1CreateLabelBatchResponse createLabelBatch(V1CreateLabelBatchRequest request) throws OzonErrorException, IOException;
 
@@ -145,6 +157,10 @@ public interface FBSApi {
      * 创建标签的任务
      *
      * POST /v2/posting/fbs/package-label/create
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v3/posting/fbs/package-label/create 取代。
+     *
+     * @deprecated 已被 /v3/posting/fbs/package-label/create 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     V2CreateLabelBatchResponse createLabelBatchV2(V1CreateLabelBatchRequest request) throws OzonErrorException, IOException;
 
@@ -159,6 +175,10 @@ public interface FBSApi {
      * 获取标签文件
      *
      * POST /v1/posting/fbs/package-label/get
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v2/posting/fbs/package-label/get 取代。
+     *
+     * @deprecated 已被 /v2/posting/fbs/package-label/get 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     V1GetLabelBatchResponse getLabelBatch(V1GetLabelBatchRequest request) throws OzonErrorException, IOException;
 

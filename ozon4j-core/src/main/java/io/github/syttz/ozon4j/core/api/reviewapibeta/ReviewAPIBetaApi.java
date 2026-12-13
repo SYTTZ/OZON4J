@@ -32,6 +32,10 @@ public interface ReviewAPIBetaApi {
      * 启动计划的回复收集
      *
      * POST /v1/review/first-reviews-collection/planned-product/activate
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：官方已下线，无同路径替代。
+     *
+     * @deprecated 官方已下线，无同路径替代，该接口在服务端已返回 404，请改用替代版本。
      */
     Reviewv1ReviewFirstReviewsCollectionPlannedProductActivateResponse reviewFirstReviewsCollectionPlannedProductActivate(Reviewv1ReviewFirstReviewsCollectionPlannedProductActivateRequest request) throws OzonErrorException, IOException;
 

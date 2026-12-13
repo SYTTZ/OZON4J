@@ -32,18 +32,28 @@ public final class Javadocs {
      */
     public static void append(StringBuilder sb, String indent, String summary, List<String> extraLines) {
         List<String> lines = new ArrayList<>();
+        // 以 @ 开头的行是块标签（如 @deprecated），必须紧贴 Javadoc 结尾，不能与正文间插空行
+        List<String> blockTags = new ArrayList<>();
         if (summary != null && !summary.isBlank()) {
             lines.add(oneLine(summary));
         }
         if (extraLines != null) {
             for (String extra : extraLines) {
                 if (extra != null && !extra.isBlank()) {
-                    // 这里只做 HTML 转义；`(`) 等 markdown 在 extra 里保持原样，避免把注释写得太花
-                    lines.add(escapeText(extra.replace("\r\n", "\n").replace("\r", "\n")));
+                    String text = escapeText(extra.replace("\r\n", "\n").replace("\r", "\n"));
+                    if (text.stripLeading().startsWith("@")) {
+                        blockTags.add(text);
+                    } else {
+                        // 这里只做 HTML 转义；`(`) 等 markdown 在 extra 里保持原样，避免把注释写得太花
+                        lines.add(text);
+                    }
                 }
             }
         }
         if (lines.isEmpty()) {
+            return;
+        }
+        if (lines.isEmpty() && blockTags.isEmpty()) {
             return;
         }
         sb.append(indent).append("/**\n");
@@ -53,6 +63,16 @@ public final class Javadocs {
             }
             for (String line : lines.get(i).split("\\n", -1)) {
                 sb.append(indent).append(" * ").append(line.isBlank() ? "" : line.stripTrailing()).append('\n');
+            }
+        }
+        for (String tag : blockTags) {
+            if (!lines.isEmpty()) {
+                sb.append(indent).append(" *\n");
+            }
+            boolean first = true;
+            for (String line : tag.split("\\n", -1)) {
+                sb.append(indent).append(" * ").append(line.stripTrailing()).append('\n');
+                first = false;
             }
         }
         sb.append(indent).append(" */\n");

@@ -82,6 +82,10 @@ public interface ProductAPIApi {
      * 装载或更新商品图像
      *
      * POST /v1/product/pictures/import
+     *
+     * **该接口已在服务端下线**（HTTP 404 page not found）：已被 /v2/product/pictures/import 取代。
+     *
+     * @deprecated 已被 /v2/product/pictures/import 取代，该接口在服务端已返回 404，请改用替代版本。
      */
     Productv1ProductInfoPicturesResponse productImportPictures(Productv1ProductImportPicturesRequest request) throws OzonErrorException, IOException;
 
