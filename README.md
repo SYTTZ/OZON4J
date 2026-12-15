@@ -10,7 +10,11 @@
 覆盖官方 OpenAPI 文档的全部 **497 个接口**，自动生成 **2422 个强类型模型**。
 设计要点：同步调用、受检异常、门面 + 子 Service 分层。
 
-> 已发布到 Maven Central：`io.github.syttz:ozon4j-spring-boot-starter:0.2.0`
+内置**5 种限流算法**（令牌桶 / 固定窗口 / 滑动窗口 / 漏桶 / 并发），
+**4 种 HTTP 实现**（JDK / Jodd / OkHttp / Apache HC5），
+以及 **1 个全接口扫描器**用于验证兼容性。
+
+> 已发布到 Maven Central：`io.github.syttz:ozon4j-spring-boot-starter:0.2.1`
 >
 > 仓库双活：[GitHub](https://github.com/SYTTZ/OZON4J) 与 [Gitee](https://gitee.com/SYTTZ/ozon4j) 内容同步。
 

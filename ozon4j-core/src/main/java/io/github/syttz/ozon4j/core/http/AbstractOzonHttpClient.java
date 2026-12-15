@@ -178,6 +178,8 @@ public abstract class AbstractOzonHttpClient implements OzonHttpClient {
         while (true) {
             OzonHttpResponse response;
             try {
+                // 限流：在真正发送前获取许可（阻塞等待，不消耗重试次数）
+                acquireRateLimit();
                 response = send(request);
             } catch (IOException e) {
                 if (attemptNumber < config.getMaxRetries() && isRetryableTransport(e)) {
@@ -207,6 +209,14 @@ public abstract class AbstractOzonHttpClient implements OzonHttpClient {
                 continue;
             }
             throw new OzonErrorException(error);
+        }
+    }
+
+    /** 获取限流许可；未配置限流器时直接放行。 */
+    private void acquireRateLimit() {
+        var limiter = config.getRateLimiter();
+        if (limiter != null) {
+            limiter.acquire();
         }
     }
 

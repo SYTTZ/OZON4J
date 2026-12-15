@@ -102,4 +102,35 @@ class OzonAutoConfigurationTest {
                             .isEqualTo(io.github.syttz.ozon4j.core.http.HttpClientKind.OK_HTTP);
                 });
     }
+
+    @Test
+    void rateLimitIsOptionalAndWired() {
+        // 不配 rateLimitPerSecond 时：不限流
+        runner.withPropertyValues("ozon.client-id=1", "ozon.api-key=2")
+                .run(context -> assertThat(context.getBean(OzonProperties.class)
+                        .toClientConfig().getRateLimiter()).isNull());
+
+        // 配了：令牌桶
+        runner.withPropertyValues(
+                        "ozon.client-id=1", "ozon.api-key=2",
+                        "ozon.rate-limit-per-second=20",
+                        "ozon.rate-limit-burst=5")
+                .run(context -> {
+                    var config = context.getBean(OzonProperties.class).toClientConfig();
+                    assertThat(config.getRateLimiter()).isNotNull();
+                    assertThat(config.getRateLimiter())
+                            .isInstanceOf(io.github.syttz.ozon4j.core.ratelimit.TokenBucketRateLimiter.class);
+                });
+    }
+
+    @Test
+    void rateLimitAlgorithmCanBeSwitched() {
+        runner.withPropertyValues(
+                        "ozon.client-id=1", "ozon.api-key=2",
+                        "ozon.rate-limit-per-second=10",
+                        "ozon.rate-limit-algorithm=SLIDING_WINDOW")
+                .run(context -> assertThat(context.getBean(OzonProperties.class)
+                        .toClientConfig().getRateLimiter())
+                        .isInstanceOf(io.github.syttz.ozon4j.core.ratelimit.SlidingWindowRateLimiter.class));
+    }
 }

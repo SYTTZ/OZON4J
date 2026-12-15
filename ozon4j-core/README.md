@@ -120,6 +120,31 @@ try {
 
 `OzonErrorCode` 提供 `isRetryable()` 判断是否值得重试。
 
+## 限流
+
+Ozon 有限流（429），实测 LOTMI 安全速率约 **20 req/s**。五种算法可选：
+
+```java
+OzonClientConfig.builder()
+        .rateLimit(RateLimit.tokens(20))               // 令牌桶（推荐）
+        .build();
+
+// 或指定算法
+.rateLimit(RateLimit.of(RateLimitAlgorithm.SLIDING_WINDOW, 20))
+// 或限制突发
+.rateLimit(RateLimit.tokens(20, 60))
+```
+
+| 算法 | 说明 |
+| --- | --- |
+| `TOKEN_BUCKET` | 允许突发，平均受限（推荐） |
+| `FIXED_WINDOW` | 固定时间片计数 |
+| `SLIDING_WINDOW` | 精确滑动窗口 |
+| `LEAKY_BUCKET` | 匀速流出 |
+| `CONCURRENCY` | 限制并发数 |
+
+不设置则不限流。
+
 ## 重试
 
 ```java

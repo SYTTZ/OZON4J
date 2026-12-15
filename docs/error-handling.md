@@ -114,3 +114,60 @@ while (true) {
     }
 }
 ```
+
+## 客户端限流
+
+Ozon 有限流（HTTP 429），实测 `api-seller.lotmi.cn` 的安全速率约 **20 req/s**。
+SDK 提供 5 种算法，在发送前阻塞等待，避免打到服务端再失败。
+
+### 五种算法
+
+| 算法 | 特点 | 适用 |
+| --- | --- | --- |
+| `TOKEN_BUCKET`（默认） | 允许突发，平均速率受控 | **推荐**：Ozon 允许短时突发 |
+| `FIXED_WINDOW` | 按固定时间片计数，边界可能双倍 | 简单场景 |
+| `SLIDING_WINDOW` | 精确滑动窗口，无边界问题 | 需要精确控制 |
+| `LEAKY_BUCKET` | 匀速流出，严格平滑 | 要求完全匀速 |
+| `CONCURRENCY` | 限制同时进行的请求数 | 保护连接池 |
+
+### 配置
+
+**代码方式**
+
+```java
+// 令牌桶 20 req/s（推荐）
+OzonClientConfig.builder()
+        .rateLimit(RateLimit.tokens(20))
+        .build();
+
+// 允许突发 60 个
+OzonClientConfig.builder()
+        .rateLimit(RateLimit.tokens(20, 60))
+        .build();
+
+// 换算法
+OzonClientConfig.builder()
+        .rateLimit(RateLimit.of(RateLimitAlgorithm.SLIDING_WINDOW, 20))
+        .build();
+```
+
+**Spring Boot**
+
+```yaml
+ozon:
+  rate-limit-per-second: 20          # 0 = 不限流（默认）
+  rate-limit-algorithm: TOKEN_BUCKET # 可选
+  rate-limit-burst: 1                # 令牌桶容量
+```
+
+### 与重试的关系
+
+限流是**事前控制**，重试是**事后补救**。建议同时配置：
+
+```yaml
+ozon:
+  rate-limit-per-second: 20
+  max-retries: 2                     # 偶发 429 再重试
+```
+
+限流等待不消耗重试次数。

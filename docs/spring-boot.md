@@ -21,6 +21,9 @@
 | `ozon.enabled` | `true` | 设为 `false` 关闭自动配置 |
 | `ozon.http-client` | `JDK_HTTP` | `JDK_HTTP` / `JODD_HTTP` / `OK_HTTP` / `APACHE_HTTP` |
 | `ozon.call-timeout` | `60s` | 单次请求超时 |
+| `ozon.rate-limit-per-second` | `0`（不限） | 每秒请求上限；实测 LOTMI 安全值约 20 |
+| `ozon.rate-limit-algorithm` | `TOKEN_BUCKET` | `TOKEN_BUCKET` / `FIXED_WINDOW` / `SLIDING_WINDOW` / `LEAKY_BUCKET` / `CONCURRENCY` |
+| `ozon.rate-limit-burst` | `1` | 令牌桶可突发放行的数量 |
 | `ozon.max-retries` | `0` | 429/5xx 自动重试次数 |
 | `ozon.retry-base-millis` | `500` | 重试退避基数（毫秒） |
 

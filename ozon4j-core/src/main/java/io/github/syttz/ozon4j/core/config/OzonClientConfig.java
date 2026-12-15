@@ -34,6 +34,8 @@ public final class OzonClientConfig {
     private volatile long retryBaseMillis;
     final HttpClientKind httpClientKind;
     final OkHttpClient okHttpClient;
+    /** 限流器；null 表示不限流。 */
+    final io.github.syttz.ozon4j.core.ratelimit.RateLimiter rateLimiter;
 
     private OzonClientConfig(Builder b) {
         this.baseUrl = trimTrailingSlash(b.baseUrl);
@@ -44,6 +46,7 @@ public final class OzonClientConfig {
         this.maxRetries = b.maxRetries;
         this.retryBaseMillis = b.retryBaseMillis;
         this.httpClientKind = b.httpClientKind;
+        this.rateLimiter = b.rateLimiter;
         this.okHttpClient = b.okHttpClient;
     }
 
@@ -108,6 +111,11 @@ public final class OzonClientConfig {
         return OzonEnvironment.fromUrl(baseUrl);
     }
 
+    /** 限流器；null 表示不限流（直接发送）。 */
+    public io.github.syttz.ozon4j.core.ratelimit.RateLimiter getRateLimiter() {
+        return rateLimiter;
+    }
+
     /** OAuth2 Bearer 令牌；为 null 时使用 Client-Id + Api-Key 鉴权。 */
     public String getAccessToken() {
         return accessToken;
@@ -133,6 +141,7 @@ public final class OzonClientConfig {
         private int maxRetries = 0;
         private long retryBaseMillis = 500;
         private HttpClientKind httpClientKind = HttpClientKind.JDK_HTTP;
+        private io.github.syttz.ozon4j.core.ratelimit.RateLimiter rateLimiter;
         private OkHttpClient okHttpClient;
 
         public Builder baseUrl(String baseUrl) {
@@ -197,6 +206,21 @@ public final class OzonClientConfig {
             if (environment != null) {
                 this.baseUrl = environment.url();
             }
+            return this;
+        }
+
+        /**
+         * 设置限流器。
+         *
+         * <pre>
+         * // 令牌桶 20 req/s（实测 LOTMI 安全上限）
+         * .rateLimit(RateLimit.tokens(20))
+         * </pre>
+         *
+         * <p>不设置则不限流（每次请求立即发送）。</p>
+         */
+        public Builder rateLimit(io.github.syttz.ozon4j.core.ratelimit.RateLimiter rateLimiter) {
+            this.rateLimiter = rateLimiter;
             return this;
         }
 

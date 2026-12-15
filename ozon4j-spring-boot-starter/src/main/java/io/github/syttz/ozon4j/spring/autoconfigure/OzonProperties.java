@@ -2,6 +2,9 @@ package io.github.syttz.ozon4j.spring.autoconfigure;
 
 import io.github.syttz.ozon4j.core.config.OzonClientConfig;
 import io.github.syttz.ozon4j.core.config.OzonEnvironment;
+import io.github.syttz.ozon4j.core.ratelimit.RateLimitAlgorithm;
+import io.github.syttz.ozon4j.core.ratelimit.RateLimitParams;
+import io.github.syttz.ozon4j.core.ratelimit.RateLimiter;
 import io.github.syttz.ozon4j.core.http.HttpClientKind;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
@@ -46,6 +49,30 @@ public class OzonProperties {
         return environment != null ? environment.url() : baseUrl;
     }
 
+    public int getRateLimitPerSecond() {
+        return rateLimitPerSecond;
+    }
+
+    public void setRateLimitPerSecond(int rateLimitPerSecond) {
+        this.rateLimitPerSecond = rateLimitPerSecond;
+    }
+
+    public RateLimitAlgorithm getRateLimitAlgorithm() {
+        return rateLimitAlgorithm;
+    }
+
+    public void setRateLimitAlgorithm(RateLimitAlgorithm rateLimitAlgorithm) {
+        this.rateLimitAlgorithm = rateLimitAlgorithm;
+    }
+
+    public int getRateLimitBurst() {
+        return rateLimitBurst;
+    }
+
+    public void setRateLimitBurst(int rateLimitBurst) {
+        this.rateLimitBurst = rateLimitBurst;
+    }
+
     public OzonEnvironment getEnvironment() {
         return environment;
     }
@@ -56,6 +83,19 @@ public class OzonProperties {
 
     /** 单次调用超时，默认 60 秒。 */
     private Duration callTimeout = Duration.ofSeconds(60);
+
+    /**
+     * 限流速率（每秒请求数）。默认 0 = 不限流。
+     *
+     * <p>实测 LOTMI 安全速率约 20 req/s。设为 20 可避免触发 429。</p>
+     */
+    private int rateLimitPerSecond = 0;
+
+    /** 限流算法，默认 TOKEN_BUCKET（允许突发）；仅 {@code rateLimitPerSecond > 0} 时生效。 */
+    private RateLimitAlgorithm rateLimitAlgorithm = RateLimitAlgorithm.TOKEN_BUCKET;
+
+    /** 令牌桶容量（可突发数量），默认 1。 */
+    private int rateLimitBurst = 1;
 
     /** 重试次数，只对 429/5xx/网络错误生效，默认 0（不重试）。 */
     private int maxRetries = 0;
@@ -147,6 +187,16 @@ public class OzonProperties {
                 .maxRetries(maxRetries)
                 .retryBaseMillis(retryBaseMillis)
                 .httpClientKind(httpClientKind == null ? HttpClientKind.JDK_HTTP : httpClientKind)
+                .rateLimit(rateLimiter())
                 .build();
+    }
+
+    /** 按配置构建限流器；未设置速率返回 null（不限流）。 */
+    private RateLimiter rateLimiter() {
+        if (rateLimitPerSecond <= 0) {
+            return null;
+        }
+        var params = RateLimitParams.builder().burst(Math.max(1, rateLimitBurst)).build();
+        return RateLimiter.create(rateLimitAlgorithm, rateLimitPerSecond, params);
     }
 }
