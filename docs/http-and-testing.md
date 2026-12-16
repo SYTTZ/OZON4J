@@ -74,7 +74,7 @@ try (OzonSandbox sandbox = OzonSandbox.open()) {     // 自动读 ozon4j-test/sa
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-test</artifactId>
-    <version>0.2.1</version>
+    <version>0.2.2</version>
     <scope>test</scope>
 </dependency>
 ```

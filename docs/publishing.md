@@ -9,7 +9,7 @@
 | 项 | 值 |
 | --- | --- |
 | groupId | `io.github.syttz` |
-| 当前版本 | `0.2.1` |
+| 当前版本 | `0.2.2` |
 
 ### 为什么用 `io.github.syttz`
 
@@ -110,6 +110,7 @@ GPG 会弹出密码输入框。成功后输出：
 | `0.1.0` | 2026-12-06 | 首次发布（含 HC4，5 种 HTTP 实现） | `e8629f8f-27d2-47a2-b3a4-eb74d959e5c2` |
 | `0.2.0` | 2026-12-06 | 移除 Apache HC4（剩 4 种实现）；支持 multipart 上传；二进制响应改为 `byte[]` | `1ee7c99a-ae98-48e5-b8a7-675ae8b9eb29` |
 | `0.2.1` | 2026-12-06 | 修复反引号内俄文枚举值未翻译（API 注释残留俄文） | `3c0f09ff-579a-40ea-ae75-cddb003bf1fe` |
+| `0.2.2` | 2026-12-16 | 新增 LOTMI 与 5 种限流算法；枚举改名 OZON / APACHE_HTTP；测试改为真实环境 | 待填 |
 
 > **Maven Central 的版本不可变**：已发布的版本无法覆盖或删除，
 > 因此任何改动（包括删掉一个枚举常量）都必须发新版本。
@@ -123,7 +124,7 @@ https://repo.maven.apache.org/maven2/io/github/syttz/
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-spring-boot-starter</artifactId>
-    <version>0.2.1</version>
+    <version>0.2.2</version>
 </dependency>
 ```
 
