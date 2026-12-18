@@ -42,6 +42,48 @@ ozon:
 接口契约三家完全一致，**凭据也通用**（LOTMI 与全球站是同一账户体系）。
 换环境只需改这一行。
 
+## Performance API（营销/广告）
+
+自动配置 `PerformanceClient`，前缀 **`ozon.performance`**（与上面的 Seller 配置互不干扰）：
+
+```yaml
+ozon:
+  performance:
+    client-id: "XYZ@advertising.performance.ozon.ru"   # 必填
+    client-secret: "..."                               # 必填
+    environment: OZON        # OZON（默认）| LOTMI
+    http-timeout: 30s
+    token-refresh-margin: 60s
+    rate-limit-per-second: 0  # 0 = 不限流
+    enabled: true             # false = 不自动装配
+```
+
+> **凭据与 Seller 不是同一套**：Performance 用 `client_id` / `client_secret`
+> （卖家后台 → 设置 → API 密钥 → **Performance** 页签），
+> Seller 用 `Client-Id` / `Api-Key`。
+
+注入使用：
+
+```java
+@Service
+public class AdsService {
+    private final PerformanceClient performance;
+
+    public AdsService(PerformanceClient performance) {
+        this.performance = performance;
+    }
+
+    public void list() throws OzonErrorException, IOException {
+        var campaigns = performance.campaignApi().listCampaigns(null, null, null, 1L, 20L);
+    }
+}
+```
+
+**令牌自动管理**：`PerformanceClient` 内部会调 `POST /api/client/token`
+换 Bearer 令牌并自动刷新，无需手动处理。
+
+自动配置全部使用 `@ConditionalOnMissingBean`，自己声明 `PerformanceClient` bean 即可接管。
+
 ## 使用
 
 ```java

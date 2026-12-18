@@ -1,1 +1,2 @@
-com.syt.ozon4j.spring.autoconfigure.OzonAutoConfiguration
+io.github.syttz.ozon4j.spring.autoconfigure.OzonAutoConfiguration
+io.github.syttz.ozon4j.spring.autoconfigure.OzonPerformanceAutoConfiguration
