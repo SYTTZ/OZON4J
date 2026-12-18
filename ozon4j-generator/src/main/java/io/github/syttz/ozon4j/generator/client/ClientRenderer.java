@@ -46,11 +46,22 @@ public final class ClientRenderer {
     private final SpecDocument doc;
     private final TypeRegistry registry;
     private final String corePackage;
+    /**
+     * 生成代码引用的支持类包名（{@code OzonClientImplSupport} 所在包）。
+     * 默认 {@code clientPackage + ".impl"}；生成第二种 API（如 Performance）时
+     * 可指向已有实现 {@code io.github.syttz.ozon4j.core.impl}，避免重复生成支持类。
+     */
+    private final String supportPackage;
 
     public ClientRenderer(SpecDocument doc, TypeRegistry registry, String corePackage) {
+        this(doc, registry, corePackage, corePackage + ".impl");
+    }
+
+    public ClientRenderer(SpecDocument doc, TypeRegistry registry, String corePackage, String supportPackage) {
         this.doc = doc;
         this.registry = registry;
         this.corePackage = corePackage;
+        this.supportPackage = supportPackage;
     }
 
     /** tag -> 该 tag 下的 operations（保持文档顺序）。 */
@@ -204,10 +215,22 @@ public final class ClientRenderer {
     }
 
     /** 方法需要的 Java 参数/返回类型。 */
-    private record Signature(String responseType, String requestType, boolean hasRequest, boolean unsupported) {
+    private record Signature(String responseType, String requestType, boolean hasRequest, boolean unsupported,
+                             List<SpecDocument.ApiParameter> parameters) {
+        /** 是否带有 query/path 参数。 */
+        boolean hasParameters() {
+            return parameters != null && !parameters.isEmpty();
+        }
     }
 
     private Signature signatureOf(SpecDocument.ApiOperation op) {
+        // query / path 参数（Performance API 用；Seller API 通常为空）
+        List<SpecDocument.ApiParameter> params = new ArrayList<>();
+        for (SpecDocument.ApiParameter p : op.parameters) {
+            if ("query".equals(p.in) || "path".equals(p.in)) {
+                params.add(p);
+            }
+        }
         // 响应
         RawSchema ok = op.responses.get("200");
         String responseType;
@@ -231,29 +254,29 @@ public final class ClientRenderer {
             // multipart/form-data：由 MultipartBody 承载，使用者自己组装文件与文本分片
             if (op.requestMediaType.contains("multipart")) {
                 return new Signature(responseType,
-                        "io.github.syttz.ozon4j.core.http.MultipartBody", true, false);
+                        "io.github.syttz.ozon4j.core.http.MultipartBody", true, false, params);
             }
-            return new Signature(responseType, null, false, true);
+            return new Signature(responseType, null, false, true, params);
         }
         if (body == null) {
-            return new Signature(responseType, null, false, false);
+            return new Signature(responseType, null, false, false, params);
         }
         if (body.isRef()) {
             TypeRegistry.TypeInfo info = registry.infoOfSource(body.refName());
             if (info == null) {
-                return new Signature(responseType, null, false, true);
+                return new Signature(responseType, null, false, true, params);
             }
             // 文档 bug：请求体引用的其实是响应类型（certificate/product_status/list 等）
             if (info.className.toLowerCase().contains("response")) {
-                return new Signature(responseType, null, false, true);
+                return new Signature(responseType, null, false, true, params);
             }
-            return new Signature(responseType, infoFullName(info), true, false);
+            return new Signature(responseType, infoFullName(info), true, false, params);
         }
         if (!body.properties.isEmpty()) {
             // 内联 object：没有生成独立类（docs 未在 components 中声明），用 Map 兜底
-            return new Signature(responseType, "java.util.Map<String, Object>", true, false);
+            return new Signature(responseType, "java.util.Map<String, Object>", true, false, params);
         }
-        return new Signature(responseType, null, false, false);
+        return new Signature(responseType, null, false, false, params);
     }
 
     /** 全限定名 -> 登记 import 并返回简单名；已经是简单名（Object/String）时原样返回。 */
@@ -297,9 +320,7 @@ public final class ClientRenderer {
             }
             body.append("    ").append(simpleName(typeImports, sig.responseType())).append(' ')
                     .append(methodName).append('(');
-            if (sig.hasRequest()) {
-                body.append(simpleName(typeImports, sig.requestType())).append(" request");
-            }
+            body.append(paramDeclaration(sig, typeImports));
             body.append(") throws OzonErrorException, IOException;\n\n");
         }
         imports.addAll(typeImports);
@@ -368,12 +389,20 @@ public final class ClientRenderer {
             body.append("    @Override\n");
             body.append("    public ").append(simpleName(typeImports, sig.responseType())).append(' ')
                     .append(methodName).append('(');
-            if (sig.hasRequest()) {
-                body.append(simpleName(typeImports, sig.requestType())).append(" request");
-            }
+            body.append(paramDeclaration(sig, typeImports));
             body.append(") throws OzonErrorException, IOException {\n");
             if (sig.unsupported()) {
                 body.append("        return OzonClientImplSupport.unsupported(\"").append(escape(op.method + " " + op.path)).append("\");\n");
+            } else if (sig.hasParameters()) {
+                // 有 query / path 参数：拼 URL 后交给通用执行器
+                body.append("        return httpClient.").append("GET".equals(op.method) ? "get" : "post")
+                        .append("(").append(buildUrlExpression(op, sig)).append(", ");
+                if ("GET".equals(op.method)) {
+                    body.append(responseClassLiteral(sig.responseType())).append(");\n");
+                } else {
+                    body.append(sig.hasRequest() ? "request" : "null").append(", ")
+                            .append(responseClassLiteral(sig.responseType())).append(");\n");
+                }
             } else if ("GET".equals(op.method) && !sig.hasRequest()) {
                 // GET 走 httpClient.get（Ozon 只有 5 个 GET 且都无请求体）
                 body.append("        return httpClient.get(\"").append(escape(op.path)).append("\", ")
@@ -388,7 +417,7 @@ public final class ClientRenderer {
         }
 
         // 支持类在 core.impl，不在 api 包下
-        imports.add(corePackage + ".impl.OzonClientImplSupport");
+        imports.add(supportPackage + ".OzonClientImplSupport");
         imports.addAll(typeImports);
         StringBuilder sb = new StringBuilder();
         Javadocs.append(sb, "", serviceName + " 的默认实现（OkHttp 异步）", null);
@@ -404,6 +433,115 @@ public final class ClientRenderer {
         sb.append(body);
         sb.append("}\n");
         return renderFile(clientPackage + "." + pkg + ".impl", imports, sb.toString());
+    }
+
+    /**
+     * 生成参数声明：request 参数在前，然后是 query / path 参数。
+     *
+     * <p>query 参数的类型：string → String，integer → Integer，array → List&lt;String&gt;。
+     * path 参数用 String。</p>
+     */
+    private static String paramDeclaration(Signature sig, Set<String> typeImports) {
+        StringBuilder sb = new StringBuilder();
+        if (sig.hasRequest()) {
+            sb.append(simpleName(typeImports, sig.requestType())).append(" request");
+        }
+        if (sig.hasParameters()) {
+            for (SpecDocument.ApiParameter p : sig.parameters()) {
+                String type = javaTypeOf(p);
+                if (type.startsWith("List<")) {
+                    typeImports.add("java.util.List");
+                }
+                if (sb.length() > 0) sb.append(", ");
+                sb.append(type).append(' ').append(validParamName(p.name));
+            }
+        }
+        return sb.toString();
+    }
+
+    /** 参数 Java 类型（query 按 schema，path 一律 String）。 */
+    private static String javaTypeOf(SpecDocument.ApiParameter p) {
+        if ("path".equals(p.in)) {
+            return "String";
+        }
+        RawSchema sc = p.schema;
+        if (sc == null) {
+            return "String";
+        }
+        String t = sc.type == null ? "string" : sc.type.toLowerCase();
+        return switch (t) {
+            case "integer" -> "Long";
+            case "number" -> "Double";
+            case "boolean" -> "Boolean";
+            case "array" -> sc.items != null && "string".equals(sc.items.type) ? "List<String>"
+                    : sc.items != null && "integer".equals(sc.items.type) ? "List<Long>" : "List<String>";
+            default -> "String";
+        };
+    }
+
+    /** 参数名转成合法 Java 标识符。 */
+    private static String validParamName(String name) {
+        // timeBounds.from → timeBoundsFrom；campaignIds 保持不变
+        String s = name.replace(".", "_").replace("-", "_");
+        if (s.isEmpty()) return "p";
+        if (Character.isDigit(s.charAt(0))) s = "p" + s;
+        return s;
+    }
+
+    /**
+     * 生成拼接 URL 的表达式：path 占位符替换为参数值，query 参数追加到 URL。
+     *
+     * <pre>
+     * UrlBuilder.query("/api/client/campaign/" + UrlBuilder.encode(campaignId), "page", page, "pageSize", pageSize)
+     * </pre>
+     */
+    private static String buildUrlExpression(SpecDocument.ApiOperation op, Signature sig) {
+        // ---- path：把 {xxx} 换成 " + UrlBuilder.encode(xxx) + "
+        StringBuilder pathExpr = new StringBuilder();
+        String tmpl = op.path;
+        int i = 0;
+        boolean hasPlaceholder = false;
+        while (i < tmpl.length()) {
+            int open = tmpl.indexOf('{', i);
+            if (open < 0) {
+                pathExpr.append(tmpl.substring(i));
+                break;
+            }
+            pathExpr.append(tmpl.substring(i, open));
+            int close = tmpl.indexOf('}', open);
+            if (close < 0) {
+                pathExpr.append(tmpl.substring(open));
+                break;
+            }
+            hasPlaceholder = true;
+            String name = tmpl.substring(open + 1, close);
+            // 生成 Java 源码里的字符串拼接：\" + UrlBuilder.encode(xxx) + \"
+            pathExpr.append("\" + io.github.syttz.ozon4j.core.http.UrlBuilder.encode(")
+                    .append(validParamName(name))
+                    .append(") + \"");
+            i = close + 1;
+        }
+        String javaPath = hasPlaceholder
+                ? "\"" + pathExpr + "\""
+                : "\"" + tmpl + "\"";
+
+        // ---- query：成对的 (name, value) 参数
+        StringBuilder queryArgs = new StringBuilder();
+        for (SpecDocument.ApiParameter p : sig.parameters()) {
+            if (!"query".equals(p.in)) continue;
+            if (queryArgs.length() > 0) queryArgs.append(", ");
+            queryArgs.append("\"").append(escape(p.name)).append("\", ")
+                    .append(validParamName(p.name));
+        }
+        if (queryArgs.length() == 0) {
+            return "io.github.syttz.ozon4j.core.http.UrlBuilder.path(" + javaPath + ")";
+        }
+        return "io.github.syttz.ozon4j.core.http.UrlBuilder.query(" + javaPath + ", " + queryArgs + ")";
+    }
+
+    /** path 占位符对应的 Java 表达式：UrlBuilder.encode(xxx)。 */
+    private static String UrlBuilderCall(String name) {
+        return " + io.github.syttz.ozon4j.core.http.UrlBuilder.encode(" + validParamName(name) + ") + ";
     }
 
     /** 返回类型的 Class 字面量；类型带包名时用 {@code Xxx.class}。 */

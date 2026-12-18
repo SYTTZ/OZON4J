@@ -116,7 +116,10 @@ public final class GeneratorMain {
             if (options.clientOutput != null) {
                 Path clientRoot = options.clientOutput.toAbsolutePath();
                 int count = 0;
-                for (ClientRenderer.Output out : new ClientRenderer(doc, registry, options.clientPackage)
+                String supportPackage = options.supportPackage != null
+                        ? options.supportPackage
+                        : options.clientPackage + ".impl";
+                for (ClientRenderer.Output out : new ClientRenderer(doc, registry, options.clientPackage, supportPackage)
                         .render(options.clientPackage + ".api")) {
                     outputs.put(clientRoot.resolve(out.relativePath()), out.content());
                     count++;

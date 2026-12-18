@@ -37,6 +37,12 @@ public final class OzonClientConfig {
     /** 限流器；null 表示不限流。 */
     final io.github.syttz.ozon4j.core.ratelimit.RateLimiter rateLimiter;
 
+    /**
+     * 动态令牌供应者（如 Performance API 的 OAuth2 令牌会自动过期）。
+     * 非 null 时每次请求都向它取当前有效令牌，优先于 {@link #accessToken}。
+     */
+    final java.util.function.Supplier<String> tokenSupplier;
+
     private OzonClientConfig(Builder b) {
         this.baseUrl = trimTrailingSlash(b.baseUrl);
         this.clientId = b.clientId;
@@ -47,6 +53,7 @@ public final class OzonClientConfig {
         this.retryBaseMillis = b.retryBaseMillis;
         this.httpClientKind = b.httpClientKind;
         this.rateLimiter = b.rateLimiter;
+        this.tokenSupplier = b.tokenSupplier;
         this.okHttpClient = b.okHttpClient;
     }
 
@@ -121,6 +128,11 @@ public final class OzonClientConfig {
         return accessToken;
     }
 
+    /** 动态令牌供应者；为 null 时用静态 {@link #accessToken}。 */
+    public java.util.function.Supplier<String> getTokenSupplier() {
+        return tokenSupplier;
+    }
+
     private static String trimTrailingSlash(String s) {
         if (s == null || s.isBlank()) {
             return DEFAULT_BASE_URL;
@@ -142,6 +154,7 @@ public final class OzonClientConfig {
         private long retryBaseMillis = 500;
         private HttpClientKind httpClientKind = HttpClientKind.JDK_HTTP;
         private io.github.syttz.ozon4j.core.ratelimit.RateLimiter rateLimiter;
+        private java.util.function.Supplier<String> tokenSupplier;
         private OkHttpClient okHttpClient;
 
         public Builder baseUrl(String baseUrl) {
@@ -230,8 +243,19 @@ public final class OzonClientConfig {
             return this;
         }
 
+        /**
+         * 动态令牌供应者：每次请求前取当前有效令牌。
+         *
+         * <p>用于令牌会过期的场景（Performance API 的 OAuth2 令牌 30 分钟过期）。
+         * 供应者应自行缓存并在快过期时刷新（参考 {@code PerformanceClient}）。</p>
+         */
+        public Builder tokenSupplier(java.util.function.Supplier<String> tokenSupplier) {
+            this.tokenSupplier = tokenSupplier;
+            return this;
+        }
+
         public OzonClientConfig build() {
-            boolean oauth = accessToken != null && !accessToken.isBlank();
+            boolean oauth = tokenSupplier != null || (accessToken != null && !accessToken.isBlank());
             if (!oauth) {
                 if (clientId == null || clientId.isBlank()) {
                     throw new IllegalStateException("clientId 不能为空（或改用 accessToken 走 OAuth）");

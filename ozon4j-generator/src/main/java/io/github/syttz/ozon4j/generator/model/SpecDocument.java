@@ -25,6 +25,9 @@ public final class SpecDocument {
     /** components.parameters 的名字（请求头等）。 */
     public final Map<String, List<String>> parameterNames = new LinkedHashMap<>();
 
+    /** components.requestBodies 的原始 JSON，$ref 解析用。 */
+    public final Map<String, JsonNode> componentRequestBodies = new LinkedHashMap<>();
+
     /** paths，保留文档顺序。 */
     public final List<ApiOperation> operations = new ArrayList<>();
 
@@ -60,6 +63,9 @@ public final class SpecDocument {
             doc.schemas.put(entry.getKey(),
                     SchemaReader.read(entry.getValue(), "#/components/schemas/" + entry.getKey(), entry.getKey()));
         }
+        for (var entry : JsonNodes.fields(JsonNodes.obj(components, "requestBodies"))) {
+            doc.componentRequestBodies.put(entry.getKey(), entry.getValue());
+        }
         for (var entry : JsonNodes.fields(JsonNodes.obj(components, "parameters"))) {
             JsonNode param = entry.getValue();
             List<String> names = new ArrayList<>();
@@ -93,15 +99,31 @@ public final class SpecDocument {
                     String ref = JsonNodes.str(param, "$ref");
                     if (ref != null) {
                         operation.headerParameters.add(ref.substring(ref.lastIndexOf('/') + 1));
-                    } else {
-                        operation.headerParameters.add(JsonNodes.str(param, "name"));
+                        continue;
                     }
+                    String name = JsonNodes.str(param, "name");
+                    String in = JsonNodes.str(param, "in");
+                    if ("header".equals(in)) {
+                        operation.headerParameters.add(name);
+                        continue;
+                    }
+                    operation.parameters.add(readParameter(name, param));
                 }
                 JsonNode body = JsonNodes.obj(op, "requestBody");
                 if (body != null) {
                     String ref = JsonNodes.str(body, "$ref");
                     if (ref != null) {
-                        operation.requestBodyRef = ref.substring(ref.lastIndexOf('/') + 1);
+                        String bodyRefName = ref.substring(ref.lastIndexOf('/') + 1);
+                        operation.requestBodyRef = bodyRefName;
+                        // $ref 指向 components.requestBodies：取出真实 requestBody 再解析 schema
+                        JsonNode resolved = doc.componentRequestBodies.get(bodyRefName);
+                        if (resolved != null) {
+                            body = resolved;
+                            ref = null;
+                        }
+                    }
+                    if (ref != null) {
+                        // $ref 未在 components.requestBodies 找到，保留名字（用于 package 归属）
                     } else {
                         operation.requestBody = readBodySchema(body, "#" + url + "/requestBody");
                         JsonNode content = JsonNodes.obj(body, "content");
@@ -159,6 +181,25 @@ public final class SpecDocument {
         return SchemaReader.read(JsonNodes.obj(media, "schema"), pointer, null);
     }
 
+    /**
+     * 读取一个非 header 参数（query / path / cookie）。
+     *
+     * <p>Performance API 的查询参数不在 JSON body 里，而是拼在 URL 上的，
+     * 生成器需要知道它们的名字、位置与类型。</p>
+     */
+    private static ApiParameter readParameter(String name, JsonNode node) {
+        ApiParameter p = new ApiParameter();
+        p.name = name;
+        p.in = JsonNodes.str(node, "in");
+        p.required = node.path("required").asBoolean(false);
+        // schema 可能是 $ref 或内联
+        JsonNode schema = node.get("schema");
+        if (schema != null) {
+            p.schema = SchemaReader.read(schema, "#/parameters/" + name, null);
+        }
+        return p;
+    }
+
     private static boolean isHttpMethod(String method) {
         return switch (method) {
             case "GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "TRACE" -> true;
@@ -182,6 +223,13 @@ public final class SpecDocument {
         public boolean binaryResponse;
         public final List<String> tags = new ArrayList<>();
         public final List<String> headerParameters = new ArrayList<>();
+        /**
+         * 非 header 的参数（query / path / cookie）。
+         *
+         * <p>Ozon Seller API 的请求参数都在 JSON body 里，这个列表通常为空；
+         * Performance API 用它传递查询条件与路径变量。</p>
+         */
+        public final List<ApiParameter> parameters = new ArrayList<>();
         /** 状态码 -> 响应 schema（含 $ref）。 */
         public final Map<String, RawSchema> responses = new LinkedHashMap<>();
 
@@ -189,5 +237,17 @@ public final class SpecDocument {
         public boolean isSuccess(String code) {
             return code.startsWith("2");
         }
+    }
+
+    /** 一个非 header 参数（query / path / cookie）。 */
+    public static final class ApiParameter {
+        /** 参数名（query 参数用原名，path 参数与 URL 中的占位符同名）。 */
+        public String name;
+        /** 位置：query / path / cookie。 */
+        public String in;
+        /** 是否必填。 */
+        public boolean required;
+        /** 参数的类型 schema（用于生成查询参数的类型）。 */
+        public RawSchema schema;
     }
 }

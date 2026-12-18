@@ -2,10 +2,13 @@
 # 重新生成 ozon4j-model（POJO/Enum）与 ozon4j-core（client 子 Service + 门面）。
 #
 # 用法（任意目录）：
-#   ./ozon4j-generator/generate.sh               # 模型 + client
-#   ./ozon4j-generator/generate.sh --models-only # 只生成模型
-#   ./ozon4j-generator/generate.sh --dry-run     # 只看统计，不写文件
+#   ./ozon4j-generator/generate.sh                 # 生成 Seller API（默认，中文版）
+#   ./ozon4j-generator/generate.sh --performance   # 生成 Performance 营销 API
+#   ./ozon4j-generator/generate.sh --lotmi         # 生成 LOTMI 卖家 API
+#   ./ozon4j-generator/generate.sh --models-only   # 只生成模型
+#   ./ozon4j-generator/generate.sh --dry-run       # 只看统计，不写文件
 # 其它参数原样传给 GeneratorMain。
+# 环境变量：OZON_SPEC=ozon|lotmi 选择文档来源（默认 ozon）。
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -45,11 +48,37 @@ for a in jackson-databind jackson-core jackson-annotations; do
   printf '%s:' "$j" >> "$cp_file"
 done
 
-java -cp "$here/target/classes:$(cat "$cp_file")" \
-     io.github.syttz.ozon4j.generator.GeneratorMain \
-     --input  ozon4j-generator/src/main/resources/swagger.json \
-     --output ozon4j-model/src/main/java \
-     --package io.github.syttz.ozon4j.model \
-     --client-output  ozon4j-core/src/main/java \
-     --client-package io.github.syttz.ozon4j.core \
-     "$@"
+# 解析 --performance / --lotmi 开关（消费掉，不传给 GeneratorMain）
+spec="${OZON_SPEC:-ozon}"
+mode="seller"
+args=()
+for a in "$@"; do
+  case "$a" in
+    --performance) mode="performance" ;;
+    --lotmi) spec="lotmi" ;;
+    *) args+=("$a") ;;
+  esac
+done
+
+res="$here/src/main/resources"
+if [ "$mode" = "performance" ]; then
+  # Performance API：独立包前缀，避免与 Seller 的 model 包冲突
+  java -cp "$here/target/classes:$(cat "$cp_file")" \
+       io.github.syttz.ozon4j.generator.GeneratorMain \
+       --input  "$res/$spec/performance.json" \
+       --output ozon4j-model/src/main/java \
+       --package io.github.syttz.ozon4j.model.performance \
+       --client-output  ozon4j-core/src/main/java \
+       --client-package io.github.syttz.ozon4j.performance \
+       --support-package io.github.syttz.ozon4j.core.impl \
+       "${args[@]}"
+else
+  java -cp "$here/target/classes:$(cat "$cp_file")" \
+       io.github.syttz.ozon4j.generator.GeneratorMain \
+       --input  "$res/$spec/seller.zh-CN.json" \
+       --output ozon4j-model/src/main/java \
+       --package io.github.syttz.ozon4j.model \
+       --client-output  ozon4j-core/src/main/java \
+       --client-package io.github.syttz.ozon4j.core \
+       "${args[@]}"
+fi

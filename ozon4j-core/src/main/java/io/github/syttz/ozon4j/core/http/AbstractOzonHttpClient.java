@@ -237,8 +237,15 @@ public abstract class AbstractOzonHttpClient implements OzonHttpClient {
     private OzonHttpRequest buildRequest(String path, String method, Object body) throws IOException {
         String url = config.getBaseUrl() + (path.startsWith("/") ? path : "/" + path);
         Map<String, String> headers = new LinkedHashMap<>();
-        // OAuth 令牌优先（沙箱/私密应用）：用 Authorization: Bearer 替代 Client-Id + Api-Key
-        if (config.getAccessToken() != null && !config.getAccessToken().isBlank()) {
+        // 动态令牌供应者（Performance API 的 OAuth2）：每次请求取当前有效令牌
+        var supplier = config.getTokenSupplier();
+        if (supplier != null) {
+            String token = supplier.get();
+            if (token != null && !token.isBlank()) {
+                headers.put("Authorization", "Bearer " + token);
+            }
+        } else if (config.getAccessToken() != null && !config.getAccessToken().isBlank()) {
+            // 静态 OAuth 令牌（沙箱/私密应用）：用 Authorization: Bearer 替代 Client-Id + Api-Key
             headers.put("Authorization", "Bearer " + config.getAccessToken());
         } else {
             headers.put("Client-Id", config.getClientId());

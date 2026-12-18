@@ -28,6 +28,9 @@ public final class GeneratorOptions {
     public Path clientOutput;
     /** 生成 client 的基础包名，默认 io.github.syttz.ozon4j.core。 */
     public String clientPackage = "io.github.syttz.ozon4j.core";
+
+    /** 生成代码引用的支持类所在包；默认 {@code clientPackage + ".impl"}。 */
+    public String supportPackage;
     /** 配置了 --doc-output 时，额外生成 Markdown 接口文档到这个目录。 */
     public Path docOutput;
 
@@ -48,6 +51,7 @@ public final class GeneratorOptions {
                 case "--shared-package" -> options.sharedPackage = value(args, ++i, arg);
                 case "--client-output" -> options.clientOutput = Path.of(value(args, ++i, arg));
                 case "--client-package" -> options.clientPackage = requirePackage(value(args, ++i, arg));
+                case "--support-package" -> options.supportPackage = requirePackage(value(args, ++i, arg));
                 case "--doc-output" -> options.docOutput = Path.of(value(args, ++i, arg));
                 case "--models-only" -> options.modelsOnly = true;
                 default -> {
@@ -62,6 +66,7 @@ public final class GeneratorOptions {
                             case "--shared-package" -> options.sharedPackage = val;
                             case "--client-output" -> options.clientOutput = Path.of(val);
                             case "--client-package" -> options.clientPackage = requirePackage(val);
+                            case "--support-package" -> options.supportPackage = requirePackage(val);
                             case "--doc-output" -> options.docOutput = Path.of(val);
                             case "--models-only" -> options.modelsOnly = Boolean.parseBoolean(val);
                             default -> throw new IllegalArgumentException("未知参数：" + arg);

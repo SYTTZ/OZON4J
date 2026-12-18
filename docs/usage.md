@@ -148,3 +148,79 @@ Files.write(Path.of("label.pdf"), label);
 
 > 底层 `OzonHttpResponse.body` 是 `byte[]` 而非 `String`，
 > 避免非 UTF-8 字节和 NUL 在字符串转换时损坏。
+
+## Performance API（营销/广告）
+
+2026-12 起支持 Ozon Performance API（广告投放、统计报表）。
+它与 Seller API **是两套独立服务**：
+
+| | Seller API | Performance API |
+| --- | --- | --- |
+| 客户端 | `OzonClient` | `PerformanceClient` |
+| 地址 | `api-seller.ozon.ru` | `api-performance.ozon.ru` |
+| 认证 | `Client-Id` + `Api-Key` | `client_id` + `client_secret` 换 **Bearer token** |
+| 参数 | 大多在 JSON body | 大多在 URL **query** |
+
+### 快速开始
+
+凭据在 Ozon 卖家后台 → 设置 → API 密钥 → **Performance** 页签创建。
+
+```java
+PerformanceClient client = PerformanceClient.builder()
+        .clientId("XYZ@advertising.performance.ozon.ru")
+        .clientSecret("b1u5XXDQW3wEqQ7dG...")
+        .build();
+
+// 广告活动列表（参数全可选，传 null 表示不过滤）
+var campaigns = client.campaignApi().listCampaigns(null, null, null, 1L, 20L);
+
+// 某个活动的推广对象
+var objects = client.campaignApi().listCampaignObjects("123456");
+
+// 推广工具限额
+var limits = client.campaignApi().getLimitsList();
+```
+
+### 令牌自动管理
+
+`PerformanceClient` 会自动调用 `POST /api/client/token` 换取令牌（约 30 分钟有效），
+并在**快过期前自动刷新**（默认提前 60 秒），无需手动处理。
+
+```java
+// 内部：每次请求取当前有效令牌，过期自动重新申请
+String token = client.token();
+```
+
+### LOTMI 中国跨境
+
+```java
+PerformanceClient client = PerformanceClient.builder()
+        .lotmi()                          // https://api-performance.lotmi.cn
+        .clientId("...").clientSecret("...")
+        .build();
+```
+
+### 可用的 Service
+
+| 访问器 | 内容 |
+| --- | --- |
+| `campaignApi()` | 广告活动列表、启停、对象查询（5 个接口） |
+| `statisticsApi()` | 统计报表、按日/按商品/按活动（17 个接口） |
+| `adApi()` | 广告位与创意（5 个接口） |
+| `productApi()` | 推广商品、竞价（5 个接口） |
+| `searchPromoApi()` | 搜索推广（按订单付费）（12 个接口） |
+| `vendorApi()` | 供应商统计（4 个接口） |
+
+共 48 个方法，覆盖 `docs.ozon.ru/api/performance/` 的全部端点。
+
+### 限流
+
+Performance API 有每日 100,000 次限额与活动级配额（见文档中的 Limits 标签）。
+可以用 `rateLimit` 配置客户端限流：
+
+```java
+PerformanceClient.builder()
+        .clientId("...").clientSecret("...")
+        .rateLimit(RateLimit.tokens(10))     // 10 req/s
+        .build();
+```

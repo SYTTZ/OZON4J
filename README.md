@@ -11,6 +11,9 @@
 同步调用、受检异常、门面 + 子 Service 分层；内置 5 种限流算法、4 种 HTTP 实现；
 已在真实 LOTMI 生产环境验证。
 
+另带 **Performance API（营销/广告）** 支持：`PerformanceClient`，OAuth2 令牌自动刷新，
+48 个广告接口（见 [常见用法](docs/usage.md#performance-api营销广告)）。
+
 ## 快速开始
 
 **1. 加依赖**
