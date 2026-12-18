@@ -60,6 +60,27 @@ mvn test -Dtest='CategoryRealTest'
 mvn test -Dtest='*RealTest'
 ```
 
+## 连真实 Performance API
+
+`PerformanceRealTest` 用真实凭据验证 Performance API（营销/广告）的只读接口：
+令牌获取与缓存复用、限额接口、活动列表。
+
+在**本模块目录**创建 `performance.properties`（已 gitignore）：
+
+```properties
+client.id=你的 performance client_id
+client.secret=你的 performance client_secret
+```
+
+凭据在 Ozon 卖家后台 → 设置 → API 密钥 → **Performance** 页签创建，
+与 Seller 的 `Client-Id` / `Api-Key` 不是同一套。
+
+```bash
+mvn test -Dtest='PerformanceRealTest'
+```
+
+未配置凭据时该测试类自动跳过。
+
 ## 连真实 Ozon 沙箱
 
 `OzonSandbox` 也可以连官方沙箱做实验，但**沙箱前置了 `__rr` 人机校验**，普通 HTTP 客户端常被 307 拦截，因此在可用性上不如直接连 LOTMI 生产环境。
