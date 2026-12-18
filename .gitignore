@@ -48,6 +48,8 @@ build/
 # 沙箱/测试凭据
 sandbox.properties
 **/sandbox.properties
+**/performance.properties
+performance.properties
 *.properties.local
 .env
 .env.*
