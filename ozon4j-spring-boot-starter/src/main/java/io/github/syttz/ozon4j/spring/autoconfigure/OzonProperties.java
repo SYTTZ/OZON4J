@@ -166,7 +166,7 @@ public class OzonProperties {
             b.performanceClientId(performance.getClientId())
                     .performanceClientSecret(performance.getClientSecret())
                     .performanceBaseUrl(performance.resolveBaseUrl())
-                    .performanceHttpTimeout(performance.getHttpTimeout())
+                    .performanceTokenCallTimeout(performance.getTokenCallTimeout())
                     .performanceTokenRefreshMargin(performance.getTokenRefreshMargin());
         }
         return b.build();

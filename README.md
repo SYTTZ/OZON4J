@@ -101,7 +101,7 @@ try {
 | `ozon.performance.client-id` | — | Performance client_id |
 | `ozon.performance.client-secret` | — | Performance client_secret |
 | `ozon.performance.environment` | `OZON` | `OZON` / `LOTMI` |
-| `ozon.performance.http-timeout` | `30s` | 申请令牌请求的超时 |
+| `ozon.performance.token-call-timeout` | `30s` | 申请令牌请求的超时 |
 | `ozon.performance.token-refresh-margin` | `60s` | 令牌过期前提前刷新 |
 
 ### LOTMI 中国跨境

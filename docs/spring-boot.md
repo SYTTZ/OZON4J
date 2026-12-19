@@ -43,7 +43,7 @@
 | `ozon.performance.client-secret` | — | Performance 的 client_secret |
 | `ozon.performance.environment` | `OZON` | `OZON`（默认）/ `LOTMI` |
 | `ozon.performance.base-url` | 按 environment | 服务地址 |
-| `ozon.performance.http-timeout` | `30s` | 单请求超时 |
+| `ozon.performance.token-call-timeout` | `30s` | 申请令牌请求的超时 |
 | `ozon.performance.token-refresh-margin` | `60s` | 令牌过期前提前刷新 |
 
 ```yaml

@@ -52,8 +52,8 @@ public final class OzonClientConfig {
     final String performanceBaseUrl;
     /** Performance 环境（OZON / LOTMI），默认 OZON。 */
     final OzonEnvironment performanceEnvironment;
-    /** Performance 单个 HTTP 请求超时，默认 30 秒。 */
-    final Duration performanceHttpTimeout;
+    /** Performance 申请令牌请求的超时，默认 30 秒。 */
+    final Duration performanceTokenCallTimeout;
     /** Performance 令牌过期前提前刷新的时间，默认 60 秒。 */
     final Duration performanceTokenRefreshMargin;
 
@@ -73,7 +73,7 @@ public final class OzonClientConfig {
         this.performanceClientSecret = b.performanceClientSecret;
         this.performanceBaseUrl = b.performanceBaseUrl;
         this.performanceEnvironment = b.performanceEnvironment;
-        this.performanceHttpTimeout = b.performanceHttpTimeout;
+        this.performanceTokenCallTimeout = b.performanceTokenCallTimeout;
         this.performanceTokenRefreshMargin = b.performanceTokenRefreshMargin;
     }
 
@@ -184,9 +184,9 @@ public final class OzonClientConfig {
         return io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.OZON_BASE_URL;
     }
 
-    /** Performance 单个 HTTP 请求超时（默认 30 秒）。 */
+    /** Performance 申请令牌请求的超时（默认 30 秒）。 */
     public Duration getPerformanceHttpTimeout() {
-        return performanceHttpTimeout;
+        return performanceTokenCallTimeout;
     }
 
     /** Performance 令牌过期前提前刷新的时间（默认 60 秒）。 */
@@ -221,7 +221,7 @@ public final class OzonClientConfig {
         private String performanceClientSecret;
         private String performanceBaseUrl;
         private OzonEnvironment performanceEnvironment;
-        private Duration performanceHttpTimeout = Duration.ofSeconds(30);
+        private Duration performanceTokenCallTimeout = Duration.ofSeconds(30);
         private Duration performanceTokenRefreshMargin = Duration.ofSeconds(60);
 
         public Builder baseUrl(String baseUrl) {
@@ -345,9 +345,9 @@ public final class OzonClientConfig {
             return this;
         }
 
-        /** Performance 单个 HTTP 请求超时（默认 30 秒）。 */
-        public Builder performanceHttpTimeout(Duration timeout) {
-            this.performanceHttpTimeout = timeout;
+        /** Performance 申请令牌请求的超时（默认 30 秒）。 */
+        public Builder performanceTokenCallTimeout(Duration timeout) {
+            this.performanceTokenCallTimeout = timeout;
             return this;
         }
 

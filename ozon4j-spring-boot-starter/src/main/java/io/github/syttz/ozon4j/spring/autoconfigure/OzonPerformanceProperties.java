@@ -44,8 +44,8 @@ public class OzonPerformanceProperties {
     /** 直接指定地址；设置后优先于 environment。 */
     private String baseUrl;
 
-    /** 单个请求超时，默认 30 秒。 */
-    private Duration httpTimeout = Duration.ofSeconds(30);
+    /** 申请令牌请求（{@code POST /api/client/token}）的超时，默认 30 秒。 */
+    private Duration tokenCallTimeout = Duration.ofSeconds(30);
 
     /** 令牌过期前提前刷新的时间，默认 60 秒。 */
     private Duration tokenRefreshMargin = Duration.ofSeconds(60);
@@ -104,12 +104,12 @@ public class OzonPerformanceProperties {
         this.baseUrl = baseUrl;
     }
 
-    public Duration getHttpTimeout() {
-        return httpTimeout;
+    public Duration getTokenCallTimeout() {
+        return tokenCallTimeout;
     }
 
-    public void setHttpTimeout(Duration httpTimeout) {
-        this.httpTimeout = httpTimeout;
+    public void setTokenCallTimeout(Duration tokenCallTimeout) {
+        this.tokenCallTimeout = tokenCallTimeout;
     }
 
     public Duration getTokenRefreshMargin() {

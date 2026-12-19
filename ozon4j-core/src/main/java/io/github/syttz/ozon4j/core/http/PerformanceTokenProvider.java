@@ -30,7 +30,7 @@ public final class PerformanceTokenProvider {
     private final String baseUrl;
     private final String clientId;
     private final String clientSecret;
-    private final Duration httpTimeout;
+    private final Duration tokenCallTimeout;
     private final Duration tokenRefreshMargin;
 
     private volatile String cachedToken;
@@ -44,11 +44,11 @@ public final class PerformanceTokenProvider {
     private final Object tokenLock = new Object();
 
     public PerformanceTokenProvider(String baseUrl, String clientId, String clientSecret,
-                                    Duration httpTimeout, Duration tokenRefreshMargin) {
+                                    Duration tokenCallTimeout, Duration tokenRefreshMargin) {
         this.baseUrl = trimSlash(baseUrl);
         this.clientId = clientId;
         this.clientSecret = clientSecret;
-        this.httpTimeout = httpTimeout == null ? Duration.ofSeconds(30) : httpTimeout;
+        this.tokenCallTimeout = tokenCallTimeout == null ? Duration.ofSeconds(30) : tokenCallTimeout;
         this.tokenRefreshMargin = tokenRefreshMargin == null ? Duration.ofSeconds(60) : tokenRefreshMargin;
     }
 
@@ -79,7 +79,7 @@ public final class PerformanceTokenProvider {
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(baseUrl + "/api/client/token"))
-                .timeout(httpTimeout)
+                .timeout(tokenCallTimeout)
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(requestBody, StandardCharsets.UTF_8))

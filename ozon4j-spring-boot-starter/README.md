@@ -35,7 +35,7 @@ ozon:
     client-id: "XYZ@advertising.performance.ozon.ru"   # 必填
     client-secret: "..."                               # 必填
     environment: OZON              # OZON | LOTMI
-    http-timeout: 30s
+    token-call-timeout: 30s
     token-refresh-margin: 60s
 ```
 
@@ -65,7 +65,7 @@ ozon:
     client-id: "XYZ@advertising.performance.ozon.ru"   # 必填
     client-secret: "..."                               # 必填
     environment: OZON        # OZON（默认）| LOTMI
-    http-timeout: 30s
+    token-call-timeout: 30s
     token-refresh-margin: 60s
 ```
 

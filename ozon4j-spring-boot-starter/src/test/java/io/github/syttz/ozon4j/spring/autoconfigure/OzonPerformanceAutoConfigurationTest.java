@@ -69,14 +69,14 @@ class OzonPerformanceAutoConfigurationTest {
                         "ozon.performance.client-id=abc",
                         "ozon.performance.client-secret=def",
                         "ozon.performance.environment=LOTMI",
-                        "ozon.performance.http-timeout=15s",
+                        "ozon.performance.token-call-timeout=15s",
                         "ozon.performance.token-refresh-margin=30s")
                 .run(context -> {
                     OzonPerformanceProperties p = context.getBean(OzonProperties.class).getPerformance();
                     assertThat(p.getClientId()).isEqualTo("abc");
                     assertThat(p.getClientSecret()).isEqualTo("def");
                     assertThat(p.getEnvironment()).isEqualTo(OzonEnvironment.LOTMI);
-                    assertThat(p.getHttpTimeout()).isEqualTo(Duration.ofSeconds(15));
+                    assertThat(p.getTokenCallTimeout()).isEqualTo(Duration.ofSeconds(15));
                     assertThat(p.getTokenRefreshMargin()).isEqualTo(Duration.ofSeconds(30));
                     assertThat(p.resolveBaseUrl()).isEqualTo(
                             io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.LOTMI_BASE_URL);

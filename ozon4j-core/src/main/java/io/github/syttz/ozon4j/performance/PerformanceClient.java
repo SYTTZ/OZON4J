@@ -46,7 +46,7 @@ public final class PerformanceClient implements AutoCloseable {
                 .performanceClientId(b.clientId)
                 .performanceClientSecret(b.clientSecret)
                 .performanceBaseUrl(b.baseUrl)
-                .performanceHttpTimeout(b.httpTimeout)
+                .performanceTokenCallTimeout(b.httpTimeout)
                 .performanceTokenRefreshMargin(b.tokenRefreshMargin)
                 // Seller 凭据占位：只使用 Performance 子客户端，Seller 侧不会被调用
                 .accessToken("__performance_only__");
