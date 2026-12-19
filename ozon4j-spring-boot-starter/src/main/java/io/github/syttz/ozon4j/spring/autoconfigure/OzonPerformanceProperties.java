@@ -50,9 +50,6 @@ public class OzonPerformanceProperties {
     /** 令牌过期前提前刷新的时间，默认 60 秒。 */
     private Duration tokenRefreshMargin = Duration.ofSeconds(60);
 
-    /** 是否启用自动配置，默认 true。 */
-    private boolean enabled = true;
-
     /** 生效的 API 地址；未显式配置时为 null，由 environment 决定。 */
     public String resolveBaseUrl() {
         if (baseUrl != null && !baseUrl.isBlank()) {
@@ -123,11 +120,4 @@ public class OzonPerformanceProperties {
         this.tokenRefreshMargin = tokenRefreshMargin;
     }
 
-    public boolean isEnabled() {
-        return enabled;
-    }
-
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-    }
 }

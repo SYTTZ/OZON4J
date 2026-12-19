@@ -43,15 +43,6 @@ class OzonAutoConfigurationTest {
     }
 
     @Test
-    void disabledByProperty() {
-        runner.withPropertyValues("ozon.enabled=false")
-                .run(context -> {
-                    assertThat(context).hasNotFailed();
-                    assertThat(context).doesNotHaveBean(OzonClient.class);
-                });
-    }
-
-    @Test
     void customClientBeanWins() {
         // 用户自己声明 OzonClient 时，自动配置应退让（@ConditionalOnMissingBean）
         OzonClient custom = proxyOf(OzonClient.class);

@@ -31,9 +31,15 @@
 
 ```yaml
 ozon:
-  client-id: "你的 Client-Id"
-  api-key: "你的 Api-Key"
+  seller:                          # Seller API
+    client-id: "你的 Client-Id"
+    api-key: "你的 Api-Key"
+  # performance:                   # Performance API（可选）
+  #   client-id: "你的 performance client_id"
+  #   client-secret: "你的 performance client_secret"
 ```
+
+配置分为两个平级子部分：`ozon.seller.*` 与 `ozon.performance.*`。
 
 **3. 注入使用**
 
@@ -78,11 +84,7 @@ try {
 
 | 配置 | 默认值 | 说明 |
 | --- | --- | --- |
-| `ozon.client-id` | — | **必填** |
-| `ozon.api-key` | — | **必填** |
-| `ozon.environment` | `OZON` | `OZON` / **`LOTMI`**（中国跨境）/ `SANDBOX` |
-| `ozon.base-url` | `https://api-seller.ozon.ru` | 服务地址 |
-| `ozon.enabled` | `true` | 关闭自动配置 |
+| **公共设置** | | |
 | `ozon.http-client` | `JDK_HTTP` | 见下方 HTTP 实现 |
 | `ozon.call-timeout` | `60s` | 单次请求超时 |
 | `ozon.rate-limit-per-second` | `0` | 每秒请求上限，0 = 不限；实测 LOTMI 安全值 **20** |
@@ -90,6 +92,17 @@ try {
 | `ozon.rate-limit-burst` | `1` | 令牌桶可突发放行数量 |
 | `ozon.max-retries` | `0` | 429/5xx 自动重试次数 |
 | `ozon.retry-base-millis` | `500` | 重试退避基数 |
+| **`ozon.seller.*`（Seller API）** | | |
+| `ozon.seller.client-id` | — | Client-Id |
+| `ozon.seller.api-key` | — | Api-Key |
+| `ozon.seller.environment` | `OZON` | `OZON` / **`LOTMI`**（中国跨境）/ `SANDBOX` |
+| `ozon.seller.base-url` | `https://api-seller.ozon.ru` | 服务地址 |
+| **`ozon.performance.*`（Performance API）** | | |
+| `ozon.performance.client-id` | — | Performance client_id |
+| `ozon.performance.client-secret` | — | Performance client_secret |
+| `ozon.performance.environment` | `OZON` | `OZON` / `LOTMI` |
+| `ozon.performance.http-timeout` | `30s` | 申请令牌请求的超时 |
+| `ozon.performance.token-refresh-margin` | `60s` | 令牌过期前提前刷新 |
 
 ### LOTMI 中国跨境
 
@@ -98,7 +111,8 @@ try {
 
 ```yaml
 ozon:
-  environment: LOTMI
+  seller:
+    environment: LOTMI
 ```
 
 ## HTTP 实现

@@ -61,9 +61,6 @@ public class OzonProperties {
      */
     private HttpClientKind httpClientKind = HttpClientKind.JDK_HTTP;
 
-    /** 是否启用 OzonClient 自动配置（默认 true）。 */
-    private boolean enabled = true;
-
     /** Seller API 子部分配置。 */
     private OzonSellerProperties seller = new OzonSellerProperties();
 
@@ -107,14 +104,6 @@ public class OzonProperties {
     /** 别名 setter：让 {@code ozon.http-client} 与 {@code ozon.http-client-kind} 都能绑定。 */
     public void setHttpClient(HttpClientKind httpClientKind) {
         this.httpClientKind = httpClientKind;
-    }
-
-    public boolean isEnabled() {
-        return enabled;
-    }
-
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
     }
 
     public OzonSellerProperties getSeller() {
@@ -171,7 +160,7 @@ public class OzonProperties {
             }
         }
         // Performance 子部分
-        if (performance != null && performance.isEnabled()
+        if (performance != null
                 && performance.getClientId() != null && !performance.getClientId().isBlank()
                 && performance.getClientSecret() != null && !performance.getClientSecret().isBlank()) {
             b.performanceClientId(performance.getClientId())

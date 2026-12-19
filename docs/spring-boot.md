@@ -18,7 +18,6 @@
 
 | 配置 | 默认值 | 说明 |
 | --- | --- | --- |
-| `ozon.enabled` | `true` | 设为 `false` 关闭自动配置 |
 | `ozon.http-client` | `JDK_HTTP` | `JDK_HTTP` / `JODD_HTTP` / `OK_HTTP` / `APACHE_HTTP` |
 | `ozon.call-timeout` | `60s` | 单次请求超时 |
 | `ozon.rate-limit-per-second` | `0`（不限） | 每秒请求上限；实测 LOTMI 安全值约 20 |
@@ -46,7 +45,6 @@
 | `ozon.performance.base-url` | 按 environment | 服务地址 |
 | `ozon.performance.http-timeout` | `30s` | 单请求超时 |
 | `ozon.performance.token-refresh-margin` | `60s` | 令牌过期前提前刷新 |
-| `ozon.performance.enabled` | `true` | 设为 `false` 不合并 Performance 凭据 |
 
 ```yaml
 ozon:
@@ -183,4 +181,4 @@ class SellerServiceTest {
 }
 ```
 
-更简单的做法是 `ozon.enabled=false` 后用 `@MockBean`，见 [HTTP 实现与测试](http-and-testing.md)。
+更简单的做法是用 `@MockBean` 替换客户端，见 [HTTP 实现与测试](http-and-testing.md)。

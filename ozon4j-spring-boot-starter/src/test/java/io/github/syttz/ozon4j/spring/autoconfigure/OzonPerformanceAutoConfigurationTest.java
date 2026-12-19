@@ -51,23 +51,6 @@ class OzonPerformanceAutoConfigurationTest {
     }
 
     @Test
-    void disabledByProperty() {
-        // enabled=false：不合并 Performance 凭据（OzonClient 的 performance() 仍不可用）
-        runner.withPropertyValues(
-                        "ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
-                        "ozon.performance.enabled=false",
-                        "ozon.performance.client-id=perf-id",
-                        "ozon.performance.client-secret=perf-secret")
-                .run(context -> {
-                    assertThat(context).hasNotFailed();
-                    assertThat(context).hasSingleBean(OzonClient.class);
-                    org.assertj.core.api.Assertions.assertThatThrownBy(
-                                    () -> context.getBean(OzonClient.class).performance())
-                            .isInstanceOf(IllegalStateException.class);
-                });
-    }
-
-    @Test
     void customOzonClientBeanWins() {
         OzonClient custom = (OzonClient) java.lang.reflect.Proxy.newProxyInstance(
                 OzonClient.class.getClassLoader(), new Class<?>[]{OzonClient.class}, (proxy, m, args) -> null);
@@ -83,7 +66,6 @@ class OzonPerformanceAutoConfigurationTest {
     void propertiesBindPerformanceSection() {
         runner.withPropertyValues(
                         "ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
-                        "ozon.performance.enabled=false",
                         "ozon.performance.client-id=abc",
                         "ozon.performance.client-secret=def",
                         "ozon.performance.environment=LOTMI",
@@ -104,7 +86,7 @@ class OzonPerformanceAutoConfigurationTest {
     @Test
     void defaultBaseUrlIsOzonPerformance() {
         runner.withPropertyValues("ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
-                        "ozon.performance.enabled=false")
+                        "ozon.performance.client-id=perf-id")
                 .run(context -> assertThat(context.getBean(OzonProperties.class)
                         .getPerformance().resolveBaseUrl())
                         .isEqualTo(io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.OZON_BASE_URL));
@@ -114,7 +96,6 @@ class OzonPerformanceAutoConfigurationTest {
     void baseUrlOverridesEnvironment() {
         runner.withPropertyValues(
                         "ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
-                        "ozon.performance.enabled=false",
                         "ozon.performance.environment=LOTMI",
                         "ozon.performance.base-url=https://custom.example")
                 .run(context -> assertThat(context.getBean(OzonProperties.class)
@@ -126,7 +107,6 @@ class OzonPerformanceAutoConfigurationTest {
     void sandboxIsRejectedForPerformance() {
         runner.withPropertyValues(
                         "ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
-                        "ozon.performance.enabled=false",
                         "ozon.performance.environment=SANDBOX")
                 .run(context -> {
                     assertThat(context).hasNotFailed();

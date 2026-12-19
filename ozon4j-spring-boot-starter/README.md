@@ -43,7 +43,7 @@ ozon:
 
 ### 环境切换
 
-| `ozon.environment` | 地址 | 用途 |
+| `ozon.seller.environment` | 地址 | 用途 |
 | --- | --- | --- |
 | `OZON`（默认） | `https://api-seller.ozon.ru` | Ozon 全球站 |
 | `LOTMI` | `https://api-seller.lotmi.cn` | **Ozon 面向中国的跨境平台** |
@@ -67,7 +67,6 @@ ozon:
     environment: OZON        # OZON（默认）| LOTMI
     http-timeout: 30s
     token-refresh-margin: 60s
-    enabled: true             # false = 不合并 Performance 凭据
 ```
 
 > **凭据与 Seller 不是同一套**：Performance 用 `client_id` / `client_secret`

@@ -5,7 +5,6 @@ import io.github.syttz.ozon4j.core.api.impl.OzonClientImpl;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
@@ -35,12 +34,10 @@ import org.springframework.context.annotation.Bean;
  * 说明性错误；只配 Performance 时，{@code client.seller()} 也能访问但不保证 Provider
  * 凭据正确。</p>
  *
- * <p>可用 {@code ozon.enabled=false} 关闭自动配置；也可以自己声明一个
- * {@link OzonClient} bean 覆盖。</p>
+ * <p>自己声明一个 {@link OzonClient} bean 可覆盖自动配置。</p>
  */
 @AutoConfiguration
 @ConditionalOnClass(OzonClient.class)
-@ConditionalOnProperty(prefix = "ozon", name = "enabled", havingValue = "true", matchIfMissing = true)
 @EnableConfigurationProperties(OzonProperties.class)
 public class OzonAutoConfiguration {
 
@@ -57,8 +54,7 @@ public class OzonAutoConfiguration {
             throw new IllegalStateException(
                     "缺少 Ozon 凭据：请在配置中设置 ozon.seller.client-id 与 ozon.seller.api-key"
                             + "（Seller API），或设置 ozon.performance.client-id 与 "
-                            + "ozon.performance.client-secret（Performance API），"
-                            + "或设置 ozon.enabled=false 关闭 OzonClient 自动装配");
+                            + "ozon.performance.client-secret（Performance API）");
         }
         return new OzonClientImpl(properties.toClientConfig());
     }
