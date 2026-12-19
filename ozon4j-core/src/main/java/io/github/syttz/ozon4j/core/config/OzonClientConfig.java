@@ -359,7 +359,11 @@ public final class OzonClientConfig {
 
         public OzonClientConfig build() {
             boolean oauth = tokenSupplier != null || (accessToken != null && !accessToken.isBlank());
-            if (!oauth) {
+            boolean hasPerf = performanceClientId != null && !performanceClientId.isBlank()
+                    && performanceClientSecret != null && !performanceClientSecret.isBlank();
+            // 允许只配置 Performance 凭据（只用 Performance 子客户端）；
+            // 但若 Seller 与 Performance 都没凭据，仍报缺少 Seller 凭据的错误。
+            if (!oauth && !hasPerf) {
                 if (clientId == null || clientId.isBlank()) {
                     throw new IllegalStateException("clientId 不能为空（或改用 accessToken 走 OAuth）");
                 }

@@ -14,22 +14,32 @@ Ozon Seller API 的 Spring Boot 自动配置，基于 `ozon4j-core`。
 
 ## 配置
 
+配置统一分为两个平级子部分：`ozon.seller.*` 与 `ozon.performance.*`。
+
 ```yaml
 ozon:
-  client-id: "123456"          # 必填，请求头 Client-Id
-  api-key: "xxxxxxxx-xxxx"     # 必填，请求头 Api-Key
+  # 公共设置（可选）
+  call-timeout: 60s
+  max-retries: 0
+  retry-base-millis: 500
+  http-client: JDK_HTTP
+  rate-limit-per-second: 0        # 0 = 不限流
 
-  # 环境二选一：environment 更直观，base-url 更灵活
-  environment: LOTMI                     # OZON | LOTMI | SANDBOX
-  base-url: https://api-seller.ozon.ru   # 默认值；设置 environment 时以它为准
+  seller:                          # Seller API 子部分
+    client-id: "123456"            # 必填，请求头 Client-Id
+    api-key: "xxxxxxxx-xxxx"       # 必填，请求头 Api-Key
+    environment: LOTMI             # OZON | LOTMI | SANDBOX
+    base-url: https://api-seller.ozon.ru
 
-  # 以下均可选
-  call-timeout: 60s                      # 单次调用超时
-  max-retries: 0                         # 429/5xx/网络错误重试次数，0 = 不重试
-  retry-base-millis: 500                 # 指数退避基数
-  http-client: JDK_HTTP                  # 见下方「HTTP 实现切换」
-  enabled: true                          # false = 不自动装配 OzonClient
+  performance:                     # Performance API 子部分
+    client-id: "XYZ@advertising.performance.ozon.ru"   # 必填
+    client-secret: "..."                               # 必填
+    environment: OZON              # OZON | LOTMI
+    http-timeout: 30s
+    token-refresh-margin: 60s
 ```
+
+两个子部分可以只配一个，也可以同时配（同一个 `OzonClient` 上通过 `client.seller()` / `client.performance()` 访问）。
 
 ### 环境切换
 

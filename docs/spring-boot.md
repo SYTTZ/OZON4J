@@ -12,12 +12,12 @@
 
 ## 配置项
 
+配置分为两个平级子部分：`ozon.seller.*`（Seller API）与 `ozon.performance.*`（Performance API）。
+
+### 公共设置
+
 | 配置 | 默认值 | 说明 |
 | --- | --- | --- |
-| `ozon.client-id` | — | **必填**，Client-Id |
-| `ozon.api-key` | — | **必填**，Api-Key |
-| `ozon.environment` | — | 预置环境：`OZON`（默认）/ **`LOTMI`**（中国跨境）/ `SANDBOX` |
-| `ozon.base-url` | `https://api-seller.ozon.ru` | 服务地址（`environment` 优先） |
 | `ozon.enabled` | `true` | 设为 `false` 关闭自动配置 |
 | `ozon.http-client` | `JDK_HTTP` | `JDK_HTTP` / `JODD_HTTP` / `OK_HTTP` / `APACHE_HTTP` |
 | `ozon.call-timeout` | `60s` | 单次请求超时 |
@@ -27,17 +27,47 @@
 | `ozon.max-retries` | `0` | 429/5xx 自动重试次数 |
 | `ozon.retry-base-millis` | `500` | 重试退避基数（毫秒） |
 
+### `ozon.seller.*`（Seller API）
+
+| 配置 | 默认值 | 说明 |
+| --- | --- | --- |
+| `ozon.seller.client-id` | — | Client-Id（Seller） |
+| `ozon.seller.api-key` | — | Api-Key（Seller） |
+| `ozon.seller.environment` | — | `OZON`（默认）/ `LOTMI` / `SANDBOX` |
+| `ozon.seller.base-url` | `https://api-seller.ozon.ru` | 服务地址（`environment` 优先） |
+
+### `ozon.performance.*`（Performance API）
+
+| 配置 | 默认值 | 说明 |
+| --- | --- | --- |
+| `ozon.performance.client-id` | — | Performance 的 client_id |
+| `ozon.performance.client-secret` | — | Performance 的 client_secret |
+| `ozon.performance.environment` | `OZON` | `OZON`（默认）/ `LOTMI` |
+| `ozon.performance.base-url` | 按 environment | 服务地址 |
+| `ozon.performance.http-timeout` | `30s` | 单请求超时 |
+| `ozon.performance.token-refresh-margin` | `60s` | 令牌过期前提前刷新 |
+| `ozon.performance.enabled` | `true` | 设为 `false` 不合并 Performance 凭据 |
+
 ```yaml
 ozon:
-  client-id: "123456"
-  api-key: "xxxx-xxxx-xxxx"
-  http-client: OK_HTTP
+  # 公共（可选）
+  http-client: JDK_HTTP
   call-timeout: 30s
   max-retries: 2
   retry-base-millis: 500
+
+  seller:                          # Seller API
+    client-id: "123456"
+    api-key: "xxxx-xxxx-xxxx"
+    environment: LOTMI
+
+  performance:                     # Performance API（营销/广告）
+    client-id: "XYZ@advertising.performance.ozon.ru"
+    client-secret: "..."
+    environment: LOTMI
 ```
 
-缺少 `client-id` 或 `api-key` 时启动会直接报错并提示，不会静默失败。
+两个子部分可以只配其中一个，也可以同时配。缺凭据时启动会直接报错并提示，不会静默失败。
 
 ## 环境切换（含 LOTMI 中国跨境）
 

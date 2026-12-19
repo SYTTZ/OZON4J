@@ -2,7 +2,6 @@ package io.github.syttz.ozon4j.spring.autoconfigure;
 
 import io.github.syttz.ozon4j.core.api.OzonClient;
 import io.github.syttz.ozon4j.core.api.impl.OzonClientImpl;
-import io.github.syttz.ozon4j.core.config.OzonClientConfig;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -11,17 +10,33 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 
 /**
- * Ozon Seller API 自动配置。
+ * Ozon 客户端自动配置。
  *
- * <p>引入 starter 后，只要在 {@code application.yml} 里配置 {@code ozon.client-id} 与
- * {@code ozon.api-key}，就能直接注入 {@link OzonClient}：</p>
+ * <p>配置统一分成两个<b>平级</b>的子部分：{@code ozon.seller.*} 与
+ * {@code ozon.performance.*}（见 {@link OzonProperties}）。</p>
  *
  * <pre>
- * &#64;Autowired OzonClient client;
- * client.fbsApi().postingFbsList(req).thenAccept(r -&gt; ...);
+ * ozon:
+ *   seller:
+ *     client-id: "123456"
+ *     api-key: "xxxxxxxx"
+ *   performance:
+ *     client-id: "XYZ@advertising.performance.ozon.ru"
+ *     client-secret: "..."
  * </pre>
  *
- * <p>可用 {@code ozon.enabled=false} 关闭自动配置；也可以自己声明一个 {@link OzonClient} bean 覆盖。</p>
+ * <p>创建单个 {@link OzonClient} bean：</p>
+ * <ul>
+ *   <li>{@code client.seller()} —— Seller 子类型（58 个领域 Service）</li>
+ *   <li>{@code client.performance()} —— Performance 子类型（6 个领域 Service）</li>
+ * </ul>
+ *
+ * <p>两个子部分可单独配置：只配 Seller 时，调用 {@code client.performance()} 会抛出
+ * 说明性错误；只配 Performance 时，{@code client.seller()} 也能访问但不保证 Provider
+ * 凭据正确。</p>
+ *
+ * <p>可用 {@code ozon.enabled=false} 关闭自动配置；也可以自己声明一个
+ * {@link OzonClient} bean 覆盖。</p>
  */
 @AutoConfiguration
 @ConditionalOnClass(OzonClient.class)
@@ -31,46 +46,20 @@ public class OzonAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-    public OzonClient ozonClient(OzonProperties properties,
-                                 org.springframework.beans.factory.ObjectProvider<OzonPerformanceProperties> perfProps) {
-        // 只在同时提供了 client-id 与 api-key 时创建；否则给出清晰错误，而不是让 OkHttp 空指针
-        if (isBlank(properties.getClientId()) || isBlank(properties.getApiKey())) {
+    public OzonClient ozonClient(OzonProperties properties) {
+        var seller = properties.getSeller();
+        var performance = properties.getPerformance();
+        boolean hasSeller = properties.hasSellerCredentials();
+        boolean hasPerformance = performance != null
+                && performance.getClientId() != null && !performance.getClientId().isBlank()
+                && performance.getClientSecret() != null && !performance.getClientSecret().isBlank();
+        if (!hasSeller && !hasPerformance) {
             throw new IllegalStateException(
-                    "缺少 Ozon 凭据：请在配置中设置 ozon.client-id 与 ozon.api-key，"
+                    "缺少 Ozon 凭据：请在配置中设置 ozon.seller.client-id 与 ozon.seller.api-key"
+                            + "（Seller API），或设置 ozon.performance.client-id 与 "
+                            + "ozon.performance.client-secret（Performance API），"
                             + "或设置 ozon.enabled=false 关闭 OzonClient 自动装配");
         }
-        var config = properties.toClientConfig();
-        // 若配置了 ozon.performance.*，把 Performance 凭据合并进同一个 OzonClient：
-        // 之后可用 client.performance() 调营销接口。
-        OzonPerformanceProperties perf = perfProps.getIfAvailable();
-        if (perf != null && perf.isEnabled()
-                && oh(perf.getClientId()) && oh(perf.getClientSecret())) {
-            config = OzonClientConfig.builder()
-                    .clientId(config.getClientId()).apiKey(config.getApiKey())
-                    .baseUrl(config.getBaseUrl())
-                    .callTimeout(config.getCallTimeout())
-                    .maxRetries(config.getMaxRetries())
-                    .retryBaseMillis(config.getRetryBaseMillis())
-                    .httpClientKind(config.getHttpClientKind())
-                    .accessToken(config.getAccessToken())
-                    .tokenSupplier(config.getTokenSupplier())
-                    .rateLimit(config.getRateLimiter())
-                    .performanceClientId(perf.getClientId())
-                    .performanceClientSecret(perf.getClientSecret())
-                    .performanceBaseUrl(perf.resolveBaseUrl())
-                    .performanceHttpTimeout(perf.getHttpTimeout())
-                    .performanceTokenRefreshMargin(perf.getTokenRefreshMargin())
-                    .build();
-        }
-        // 具体 HTTP 实现（JDK / OkHttp）由 ozon.http-client 决定
-        return new OzonClientImpl(config);
-    }
-
-    private static boolean oh(String s) {
-        return s != null && !s.isBlank();
-    }
-
-    private static boolean isBlank(String s) {
-        return s == null || s.isBlank();
+        return new OzonClientImpl(properties.toClientConfig());
     }
 }

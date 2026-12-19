@@ -2,102 +2,54 @@ package io.github.syttz.ozon4j.spring.autoconfigure;
 
 import io.github.syttz.ozon4j.core.config.OzonClientConfig;
 import io.github.syttz.ozon4j.core.config.OzonEnvironment;
+import io.github.syttz.ozon4j.core.http.HttpClientKind;
 import io.github.syttz.ozon4j.core.ratelimit.RateLimitAlgorithm;
 import io.github.syttz.ozon4j.core.ratelimit.RateLimitParams;
 import io.github.syttz.ozon4j.core.ratelimit.RateLimiter;
-import io.github.syttz.ozon4j.core.http.HttpClientKind;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;
 
 /**
- * Ozon Seller API 配置，前缀 {@code ozon}。
+ * Ozon 客户端配置，前缀 {@code ozon}。
+ *
+ * <p>配置统一分为两个<b>平级</b>的子部分，各自独立配置：</p>
+ * <ul>
+ *   <li>{@code ozon.seller.*} —— Seller API（{@code api-seller.*}）</li>
+ *   <li>{@code ozon.performance.*} —— Performance API（{@code api-performance.*}）</li>
+ * </ul>
  *
  * <pre>
  * ozon:
- *   client-id: "123456"
- *   api-key: "xxxxxxxx-xxxx-..."
- *   # 以下都是可选
- *   # 二选一：environment 或 base-url（environment 更直观）
- *   environment: LOTMI        # OZON / LOTMI / SANDBOX
- *   base-url: https://api-seller.ozon.ru
+ *   # 公共设置（可选）
  *   call-timeout: 60s
  *   max-retries: 3
  *   retry-base-millis: 500
+ *   http-client: JDK_HTTP
+ *
+ *   seller:
+ *     client-id: "123456"
+ *     api-key: "xxxxxxxx-xxxx"
+ *     environment: LOTMI
+ *
+ *   performance:
+ *     client-id: "XYZ@advertising.performance.ozon.ru"
+ *     client-secret: "..."
+ *     environment: LOTMI
  * </pre>
+ *
+ * <p>两个子部分都可以单独配置，也可以同时配置（同一个 {@code OzonClient} 上
+ * 通过 {@code client.seller()} / {@code client.performance()} 访问）。</p>
  */
 @ConfigurationProperties(prefix = "ozon")
 public class OzonProperties {
 
-    /** Ozon 卖家 ID（请求头 Client-Id），必填。 */
-    private String clientId;
+    // ------------------------------------------------------------ 公共设置（两个子部分共享）
 
-    /** Ozon API Key（请求头 Api-Key），必填。 */
-    private String apiKey;
-
-    /**
-     * 预置环境：{@code OZON} / {@code LOTMI}（中国跨境）/ {@code SANDBOX}。
-     * 设置后覆盖 {@link #baseUrl}。凭据在生产与 LOTMI 间通用。
-     */
-    private OzonEnvironment environment;
-
-    /** 网关地址，默认 https://api-seller.ozon.ru；设置了 environment 时以环境地址为准。 */
-    private String baseUrl = OzonClientConfig.DEFAULT_BASE_URL;
-
-    /** 实际生效的 baseUrl（environment 优先）。 */
-    public String resolveBaseUrl() {
-        return environment != null ? environment.url() : baseUrl;
-    }
-
-    public int getRateLimitPerSecond() {
-        return rateLimitPerSecond;
-    }
-
-    public void setRateLimitPerSecond(int rateLimitPerSecond) {
-        this.rateLimitPerSecond = rateLimitPerSecond;
-    }
-
-    public RateLimitAlgorithm getRateLimitAlgorithm() {
-        return rateLimitAlgorithm;
-    }
-
-    public void setRateLimitAlgorithm(RateLimitAlgorithm rateLimitAlgorithm) {
-        this.rateLimitAlgorithm = rateLimitAlgorithm;
-    }
-
-    public int getRateLimitBurst() {
-        return rateLimitBurst;
-    }
-
-    public void setRateLimitBurst(int rateLimitBurst) {
-        this.rateLimitBurst = rateLimitBurst;
-    }
-
-    public OzonEnvironment getEnvironment() {
-        return environment;
-    }
-
-    public void setEnvironment(OzonEnvironment environment) {
-        this.environment = environment;
-    }
-
-    /** 单次调用超时，默认 60 秒。 */
+    /** 单个调用超时，默认 60 秒。 */
     private Duration callTimeout = Duration.ofSeconds(60);
 
-    /**
-     * 限流速率（每秒请求数）。默认 0 = 不限流。
-     *
-     * <p>实测 LOTMI 安全速率约 20 req/s。设为 20 可避免触发 429。</p>
-     */
-    private int rateLimitPerSecond = 0;
-
-    /** 限流算法，默认 TOKEN_BUCKET（允许突发）；仅 {@code rateLimitPerSecond > 0} 时生效。 */
-    private RateLimitAlgorithm rateLimitAlgorithm = RateLimitAlgorithm.TOKEN_BUCKET;
-
-    /** 令牌桶容量（可突发数量），默认 1。 */
-    private int rateLimitBurst = 1;
-
-    /** 重试次数，只对 429/5xx/网络错误生效，默认 0（不重试）。 */
+    /** 失败重试次数，只对 429/5xx/网络错误生效，默认 0（不重试）。 */
     private int maxRetries = 0;
 
     /** 指数退避基准毫秒数，第 n 次重试等待 retryBaseMillis * 2^n。 */
@@ -109,54 +61,16 @@ public class OzonProperties {
      */
     private HttpClientKind httpClientKind = HttpClientKind.JDK_HTTP;
 
-    // ------------------------------------------------------------ Performance（营销/广告）
-    // 与 Seller 的 clientId/apiKey 是两套独立凭据；一起放进同一个 OzonClient。
+    /** 是否启用 OzonClient 自动配置（默认 true）。 */
+    private boolean enabled = true;
 
-    /** Performance API 的 client_id（卖家后台 → 设置 → API 密钥 → Performance）。 */
-    private String performanceClientId;
+    /** Seller API 子部分配置。 */
+    private OzonSellerProperties seller = new OzonSellerProperties();
 
-    /** Performance API 的 client_secret。 */
-    private String performanceClientSecret;
+    /** Performance API 子部分配置。 */
+    private OzonPerformanceProperties performance = new OzonPerformanceProperties();
 
-    /** Performance 地址（默认按 performanceEnvironment 解析）。 */
-    private String performanceBaseUrl;
-
-    /** Performance 环境：OZON（默认）/ LOTMI。 */
-    private OzonEnvironment performanceEnvironment;
-
-    /**
-     * 别名 setter：让 {@code ozon.http-client} 与 {@code ozon.http-client-kind} 都能绑定。
-     *
-     * <p>Boot 3 对字段上的 {@code @Name} 不生效，因此用显式别名方法兜住常见的短写法。</p>
-     */
-    public void setHttpClient(HttpClientKind httpClientKind) {
-        // Boot 宽松绑定会先 setter(null)，此处不兜底默认值
-        this.httpClientKind = httpClientKind;
-    }
-
-    public String getClientId() {
-        return clientId;
-    }
-
-    public void setClientId(String clientId) {
-        this.clientId = clientId;
-    }
-
-    public String getApiKey() {
-        return apiKey;
-    }
-
-    public void setApiKey(String apiKey) {
-        this.apiKey = apiKey;
-    }
-
-    public String getBaseUrl() {
-        return baseUrl;
-    }
-
-    public void setBaseUrl(String baseUrl) {
-        this.baseUrl = baseUrl;
-    }
+    // ------------------------------------------------------------ getters / setters
 
     public Duration getCallTimeout() {
         return callTimeout;
@@ -187,67 +101,115 @@ public class OzonProperties {
     }
 
     public void setHttpClientKind(HttpClientKind httpClientKind) {
-        // 注意：这里不能把 null 转成默认值。Boot 3 的宽松绑定会先调 setter(null) 再调真正的值，
-        // 提前兜底会把 ozon.http-client=OK_HTTP 覆盖掉
         this.httpClientKind = httpClientKind;
     }
 
-    public String getPerformanceClientId() {
-        return performanceClientId;
+    /** 别名 setter：让 {@code ozon.http-client} 与 {@code ozon.http-client-kind} 都能绑定。 */
+    public void setHttpClient(HttpClientKind httpClientKind) {
+        this.httpClientKind = httpClientKind;
     }
 
-    public void setPerformanceClientId(String performanceClientId) {
-        this.performanceClientId = performanceClientId;
+    public boolean isEnabled() {
+        return enabled;
     }
 
-    public String getPerformanceClientSecret() {
-        return performanceClientSecret;
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
     }
 
-    public void setPerformanceClientSecret(String performanceClientSecret) {
-        this.performanceClientSecret = performanceClientSecret;
+    public OzonSellerProperties getSeller() {
+        return seller;
     }
 
-    public String getPerformanceBaseUrl() {
-        return performanceBaseUrl;
+    public void setSeller(OzonSellerProperties seller) {
+        this.seller = seller;
     }
 
-    public void setPerformanceBaseUrl(String performanceBaseUrl) {
-        this.performanceBaseUrl = performanceBaseUrl;
+    public OzonPerformanceProperties getPerformance() {
+        return performance;
     }
 
-    public OzonEnvironment getPerformanceEnvironment() {
-        return performanceEnvironment;
+    public void setPerformance(OzonPerformanceProperties performance) {
+        this.performance = performance;
     }
 
-    public void setPerformanceEnvironment(OzonEnvironment performanceEnvironment) {
-        this.performanceEnvironment = performanceEnvironment;
+    /**
+     * 是否配置了 Seller 凭据（client-id 与 api-key 都非空）。
+     */
+    public boolean hasSellerCredentials() {
+        return seller != null
+                && seller.getClientId() != null && !seller.getClientId().isBlank()
+                && seller.getApiKey() != null && !seller.getApiKey().isBlank();
     }
 
-    /** 转成 core 的配置；使用配置里指定的 HTTP 实现。 */
+    /**
+     * 转成 core 的配置；公共项 + Seller 凭据 + Performance 凭据。
+     */
     public OzonClientConfig toClientConfig() {
-        return OzonClientConfig.builder()
-                .clientId(clientId)
-                .apiKey(apiKey)
-                .baseUrl(resolveBaseUrl())
+        var b = OzonClientConfig.builder()
                 .callTimeout(callTimeout)
                 .maxRetries(maxRetries)
                 .retryBaseMillis(retryBaseMillis)
-                .httpClientKind(httpClientKind == null ? HttpClientKind.JDK_HTTP : httpClientKind)
-                .rateLimit(rateLimiter())
-                .performanceClientId(performanceClientId)
-                .performanceClientSecret(performanceClientSecret)
-                .performanceBaseUrl(performanceBaseUrl)
-                .performanceEnvironment(performanceEnvironment)
-                .build();
+                .httpClientKind(httpClientKind == null ? HttpClientKind.JDK_HTTP : httpClientKind);
+        if (rateLimitPerSecond > 0) {
+            var params = RateLimitParams.builder().burst(Math.max(1, rateLimitBurst)).build();
+            b.rateLimit(RateLimiter.create(rateLimitAlgorithm, rateLimitPerSecond, params));
+        }
+        // Seller 子部分
+        if (seller != null) {
+            b.clientId(seller.getClientId())
+                    .apiKey(seller.getApiKey())
+                    .baseUrl(seller.resolveBaseUrl());
+            if (seller.getCallTimeout() != null) {
+                b.callTimeout(seller.getCallTimeout());
+            }
+            if (seller.getMaxRetries() != null) {
+                b.maxRetries(seller.getMaxRetries());
+            }
+            if (seller.getRetryBaseMillis() != null) {
+                b.retryBaseMillis(seller.getRetryBaseMillis());
+            }
+        }
+        // Performance 子部分
+        if (performance != null && performance.isEnabled()
+                && performance.getClientId() != null && !performance.getClientId().isBlank()
+                && performance.getClientSecret() != null && !performance.getClientSecret().isBlank()) {
+            b.performanceClientId(performance.getClientId())
+                    .performanceClientSecret(performance.getClientSecret())
+                    .performanceBaseUrl(performance.resolveBaseUrl())
+                    .performanceHttpTimeout(performance.getHttpTimeout())
+                    .performanceTokenRefreshMargin(performance.getTokenRefreshMargin());
+        }
+        return b.build();
     }
 
-    /** 按配置构建限流器；未设置速率返回 null（不限流）。 */
-    private RateLimiter rateLimiter() {
-        if (rateLimitPerSecond <= 0) {
-            return null;
-        }
-        var params = RateLimitParams.builder().burst(Math.max(1, rateLimitBurst)).build();
-        return RateLimiter.create(rateLimitAlgorithm, rateLimitPerSecond, params);
+    // ------------------------------------------------------------ 限流（公共）
+
+    private int rateLimitPerSecond = 0;
+    private RateLimitAlgorithm rateLimitAlgorithm = RateLimitAlgorithm.TOKEN_BUCKET;
+    private int rateLimitBurst = 1;
+
+    public int getRateLimitPerSecond() {
+        return rateLimitPerSecond;
+    }
+
+    public void setRateLimitPerSecond(int rateLimitPerSecond) {
+        this.rateLimitPerSecond = rateLimitPerSecond;
+    }
+
+    public RateLimitAlgorithm getRateLimitAlgorithm() {
+        return rateLimitAlgorithm;
+    }
+
+    public void setRateLimitAlgorithm(RateLimitAlgorithm rateLimitAlgorithm) {
+        this.rateLimitAlgorithm = rateLimitAlgorithm;
+    }
+
+    public int getRateLimitBurst() {
+        return rateLimitBurst;
+    }
+
+    public void setRateLimitBurst(int rateLimitBurst) {
+        this.rateLimitBurst = rateLimitBurst;
     }
 }

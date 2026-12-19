@@ -169,7 +169,7 @@ Files.write(Path.of("label.pdf"), label);
 
 ```java
 OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
-        .clientId("seller-client-id").apiKey("seller-api-key")     // Seller 凭据
+        .clientId("seller-client-id").apiKey("seller-api-key")     // Seller 带凭据
         .performanceClientId("XYZ@advertising.performance.ozon.ru") // Performance 凭据
         .performanceClientSecret("b1u5XXDQW3wEqQ7dG...")
         .build());

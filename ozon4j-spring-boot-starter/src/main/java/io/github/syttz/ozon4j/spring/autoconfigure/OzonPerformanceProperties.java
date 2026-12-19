@@ -1,18 +1,13 @@
 package io.github.syttz.ozon4j.spring.autoconfigure;
 
-import io.github.syttz.ozon4j.core.ratelimit.RateLimit;
-import io.github.syttz.ozon4j.core.ratelimit.RateLimitAlgorithm;
-import io.github.syttz.ozon4j.core.ratelimit.RateLimitParams;
-import io.github.syttz.ozon4j.core.ratelimit.RateLimiter;
-import io.github.syttz.ozon4j.performance.PerformanceClient;
-import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;
 
 /**
- * Ozon Performance API（营销/广告）配置，前缀 {@code ozon.performance}。
+ * Ozon Performance API（营销/广告）子部分配置（嵌套在 {@link OzonProperties#getPerformance()}，
+ * 绑定前缀 {@code ozon.performance}）。
  *
- * <p>与 Seller API 的配置（{@code ozon.*}）<b>完全独立</b>：</p>
+ * <p>与 Seller 子部分（{@code ozon.seller.*}）平级、彼此独立：</p>
  * <ul>
  *   <li>凭据是 Performance 自己的 {@code client_id} / {@code client_secret}
  *       （卖家后台 → 设置 → API 密钥 → Performance 页签），
@@ -29,7 +24,6 @@ import java.time.Duration;
  *     rate-limit-per-second: 10
  * </pre>
  */
-@ConfigurationProperties(prefix = "ozon.performance")
 public class OzonPerformanceProperties {
 
     /**
@@ -56,15 +50,6 @@ public class OzonPerformanceProperties {
     /** 令牌过期前提前刷新的时间，默认 60 秒。 */
     private Duration tokenRefreshMargin = Duration.ofSeconds(60);
 
-    /** 限流速率（每秒），默认 0 = 不限流。 */
-    private int rateLimitPerSecond = 0;
-
-    /** 限流算法，默认 TOKEN_BUCKET。 */
-    private RateLimitAlgorithm rateLimitAlgorithm = RateLimitAlgorithm.TOKEN_BUCKET;
-
-    /** 令牌桶容量，默认 1。 */
-    private int rateLimitBurst = 1;
-
     /** 是否启用自动配置，默认 true。 */
     private boolean enabled = true;
 
@@ -74,36 +59,14 @@ public class OzonPerformanceProperties {
             return baseUrl;
         }
         if (environment == null) {
-            return PerformanceClient.OZON_BASE_URL;
+            return io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.OZON_BASE_URL;
         }
         return switch (environment) {
-            case OZON -> PerformanceClient.OZON_BASE_URL;
-            case LOTMI -> PerformanceClient.LOTMI_BASE_URL;
+            case OZON -> io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.OZON_BASE_URL;
+            case LOTMI -> io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.LOTMI_BASE_URL;
             case SANDBOX -> throw new IllegalStateException(
                     "Performance API 没有 SANDBOX 环境，请用 OZON 或 LOTMI");
         };
-    }
-
-    /** 按当前配置构建 PerformanceClient（凭据缺失时抛出清晰错误）。 */
-    public PerformanceClient toPerformanceClient() {
-        if (isBlank(clientId) || isBlank(clientSecret)) {
-            throw new IllegalStateException(
-                    "缺少 Performance API 凭据：请在配置中设置 ozon.performance.client-id 与 "
-                            + "ozon.performance.client-secret（在 Ozon 卖家后台 → 设置 → API 密钥 → "
-                            + "Performance 页签创建，注意与 Seller 的 Client-Id / Api-Key 不是同一套）；"
-                            + "或设置 ozon.performance.enabled=false 关闭");
-        }
-        var builder = PerformanceClient.builder()
-                .baseUrl(resolveBaseUrl())
-                .clientId(clientId)
-                .clientSecret(clientSecret)
-                .httpTimeout(httpTimeout)
-                .tokenRefreshMargin(tokenRefreshMargin);
-        if (rateLimitPerSecond > 0) {
-            var params = RateLimitParams.builder().burst(Math.max(1, rateLimitBurst)).build();
-            builder.rateLimit(RateLimiter.create(rateLimitAlgorithm, rateLimitPerSecond, params));
-        }
-        return builder.build();
     }
 
     private static boolean isBlank(String s) {
@@ -158,30 +121,6 @@ public class OzonPerformanceProperties {
 
     public void setTokenRefreshMargin(Duration tokenRefreshMargin) {
         this.tokenRefreshMargin = tokenRefreshMargin;
-    }
-
-    public int getRateLimitPerSecond() {
-        return rateLimitPerSecond;
-    }
-
-    public void setRateLimitPerSecond(int rateLimitPerSecond) {
-        this.rateLimitPerSecond = rateLimitPerSecond;
-    }
-
-    public RateLimitAlgorithm getRateLimitAlgorithm() {
-        return rateLimitAlgorithm;
-    }
-
-    public void setRateLimitAlgorithm(RateLimitAlgorithm rateLimitAlgorithm) {
-        this.rateLimitAlgorithm = rateLimitAlgorithm;
-    }
-
-    public int getRateLimitBurst() {
-        return rateLimitBurst;
-    }
-
-    public void setRateLimitBurst(int rateLimitBurst) {
-        this.rateLimitBurst = rateLimitBurst;
     }
 
     public boolean isEnabled() {

@@ -11,23 +11,19 @@ import java.time.Duration;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Performance API 自动配置测试。
+ * Performance API 配置测试 —— 配置结构：{@code ozon.seller.*} 与 {@code ozon.performance.*} 平级。
  */
 class OzonPerformanceAutoConfigurationTest {
 
     private final ApplicationContextRunner runner = new ApplicationContextRunner()
-            .withConfiguration(AutoConfigurations.of(OzonAutoConfiguration.class,
-                    OzonPerformanceAutoConfiguration.class));
+            .withConfiguration(AutoConfigurations.of(OzonAutoConfiguration.class));
 
-    /**
-     * 合并后的设计：配置 ozon.performance.* 后，同一个 OzonClient 的 performance() 子类型可用
-     * （不再有独立的 PerformanceClient bean）。
-     */
+    /** 配置了两个子部分后，同一个 OzonClient 的 performance() / seller() 子类型都可用。 */
     @Test
     void performanceIsAvailableThroughUnifiedOzonClient() {
         runner.withPropertyValues(
-                        "ozon.client-id=seller-id",
-                        "ozon.api-key=seller-key",
+                        "ozon.seller.client-id=seller-id",
+                        "ozon.seller.api-key=seller-key",
                         "ozon.performance.client-id=perf-id",
                         "ozon.performance.client-secret=perf-secret")
                 .run(context -> {
@@ -36,19 +32,18 @@ class OzonPerformanceAutoConfigurationTest {
                     var client = context.getBean(OzonClient.class);
                     assertThat(client.performance()).isNotNull();
                     assertThat(client.performance().campaignApi()).isNotNull();
-                    // Seller 子类型同时可用
                     assertThat(client.seller()).isNotNull();
                 });
     }
 
-    /** 没配 Performance 凭据时：OzonClient 仍可用（Seller），但 performance() 明确报错。 */
+    /** 只配 Seller：OzonClient 可用，但 performance() 明确报错。 */
     @Test
     void performanceWithoutCredentialsFailsClearly() {
-        runner.withPropertyValues("ozon.client-id=seller-id", "ozon.api-key=seller-key")
+        runner.withPropertyValues("ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key")
                 .run(context -> {
                     assertThat(context).hasNotFailed();
                     var client = context.getBean(OzonClient.class);
-                    assertThat(context.getBean(OzonPerformanceProperties.class).getClientId()).isNull();
+                    assertThat(context.getBean(OzonProperties.class).getPerformance().getClientId()).isNull();
                     org.assertj.core.api.Assertions.assertThatThrownBy(client::performance)
                             .isInstanceOf(IllegalStateException.class)
                             .hasMessageContaining("performanceClientId");
@@ -59,7 +54,7 @@ class OzonPerformanceAutoConfigurationTest {
     void disabledByProperty() {
         // enabled=false：不合并 Performance 凭据（OzonClient 的 performance() 仍不可用）
         runner.withPropertyValues(
-                        "ozon.client-id=seller-id", "ozon.api-key=seller-key",
+                        "ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
                         "ozon.performance.enabled=false",
                         "ozon.performance.client-id=perf-id",
                         "ozon.performance.client-secret=perf-secret")
@@ -77,7 +72,7 @@ class OzonPerformanceAutoConfigurationTest {
         OzonClient custom = (OzonClient) java.lang.reflect.Proxy.newProxyInstance(
                 OzonClient.class.getClassLoader(), new Class<?>[]{OzonClient.class}, (proxy, m, args) -> null);
         runner.withPropertyValues(
-                        "ozon.client-id=seller-id", "ozon.api-key=seller-key",
+                        "ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
                         "ozon.performance.client-id=perf-id",
                         "ozon.performance.client-secret=perf-secret")
                 .withBean(OzonClient.class, () -> custom)
@@ -85,62 +80,60 @@ class OzonPerformanceAutoConfigurationTest {
     }
 
     @Test
-    void propertiesBindAllFields() {
+    void propertiesBindPerformanceSection() {
         runner.withPropertyValues(
-                        "ozon.client-id=seller-id", "ozon.api-key=seller-key",
+                        "ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
                         "ozon.performance.enabled=false",
                         "ozon.performance.client-id=abc",
                         "ozon.performance.client-secret=def",
                         "ozon.performance.environment=LOTMI",
                         "ozon.performance.http-timeout=15s",
-                        "ozon.performance.token-refresh-margin=30s",
-                        "ozon.performance.rate-limit-per-second=10",
-                        "ozon.performance.rate-limit-burst=3")
+                        "ozon.performance.token-refresh-margin=30s")
                 .run(context -> {
-                    var p = context.getBean(OzonPerformanceProperties.class);
+                    OzonPerformanceProperties p = context.getBean(OzonProperties.class).getPerformance();
                     assertThat(p.getClientId()).isEqualTo("abc");
                     assertThat(p.getClientSecret()).isEqualTo("def");
                     assertThat(p.getEnvironment()).isEqualTo(OzonEnvironment.LOTMI);
                     assertThat(p.getHttpTimeout()).isEqualTo(Duration.ofSeconds(15));
                     assertThat(p.getTokenRefreshMargin()).isEqualTo(Duration.ofSeconds(30));
-                    assertThat(p.getRateLimitPerSecond()).isEqualTo(10);
-                    assertThat(p.getRateLimitBurst()).isEqualTo(3);
-                    assertThat(p.resolveBaseUrl()).isEqualTo(io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.LOTMI_BASE_URL);
+                    assertThat(p.resolveBaseUrl()).isEqualTo(
+                            io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.LOTMI_BASE_URL);
                 });
     }
 
     @Test
     void defaultBaseUrlIsOzonPerformance() {
-        runner.withPropertyValues("ozon.client-id=seller-id", "ozon.api-key=seller-key",
+        runner.withPropertyValues("ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
                         "ozon.performance.enabled=false")
-                .run(context -> assertThat(context.getBean(OzonPerformanceProperties.class).resolveBaseUrl())
+                .run(context -> assertThat(context.getBean(OzonProperties.class)
+                        .getPerformance().resolveBaseUrl())
                         .isEqualTo(io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.OZON_BASE_URL));
     }
 
     @Test
     void baseUrlOverridesEnvironment() {
         runner.withPropertyValues(
-                        "ozon.client-id=seller-id", "ozon.api-key=seller-key",
+                        "ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
                         "ozon.performance.enabled=false",
                         "ozon.performance.environment=LOTMI",
                         "ozon.performance.base-url=https://custom.example")
-                .run(context -> assertThat(context.getBean(OzonPerformanceProperties.class).resolveBaseUrl())
+                .run(context -> assertThat(context.getBean(OzonProperties.class)
+                        .getPerformance().resolveBaseUrl())
                         .isEqualTo("https://custom.example"));
     }
 
     @Test
     void sandboxIsRejectedForPerformance() {
         runner.withPropertyValues(
-                        "ozon.client-id=seller-id", "ozon.api-key=seller-key",
+                        "ozon.seller.client-id=seller-id", "ozon.seller.api-key=seller-key",
                         "ozon.performance.enabled=false",
                         "ozon.performance.environment=SANDBOX")
                 .run(context -> {
                     assertThat(context).hasNotFailed();
-                    var props = context.getBean(OzonPerformanceProperties.class);
+                    var props = context.getBean(OzonProperties.class).getPerformance();
                     org.assertj.core.api.Assertions.assertThatThrownBy(props::resolveBaseUrl)
                             .isInstanceOf(IllegalStateException.class)
                             .hasMessageContaining("SANDBOX");
                 });
     }
-
 }
