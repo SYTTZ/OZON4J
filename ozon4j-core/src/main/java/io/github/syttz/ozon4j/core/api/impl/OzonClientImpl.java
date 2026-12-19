@@ -127,6 +127,11 @@ import java.io.IOException;
 public class OzonClientImpl implements OzonClient {
 
     private final OzonHttpClient executor;
+    private final io.github.syttz.ozon4j.core.config.OzonClientConfig clientConfig;
+    /** Seller 子类型（与门面共享同一批 service 实例）。 */
+    private final io.github.syttz.ozon4j.core.api.SellerClient seller;
+    /** Performance 子类型；懒加载，仅当配置了 Performance 凭据时构建。 */
+    private volatile io.github.syttz.ozon4j.core.api.PerformanceClient performance;
     private final APIkeyApi apIkeyApi;
     private final SellerInfoApi sellerInfoApi;
     private final CategoryAPIApi categoryAPIApi;
@@ -186,12 +191,22 @@ public class OzonClientImpl implements OzonClient {
     private final NotificationApi notificationApi;
 
     public OzonClientImpl(OzonClientConfig config) {
-        this(OzonHttpClients.create(config));
+        this(executorOf(config), config);
     }
 
     /** 直接传入自定义实现（自定义代理/连接池/SSLContext 时使用）。 */
     public OzonClientImpl(io.github.syttz.ozon4j.core.http.OzonHttpClient executor) {
+        this(executor, null);
+    }
+
+    private static io.github.syttz.ozon4j.core.http.OzonHttpClient executorOf(OzonClientConfig config) {
+        return OzonHttpClients.create(config);
+    }
+
+    private OzonClientImpl(io.github.syttz.ozon4j.core.http.OzonHttpClient executor, OzonClientConfig config) {
         this.executor = executor;
+        this.clientConfig = config;
+        this.seller = new SellerClientImpl(this);
         this.apIkeyApi = new APIkeyApiImpl(executor);
         this.sellerInfoApi = new SellerInfoApiImpl(executor);
         this.categoryAPIApi = new CategoryAPIApiImpl(executor);
@@ -566,6 +581,59 @@ public class OzonClientImpl implements OzonClient {
     @Override
     public io.github.syttz.ozon4j.core.http.HttpClientKind getHttpClientKind() {
         return executor.kind();
+    }
+
+    @Override
+    public io.github.syttz.ozon4j.core.api.SellerClient seller() {
+        return seller;
+    }
+
+    @Override
+    public io.github.syttz.ozon4j.core.api.PerformanceClient performance() {
+        var p = performance;
+        if (p == null) {
+            synchronized (this) {
+                p = performance;
+                if (p == null) {
+                    p = buildPerformance();
+                    performance = p;
+                }
+            }
+        }
+        return p;
+    }
+
+    /**
+     * 构建 Performance 子客户端：用 Performance 自己的地址与 OAuth2 令牌。
+     *
+     * <p>需要一个独立的 {@link io.github.syttz.ozon4j.core.http.OzonHttpClient}：
+     * baseUrl 指向 Performance、鉴权用动态 Bearer 令牌（而不是 Seller 的 Client-Id + Api-Key）。</p>
+     */
+    private io.github.syttz.ozon4j.core.api.PerformanceClient buildPerformance() {
+        if (clientConfig == null || !clientConfig.hasPerformance()) {
+            throw new IllegalStateException(
+                    "未配置 Performance 凭据：请在 OzonClientConfig 上设置 "
+                            + "performanceClientId(...) 与 performanceClientSecret(...)"
+                            + "（Ozon 卖家后台 → 设置 → API 密钥 → Performance 页签）");
+        }
+        var tokenProvider = new io.github.syttz.ozon4j.core.http.PerformanceTokenProvider(
+                clientConfig.resolvePerformanceBaseUrl(),
+                clientConfig.getPerformanceClientId(),
+                clientConfig.getPerformanceClientSecret(),
+                clientConfig.getPerformanceHttpTimeout(),
+                clientConfig.getPerformanceTokenRefreshMargin());
+        var perfConfig = io.github.syttz.ozon4j.core.config.OzonClientConfig.builder()
+                .baseUrl(clientConfig.resolvePerformanceBaseUrl())
+                .accessToken("__performance_dynamic__")
+                .tokenSupplier(tokenProvider::token)
+                .httpClientKind(clientConfig.getHttpClientKind())
+                // 不传 tokenSupplier 时的默认语义：保留重试/超时等
+                .callTimeout(clientConfig.getCallTimeout())
+                .maxRetries(clientConfig.getMaxRetries())
+                .retryBaseMillis(clientConfig.getRetryBaseMillis())
+                .build();
+        var perfHttp = OzonHttpClients.create(perfConfig);
+        return new PerformanceClientImpl(perfHttp);
     }
 
     @Override

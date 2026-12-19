@@ -16,7 +16,7 @@ Ozon SDK 的**测试支持模块**：连真实 Ozon / LOTMI 环境，按业务�
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-test</artifactId>
-    <version>0.2.3</version>
+    <version>0.2.4</version>
     <scope>test</scope>
 </dependency>
 ```

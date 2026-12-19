@@ -8,7 +8,7 @@ Ozon Seller API 的 Spring Boot 自动配置，基于 `ozon4j-core`。
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-spring-boot-starter</artifactId>
-    <version>0.2.3</version>
+    <version>0.2.4</version>
 </dependency>
 ```
 
@@ -44,18 +44,20 @@ ozon:
 
 ## Performance API（营销/广告）
 
-自动配置 `PerformanceClient`，前缀 **`ozon.performance`**（与上面的 Seller 配置互不干扰）：
+Performance 已**合并到同一个 `OzonClient`** 下，通过子类型 `client.performance()` 访问。
+配置前缀仍是 **`ozon.performance`**：
 
 ```yaml
 ozon:
+  client-id: "seller-client-id"     # Seller
+  api-key: "seller-api-key"
   performance:
     client-id: "XYZ@advertising.performance.ozon.ru"   # 必填
     client-secret: "..."                               # 必填
     environment: OZON        # OZON（默认）| LOTMI
     http-timeout: 30s
     token-refresh-margin: 60s
-    rate-limit-per-second: 0  # 0 = 不限流
-    enabled: true             # false = 不自动装配
+    enabled: true             # false = 不合并 Performance 凭据
 ```
 
 > **凭据与 Seller 不是同一套**：Performance 用 `client_id` / `client_secret`
@@ -67,22 +69,22 @@ ozon:
 ```java
 @Service
 public class AdsService {
-    private final PerformanceClient performance;
+    private final OzonClient client;
 
-    public AdsService(PerformanceClient performance) {
-        this.performance = performance;
+    public AdsService(OzonClient client) {
+        this.client = client;
     }
 
     public void list() throws OzonErrorException, IOException {
-        var campaigns = performance.campaignApi().listCampaigns(null, null, null, 1L, 20L);
+        var campaigns = client.performance().campaignApi().listCampaigns(null, null, null, 1L, 20L);
     }
 }
 ```
 
-**令牌自动管理**：`PerformanceClient` 内部会调 `POST /api/client/token`
+**令牌自动管理**：`client.performance()` 内部会调 `POST /api/client/token`
 换 Bearer 令牌并自动刷新，无需手动处理。
 
-自动配置全部使用 `@ConditionalOnMissingBean`，自己声明 `PerformanceClient` bean 即可接管。
+Seller 子类型同样可用：`client.seller().sellerInfoApi().sellerInfo()`。
 
 ## 使用
 

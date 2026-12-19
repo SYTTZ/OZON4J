@@ -1,4 +1,4 @@
-package io.github.syttz.ozon4j.performance.api.statistics;
+package io.github.syttz.ozon4j.core.api.performance.statistics;
 
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.http.OzonHttpClient;

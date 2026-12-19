@@ -152,51 +152,62 @@ Files.write(Path.of("label.pdf"), label);
 ## Performance API（营销/广告）
 
 2026-12 起支持 Ozon Performance API（广告投放、统计报表）。
-它与 Seller API **是两套独立服务**：
+它与 Seller API **是两套独立服务**（不同地址、不同认证），但已**合并到同一个
+`OzonClient` 门面**下，通过子类型 `performance()` 访问：
 
 | | Seller API | Performance API |
 | --- | --- | --- |
-| 客户端 | `OzonClient` | `PerformanceClient` |
+| 访问方式 | `OzonClient`（直接方法） | `client.performance()` 子类型 |
 | 地址 | `api-seller.ozon.ru` | `api-performance.ozon.ru` |
 | 认证 | `Client-Id` + `Api-Key` | `client_id` + `client_secret` 换 **Bearer token** |
 | 参数 | 大多在 JSON body | 大多在 URL **query** |
 
 ### 快速开始
 
-凭据在 Ozon 卖家后台 → 设置 → API 密钥 → **Performance** 页签创建。
+凭据在 Ozon 卖家后台 → 设置 → API 密钥 → **Performance** 页签创建
+（与 Seller 的 Client-Id / Api-Key **不是同一套**）。
 
 ```java
-PerformanceClient client = PerformanceClient.builder()
-        .clientId("XYZ@advertising.performance.ozon.ru")
-        .clientSecret("b1u5XXDQW3wEqQ7dG...")
-        .build();
+OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
+        .clientId("seller-client-id").apiKey("seller-api-key")     // Seller 凭据
+        .performanceClientId("XYZ@advertising.performance.ozon.ru") // Performance 凭据
+        .performanceClientSecret("b1u5XXDQW3wEqQ7dG...")
+        .build());
 
 // 广告活动列表（参数全可选，传 null 表示不过滤）
-var campaigns = client.campaignApi().listCampaigns(null, null, null, 1L, 20L);
+var campaigns = client.performance().campaignApi().listCampaigns(null, null, null, 1L, 20L);
 
 // 某个活动的推广对象
-var objects = client.campaignApi().listCampaignObjects("123456");
+var objects = client.performance().campaignApi().listCampaignObjects("123456");
 
 // 推广工具限额
-var limits = client.campaignApi().getLimitsList();
+var limits = client.performance().campaignApi().getLimitsList();
+```
+
+> Performance 的所有子 Service 都挂在 `client.performance()` 下：
+> `campaignApi()`、`statisticsApi()`、`adApi()`、`productApi()`、
+> `searchPromoApi()`、`vendorApi()`。
+
+### Seller 子类型
+
+Seller 领域 Service 同样有一个子类型入口（与直接调用门面方法等价，二者都可用）：
+
+```java
+client.seller().sellerInfoApi().sellerInfo();   // 或 client.sellerInfoApi().sellerInfo()
 ```
 
 ### 令牌自动管理
 
-`PerformanceClient` 会自动调用 `POST /api/client/token` 换取令牌（约 30 分钟有效），
-并在**快过期前自动刷新**（默认提前 60 秒），无需手动处理。
-
-```java
-// 内部：每次请求取当前有效令牌，过期自动重新申请
-String token = client.token();
-```
+`client.performance()` 会自动调用 `POST /api/client/token` 换取令牌（约 30 分钟有效），
+并在快过期前自动刷新（默认提前 60 秒），无需手动处理。
 
 ### LOTMI 中国跨境
 
 ```java
-PerformanceClient client = PerformanceClient.builder()
-        .lotmi()                          // https://api-performance.lotmi.cn
-        .clientId("...").clientSecret("...")
+OzonClientConfig.builder()
+        ...
+        .performanceClientId("...").performanceClientSecret("...")
+        .performanceEnvironment(OzonEnvironment.LOTMI)   // api-performance.lotmi.cn
         .build();
 ```
 
@@ -216,11 +227,14 @@ PerformanceClient client = PerformanceClient.builder()
 ### 限流
 
 Performance API 有每日 100,000 次限额与活动级配额（见文档中的 Limits 标签）。
-可以用 `rateLimit` 配置客户端限流：
+用 `rateLimit` 配置客户端限流：
 
 ```java
-PerformanceClient.builder()
-        .clientId("...").clientSecret("...")
+OzonClientConfig.builder()
+        .performanceClientId("...").performanceClientSecret("...")
         .rateLimit(RateLimit.tokens(10))     // 10 req/s
         .build();
 ```
+
+> 注：0.2.3 的独立 `io.github.syttz.ozon4j.performance.PerformanceClient` 仍保留为
+> `@Deprecated` 兼容包装；新代码请用 `client.performance()`。

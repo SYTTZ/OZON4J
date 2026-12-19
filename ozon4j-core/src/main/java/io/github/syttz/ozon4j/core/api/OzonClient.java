@@ -68,6 +68,21 @@ import java.io.IOException;
  */
 public interface OzonClient extends AutoCloseable {
 
+    /**
+     * Seller API 子类型：包含全部 Seller 领域 Service（{@link SellerClient}）。
+     *
+     * <p>与直接调用 {@code client.sellerInfoApi()} 等价（这些方法仍保留在门面上）。</p>
+     */
+    SellerClient seller();
+
+    /**
+     * Performance API（营销/广告）子类型：6 个领域 Service（{@link PerformanceClient}）。
+     *
+     * <p>需要 {@code OzonClientConfig} 中配置了 Performance 凭据（clientId / clientSecret），
+     * 否则调用时会抛出明确错误。</p>
+     */
+    PerformanceClient performance();
+
     /** APIkey */
     APIkeyApi apIkeyApi();
 

@@ -1,4 +1,4 @@
-package io.github.syttz.ozon4j.performance.api.campaign.impl;
+package io.github.syttz.ozon4j.core.api.performance.campaign.impl;
 
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.http.OzonHttpClient;
@@ -9,7 +9,7 @@ import io.github.syttz.ozon4j.model.performance.campaign.ExtcampaignCampaignObje
 import io.github.syttz.ozon4j.model.performance.campaign.ExtcampaignCampaignsList;
 import io.github.syttz.ozon4j.model.performance.campaign.ExtcampaignListLimitsResponse;
 import io.github.syttz.ozon4j.model.performance.campaign.ExtcampaignListProductsWithBonusesResponse;
-import io.github.syttz.ozon4j.performance.api.campaign.CampaignApi;
+import io.github.syttz.ozon4j.core.api.performance.campaign.CampaignApi;
 import java.io.IOException;
 import java.util.List;
 

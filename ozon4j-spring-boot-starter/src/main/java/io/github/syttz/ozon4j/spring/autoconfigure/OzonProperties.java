@@ -109,6 +109,21 @@ public class OzonProperties {
      */
     private HttpClientKind httpClientKind = HttpClientKind.JDK_HTTP;
 
+    // ------------------------------------------------------------ Performance（营销/广告）
+    // 与 Seller 的 clientId/apiKey 是两套独立凭据；一起放进同一个 OzonClient。
+
+    /** Performance API 的 client_id（卖家后台 → 设置 → API 密钥 → Performance）。 */
+    private String performanceClientId;
+
+    /** Performance API 的 client_secret。 */
+    private String performanceClientSecret;
+
+    /** Performance 地址（默认按 performanceEnvironment 解析）。 */
+    private String performanceBaseUrl;
+
+    /** Performance 环境：OZON（默认）/ LOTMI。 */
+    private OzonEnvironment performanceEnvironment;
+
     /**
      * 别名 setter：让 {@code ozon.http-client} 与 {@code ozon.http-client-kind} 都能绑定。
      *
@@ -177,6 +192,38 @@ public class OzonProperties {
         this.httpClientKind = httpClientKind;
     }
 
+    public String getPerformanceClientId() {
+        return performanceClientId;
+    }
+
+    public void setPerformanceClientId(String performanceClientId) {
+        this.performanceClientId = performanceClientId;
+    }
+
+    public String getPerformanceClientSecret() {
+        return performanceClientSecret;
+    }
+
+    public void setPerformanceClientSecret(String performanceClientSecret) {
+        this.performanceClientSecret = performanceClientSecret;
+    }
+
+    public String getPerformanceBaseUrl() {
+        return performanceBaseUrl;
+    }
+
+    public void setPerformanceBaseUrl(String performanceBaseUrl) {
+        this.performanceBaseUrl = performanceBaseUrl;
+    }
+
+    public OzonEnvironment getPerformanceEnvironment() {
+        return performanceEnvironment;
+    }
+
+    public void setPerformanceEnvironment(OzonEnvironment performanceEnvironment) {
+        this.performanceEnvironment = performanceEnvironment;
+    }
+
     /** 转成 core 的配置；使用配置里指定的 HTTP 实现。 */
     public OzonClientConfig toClientConfig() {
         return OzonClientConfig.builder()
@@ -188,6 +235,10 @@ public class OzonProperties {
                 .retryBaseMillis(retryBaseMillis)
                 .httpClientKind(httpClientKind == null ? HttpClientKind.JDK_HTTP : httpClientKind)
                 .rateLimit(rateLimiter())
+                .performanceClientId(performanceClientId)
+                .performanceClientSecret(performanceClientSecret)
+                .performanceBaseUrl(performanceBaseUrl)
+                .performanceEnvironment(performanceEnvironment)
                 .build();
     }
 

@@ -31,15 +31,43 @@ public class OzonAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-    public OzonClient ozonClient(OzonProperties properties) {
+    public OzonClient ozonClient(OzonProperties properties,
+                                 org.springframework.beans.factory.ObjectProvider<OzonPerformanceProperties> perfProps) {
         // 只在同时提供了 client-id 与 api-key 时创建；否则给出清晰错误，而不是让 OkHttp 空指针
         if (isBlank(properties.getClientId()) || isBlank(properties.getApiKey())) {
             throw new IllegalStateException(
                     "缺少 Ozon 凭据：请在配置中设置 ozon.client-id 与 ozon.api-key，"
                             + "或设置 ozon.enabled=false 关闭 OzonClient 自动装配");
         }
+        var config = properties.toClientConfig();
+        // 若配置了 ozon.performance.*，把 Performance 凭据合并进同一个 OzonClient：
+        // 之后可用 client.performance() 调营销接口。
+        OzonPerformanceProperties perf = perfProps.getIfAvailable();
+        if (perf != null && perf.isEnabled()
+                && oh(perf.getClientId()) && oh(perf.getClientSecret())) {
+            config = OzonClientConfig.builder()
+                    .clientId(config.getClientId()).apiKey(config.getApiKey())
+                    .baseUrl(config.getBaseUrl())
+                    .callTimeout(config.getCallTimeout())
+                    .maxRetries(config.getMaxRetries())
+                    .retryBaseMillis(config.getRetryBaseMillis())
+                    .httpClientKind(config.getHttpClientKind())
+                    .accessToken(config.getAccessToken())
+                    .tokenSupplier(config.getTokenSupplier())
+                    .rateLimit(config.getRateLimiter())
+                    .performanceClientId(perf.getClientId())
+                    .performanceClientSecret(perf.getClientSecret())
+                    .performanceBaseUrl(perf.resolveBaseUrl())
+                    .performanceHttpTimeout(perf.getHttpTimeout())
+                    .performanceTokenRefreshMargin(perf.getTokenRefreshMargin())
+                    .build();
+        }
         // 具体 HTTP 实现（JDK / OkHttp）由 ozon.http-client 决定
-        return new OzonClientImpl(properties.toClientConfig());
+        return new OzonClientImpl(config);
+    }
+
+    private static boolean oh(String s) {
+        return s != null && !s.isBlank();
     }
 
     private static boolean isBlank(String s) {

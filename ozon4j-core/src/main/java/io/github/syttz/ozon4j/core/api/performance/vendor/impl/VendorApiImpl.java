@@ -1,4 +1,4 @@
-package io.github.syttz.ozon4j.performance.api.vendor.impl;
+package io.github.syttz.ozon4j.core.api.performance.vendor.impl;
 
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.http.OzonHttpClient;
@@ -8,7 +8,7 @@ import io.github.syttz.ozon4j.model.performance.vendor.ExtstatVendorStatisticsRe
 import io.github.syttz.ozon4j.model.performance.vendor.ExtstatVendorStatisticsRequest;
 import io.github.syttz.ozon4j.model.performance.vendor.ExtstatVendorStatisticsRequestID;
 import io.github.syttz.ozon4j.model.performance.vendor.ExtstatVendorStatisticsResponse;
-import io.github.syttz.ozon4j.performance.api.vendor.VendorApi;
+import io.github.syttz.ozon4j.core.api.performance.vendor.VendorApi;
 import java.io.IOException;
 
 /**

@@ -1,4 +1,4 @@
-package io.github.syttz.ozon4j.performance.api.product.impl;
+package io.github.syttz.ozon4j.core.api.performance.product.impl;
 
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.http.OzonHttpClient;
@@ -8,7 +8,7 @@ import io.github.syttz.ozon4j.model.performance.product.ExtcampaignDeleteProduct
 import io.github.syttz.ozon4j.model.performance.product.ExtcampaignGetProductsCompetitiveBidsResponse;
 import io.github.syttz.ozon4j.model.performance.product.ExtcampaignGetProductsResponseV2;
 import io.github.syttz.ozon4j.model.performance.product.ExtcampaignUpdateProductsRequest;
-import io.github.syttz.ozon4j.performance.api.product.ProductApi;
+import io.github.syttz.ozon4j.core.api.performance.product.ProductApi;
 import java.io.IOException;
 import java.util.List;
 

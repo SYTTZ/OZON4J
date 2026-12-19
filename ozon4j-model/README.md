@@ -9,7 +9,7 @@ Ozon Seller API 的**数据模型**：2422 个 POJO + 371 个枚举，
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-model</artifactId>
-    <version>0.2.3</version>
+    <version>0.2.4</version>
 </dependency>
 ```
 

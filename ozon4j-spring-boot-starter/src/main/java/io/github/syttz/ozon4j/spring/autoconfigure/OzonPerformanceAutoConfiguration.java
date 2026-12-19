@@ -1,41 +1,39 @@
 package io.github.syttz.ozon4j.spring.autoconfigure;
 
-import io.github.syttz.ozon4j.performance.PerformanceClient;
+import io.github.syttz.ozon4j.core.api.OzonClient;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Ozon Performance API（营销/广告）自动配置。
+ * Ozon Performance API（营销/广告）配置 —— 已并入 {@link OzonClient} 自动配置。
  *
- * <p>配置 {@code ozon.performance.client-id} 与 {@code ozon.performance.client-secret}
- * 后即可直接注入 {@link PerformanceClient}：</p>
+ * <p>从 0.2.4 起，Performance 不是独立 bean，而是同一个 {@link OzonClient} 门面下的
+ * 子类型 {@code client.performance()}。配置前缀仍是 {@code ozon.performance.*}：</p>
  *
  * <pre>
- * &#64;Autowired PerformanceClient performance;
- * performance.campaignApi().listCampaigns(null, null, null, 1L, 20L);
+ * ozon:
+ *   client-id: "seller-client-id"      # Seller
+ *   api-key: "seller-api-key"
+ *   performance:
+ *     client-id: "XYZ@advertising.performance.ozon.ru"
+ *     client-secret: "..."
  * </pre>
  *
- * <p>注意：Performance 的凭据与 Seller API 的 {@code Client-Id} / {@code Api-Key}
- * <b>不是同一套</b>。</p>
+ * <p>注入 {@link OzonClient} 后：</p>
+ *
+ * <pre>
+ * client.performance().campaignApi().listCampaigns(null, null, null, 1L, 20L);
+ * </pre>
+ *
+ * <p>本类只负责注册 {@link OzonPerformanceProperties} 的配置属性绑定；
+ * 真正的客户端构建由 {@link OzonAutoConfiguration} 完成（会自动带上 Performance 凭据）。</p>
+ *
+ * @deprecated 由 {@link OzonAutoConfiguration} 统一处理；保留此类以兼容属性元数据注册。
  */
+@Deprecated
 @Configuration(proxyBeanMethods = false)
-@ConditionalOnClass(PerformanceClient.class)
+@ConditionalOnClass(OzonClient.class)
 @EnableConfigurationProperties(OzonPerformanceProperties.class)
 public class OzonPerformanceAutoConfiguration {
-
-    /**
-     * 只有 {@code ozon.performance.enabled} 不为 false 且提供了凭据时才创建。
-     *
-     * <p>注意：{@code OzonPerformanceProperties} 本身始终注册，便于用户读取配置。</p>
-     */
-    @Bean
-    @ConditionalOnMissingBean
-    @ConditionalOnProperty(prefix = "ozon.performance", name = "enabled", havingValue = "true", matchIfMissing = true)
-    public PerformanceClient ozonPerformanceClient(OzonPerformanceProperties properties) {
-        return properties.toPerformanceClient();
-    }
 }

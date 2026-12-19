@@ -43,6 +43,20 @@ public final class OzonClientConfig {
      */
     final java.util.function.Supplier<String> tokenSupplier;
 
+    // ------------------------------------------------ Performance API（营销/广告）
+    /** Performance API 的 client_id（不是 Seller 的 clientId）。 */
+    final String performanceClientId;
+    /** Performance API 的 client_secret（不是 Seller 的 apiKey）。 */
+    final String performanceClientSecret;
+    /** Performance API 地址；null 时按 performanceEnvironment 决定。 */
+    final String performanceBaseUrl;
+    /** Performance 环境（OZON / LOTMI），默认 OZON。 */
+    final OzonEnvironment performanceEnvironment;
+    /** Performance 单个 HTTP 请求超时，默认 30 秒。 */
+    final Duration performanceHttpTimeout;
+    /** Performance 令牌过期前提前刷新的时间，默认 60 秒。 */
+    final Duration performanceTokenRefreshMargin;
+
     private OzonClientConfig(Builder b) {
         this.baseUrl = trimTrailingSlash(b.baseUrl);
         this.clientId = b.clientId;
@@ -55,6 +69,12 @@ public final class OzonClientConfig {
         this.rateLimiter = b.rateLimiter;
         this.tokenSupplier = b.tokenSupplier;
         this.okHttpClient = b.okHttpClient;
+        this.performanceClientId = b.performanceClientId;
+        this.performanceClientSecret = b.performanceClientSecret;
+        this.performanceBaseUrl = b.performanceBaseUrl;
+        this.performanceEnvironment = b.performanceEnvironment;
+        this.performanceHttpTimeout = b.performanceHttpTimeout;
+        this.performanceTokenRefreshMargin = b.performanceTokenRefreshMargin;
     }
 
     public static Builder builder() {
@@ -133,6 +153,47 @@ public final class OzonClientConfig {
         return tokenSupplier;
     }
 
+    // ---------------------------------------------------------------- Performance 配置
+
+    /** Performance API 的 client_id；未配置则无法使用 Performance 子客户端。 */
+    public String getPerformanceClientId() {
+        return performanceClientId;
+    }
+
+    /** Performance API 的 client_secret。 */
+    public String getPerformanceClientSecret() {
+        return performanceClientSecret;
+    }
+
+    /** 是否配置了 Performance 凭据。 */
+    public boolean hasPerformance() {
+        return performanceClientId != null && !performanceClientId.isBlank()
+                && performanceClientSecret != null && !performanceClientSecret.isBlank();
+    }
+
+    /**
+     * 解析 Performance API 地址：优先显式 baseUrl，其次 environment，默认 Ozon 全球站。
+     */
+    public String resolvePerformanceBaseUrl() {
+        if (performanceBaseUrl != null && !performanceBaseUrl.isBlank()) {
+            return trimTrailingSlash(performanceBaseUrl);
+        }
+        if (performanceEnvironment == OzonEnvironment.LOTMI) {
+            return io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.LOTMI_BASE_URL;
+        }
+        return io.github.syttz.ozon4j.core.http.PerformanceTokenProvider.OZON_BASE_URL;
+    }
+
+    /** Performance 单个 HTTP 请求超时（默认 30 秒）。 */
+    public Duration getPerformanceHttpTimeout() {
+        return performanceHttpTimeout;
+    }
+
+    /** Performance 令牌过期前提前刷新的时间（默认 60 秒）。 */
+    public Duration getPerformanceTokenRefreshMargin() {
+        return performanceTokenRefreshMargin;
+    }
+
     private static String trimTrailingSlash(String s) {
         if (s == null || s.isBlank()) {
             return DEFAULT_BASE_URL;
@@ -156,6 +217,12 @@ public final class OzonClientConfig {
         private io.github.syttz.ozon4j.core.ratelimit.RateLimiter rateLimiter;
         private java.util.function.Supplier<String> tokenSupplier;
         private OkHttpClient okHttpClient;
+        private String performanceClientId;
+        private String performanceClientSecret;
+        private String performanceBaseUrl;
+        private OzonEnvironment performanceEnvironment;
+        private Duration performanceHttpTimeout = Duration.ofSeconds(30);
+        private Duration performanceTokenRefreshMargin = Duration.ofSeconds(60);
 
         public Builder baseUrl(String baseUrl) {
             this.baseUrl = baseUrl;
@@ -251,6 +318,42 @@ public final class OzonClientConfig {
          */
         public Builder tokenSupplier(java.util.function.Supplier<String> tokenSupplier) {
             this.tokenSupplier = tokenSupplier;
+            return this;
+        }
+
+        /** Performance API 的 client_id（与 Seller 的 clientId 不是同一套凭据）。 */
+        public Builder performanceClientId(String performanceClientId) {
+            this.performanceClientId = performanceClientId;
+            return this;
+        }
+
+        /** Performance API 的 client_secret（与 Seller 的 apiKey 不是同一套凭据）。 */
+        public Builder performanceClientSecret(String performanceClientSecret) {
+            this.performanceClientSecret = performanceClientSecret;
+            return this;
+        }
+
+        /** Performance API 地址；设置后优先于 performanceEnvironment。 */
+        public Builder performanceBaseUrl(String performanceBaseUrl) {
+            this.performanceBaseUrl = performanceBaseUrl;
+            return this;
+        }
+
+        /** Performance 环境（OZON / LOTMI）。 */
+        public Builder performanceEnvironment(OzonEnvironment performanceEnvironment) {
+            this.performanceEnvironment = performanceEnvironment;
+            return this;
+        }
+
+        /** Performance 单个 HTTP 请求超时（默认 30 秒）。 */
+        public Builder performanceHttpTimeout(Duration timeout) {
+            this.performanceHttpTimeout = timeout;
+            return this;
+        }
+
+        /** Performance 令牌过期前提前刷新的时间（默认 60 秒）。 */
+        public Builder performanceTokenRefreshMargin(Duration margin) {
+            this.performanceTokenRefreshMargin = margin;
             return this;
         }
 

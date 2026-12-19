@@ -1,4 +1,4 @@
-package io.github.syttz.ozon4j.performance.api.searchpromo.impl;
+package io.github.syttz.ozon4j.core.api.performance.searchpromo.impl;
 
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.http.OzonHttpClient;
@@ -19,7 +19,7 @@ import io.github.syttz.ozon4j.model.performance.searchpromo.ExtcampaignListSearc
 import io.github.syttz.ozon4j.model.performance.searchpromo.ExtcampaignListSearchPromoProductsResponseV2;
 import io.github.syttz.ozon4j.model.performance.searchpromo.ExtcampaignSetSearchPromoBidsRequestV2;
 import io.github.syttz.ozon4j.model.performance.searchpromo.ExtcampaignSetSearchPromoBidsResponseV2extcampaignSetSearchPromoBidsResponseV2;
-import io.github.syttz.ozon4j.performance.api.searchpromo.SearchPromoApi;
+import io.github.syttz.ozon4j.core.api.performance.searchpromo.SearchPromoApi;
 import java.io.IOException;
 
 /**

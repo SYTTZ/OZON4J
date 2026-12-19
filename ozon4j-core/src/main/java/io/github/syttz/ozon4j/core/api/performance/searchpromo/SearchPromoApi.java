@@ -1,4 +1,4 @@
-package io.github.syttz.ozon4j.performance.api.searchpromo;
+package io.github.syttz.ozon4j.core.api.performance.searchpromo;
 
 import io.github.syttz.ozon4j.core.error.OzonErrorException;
 import io.github.syttz.ozon4j.core.http.OzonHttpClient;

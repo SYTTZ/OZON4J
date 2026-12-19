@@ -11,7 +11,7 @@ Ozon Seller API 的客户端核心：门面 + 58 个子 Service + 4 种 HTTP 实
 <dependency>
     <groupId>io.github.syttz</groupId>
     <artifactId>ozon4j-core</artifactId>
-    <version>0.2.3</version>
+    <version>0.2.4</version>
 </dependency>
 ```
 
