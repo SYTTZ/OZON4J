@@ -112,7 +112,7 @@ GPG 会弹出密码输入框。成功后输出：
 | `0.2.1` | 2026-12-06 | 修复反引号内俄文枚举值未翻译（API 注释残留俄文） | `3c0f09ff-579a-40ea-ae75-cddb003bf1fe` |
 | `0.2.2` | 2026-12-16 | 新增 LOTMI 与 5 种限流算法；枚举改名 OZON / APACHE_HTTP；测试改为真实环境 | `67e26611-e910-42f2-968c-d5247f1be6b9` |
 | `0.2.3` | 2026-12-18 | 新增 Ozon Performance API（营销/广告）48 个接口 + OAuth2 自动令牌；starter 增加 `ozon.performance.*` 配置；修复自动配置注册文件包名 | `0a88cd67-a1b3-4580-a3a2-02a593b116a6` |
-| `0.2.4` | 2026-12-19 | Performance 合并进 OzonClient 门面：`client.seller()` / `client.performance()` 子类型；旧 PerformanceClient 保留为 @Deprecated 兼容；starter 统一为单个 OzonClient | 待填 |
+| `0.2.4` | 2026-12-19 | Performance 合并进 OzonClient 门面：`client.seller()` / `client.performance()` 子类型；旧 PerformanceClient 保留为 @Deprecated 兼容；starter 统一为单个 OzonClient | `9a2e6379-4371-400c-b62c-ec5b605c5722` |
 
 > **Maven Central 的版本不可变**：已发布的版本无法覆盖或删除，
 > 因此任何改动（包括删掉一个枚举常量）都必须发新版本。
