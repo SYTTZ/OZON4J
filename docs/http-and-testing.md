@@ -56,7 +56,7 @@ HttpClientKind type = c.getRequestType();
 ```java
 try (OzonSandbox sandbox = OzonSandbox.open()) {     // 自动读 ozon4j-test/sandbox.properties
     OzonClient client = sandbox.client();
-    System.out.println(client.sellerInfoApi().sellerInfo().getCompany().getName());
+    System.out.println(client.seller().sellerInfoApi().sellerInfo().getCompany().getName());
 }
 ```
 
@@ -86,7 +86,7 @@ class MyCategoryTest extends RealApiTestBase {
 
     @Test
     void categoryTree() throws Exception {
-        var tree = client.categoryAPIApi().getTree(
+        var tree = client.seller().categoryAPIApi().getTree(
                 V1GetTreeRequest.builder().build());
         assertFalse(tree.getResult().isEmpty());
     }

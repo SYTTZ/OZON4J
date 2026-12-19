@@ -1,7 +1,7 @@
 # CategoryAPI（类目属性与特征）
 
 > 类目属性与特征：该服务共 **5** 个接口。
-> Java 访问器：`client.categoryAPIApi()`
+> Java 访问器：`client.seller().categoryAPIApi()`
 
 ## 接口列表
 
@@ -38,7 +38,7 @@ io.github.syttz.ozon4j.model.categoryapi.V1GetTreeRequest request = io.github.sy
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.categoryapi.V1GetTreeResponse response = client.categoryAPIApi().getTree(request);
+io.github.syttz.ozon4j.model.categoryapi.V1GetTreeResponse response = client.seller().categoryAPIApi().getTree(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -91,7 +91,7 @@ io.github.syttz.ozon4j.model.categoryapi.V1GetAttributesRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.categoryapi.V1GetAttributesResponse response = client.categoryAPIApi().getAttributes(request);
+io.github.syttz.ozon4j.model.categoryapi.V1GetAttributesResponse response = client.seller().categoryAPIApi().getAttributes(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -147,7 +147,7 @@ io.github.syttz.ozon4j.model.categoryapi.V1GetAttributeValuesRequest request = i
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.categoryapi.V1GetAttributeValuesResponse response = client.categoryAPIApi().getAttributeValues(request);
+io.github.syttz.ozon4j.model.categoryapi.V1GetAttributeValuesResponse response = client.seller().categoryAPIApi().getAttributeValues(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -206,7 +206,7 @@ io.github.syttz.ozon4j.model.categoryapi.V1SearchAttributeValuesRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.categoryapi.V1SearchAttributeValuesResponse response = client.categoryAPIApi().searchAttributeValues(request);
+io.github.syttz.ozon4j.model.categoryapi.V1SearchAttributeValuesResponse response = client.seller().categoryAPIApi().searchAttributeValues(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -261,7 +261,7 @@ io.github.syttz.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoResponse response = client.categoryAPIApi().getProductPlacementZoneInfo(request);
+io.github.syttz.ozon4j.model.categoryapi.V1GetProductPlacementZoneInfoResponse response = client.seller().categoryAPIApi().getProductPlacementZoneInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

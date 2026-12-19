@@ -42,7 +42,7 @@ class ProductLifecycleRealTest extends RealApiTestBase {
             return;
         }
         try {
-            var result = client.productAPIApi().deleteProducts(
+            var result = client.seller().productAPIApi().deleteProducts(
                     Productv2DeleteProductsRequest.builder()
                             .products(List.of(DeleteProductsRequestProduct.builder()
                                     .offerId(offerId)
@@ -60,7 +60,7 @@ class ProductLifecycleRealTest extends RealApiTestBase {
     @DisplayName("新建商品 → 列表可见 → 删除")
     void createThenDelete() throws Exception {
         // ---- 1. 找一个可用的三级类目 ----
-        var tree = client.categoryAPIApi().getTree(V1GetTreeRequest.builder().build());
+        var tree = client.seller().categoryAPIApi().getTree(V1GetTreeRequest.builder().build());
         var top = tree.getResult().get(0);
         var second = top.getChildren().get(0);
         var third = second.getChildren().get(0);
@@ -85,7 +85,7 @@ class ProductLifecycleRealTest extends RealApiTestBase {
                 .images(List.of("https://ir.ozone.ru/s3/multimedia-1-t/wc1000/7127095705.jpg"))
                 .build();
 
-        var created = client.productAPIApi().importProductsV3(
+        var created = client.seller().productAPIApi().importProductsV3(
                 V3ImportProductsRequest.builder().items(List.of(item)).build());
 
         assertNotNull(created, "应返回导入结果");
@@ -97,7 +97,7 @@ class ProductLifecycleRealTest extends RealApiTestBase {
         Long productId = null;
         for (int i = 0; i < 15 && productId == null; i++) {
             Thread.sleep(2000);
-            var info = client.productAPIApi().getImportProductsInfo(
+            var info = client.seller().productAPIApi().getImportProductsInfo(
                     io.github.syttz.ozon4j.model.productapi.ProductGetImportProductsInfoRequest.builder()
                             .taskId(taskId)
                             .build());
@@ -119,7 +119,7 @@ class ProductLifecycleRealTest extends RealApiTestBase {
         assertTrue(productId > 0);
 
         // ---- 4. 列表接口可正常调用（新商品需审核，不保证立刻出现） ----
-        var list = client.productAPIApi().getProductList(
+        var list = client.seller().productAPIApi().getProductList(
                 Productv3GetProductListRequest.builder()
                         .filter(Productv3GetProductListRequestFilter.builder()
                                 .visibility(Productv3GetProductListRequestFilterFilterVisibility.ALL)
@@ -134,7 +134,7 @@ class ProductLifecycleRealTest extends RealApiTestBase {
                 found ? "已出现" : "尚未进入列表——新商品有审核期，属正常");
 
         // ---- 5. 删除（由 cleanup 完成，这里显式再删一次并断言） ----
-        var deleted = client.productAPIApi().deleteProducts(
+        var deleted = client.seller().productAPIApi().deleteProducts(
                 Productv2DeleteProductsRequest.builder()
                         .products(List.of(DeleteProductsRequestProduct.builder()
                                 .offerId(offerId)
@@ -149,7 +149,7 @@ class ProductLifecycleRealTest extends RealApiTestBase {
         System.out.printf("[%s] 商品已删除 offerId=%s%n", env(), offerId);
 
         // ---- 6. 删除后不可见 ----
-        var after = client.productAPIApi().getProductList(
+        var after = client.seller().productAPIApi().getProductList(
                 Productv3GetProductListRequest.builder()
                         .filter(Productv3GetProductListRequestFilter.builder()
                                 .visibility(Productv3GetProductListRequestFilterFilterVisibility.VISIBLE)

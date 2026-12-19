@@ -1,7 +1,7 @@
 # AnalyticsAPI（分析报表）
 
 > 分析报表：该服务共 **3** 个接口。
-> Java 访问器：`client.analyticsAPIApi()`
+> Java 访问器：`client.seller().analyticsAPIApi()`
 
 ## 接口列表
 
@@ -38,7 +38,7 @@ io.github.syttz.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseResponse response = client.analyticsAPIApi().analyticsGetStockOnWarehousesV2(request);
+io.github.syttz.ozon4j.model.analyticsapi.AnalyticsStockOnWarehouseResponse response = client.seller().analyticsAPIApi().analyticsGetStockOnWarehousesV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -97,7 +97,7 @@ io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksResponse response = client.analyticsAPIApi().stocksTurnover(request);
+io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsTurnoverStocksResponse response = client.seller().analyticsAPIApi().stocksTurnover(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -157,7 +157,7 @@ io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksRequest request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksResponse response = client.analyticsAPIApi().analyticsStocks(request);
+io.github.syttz.ozon4j.model.analyticsapi.V1AnalyticsStocksResponse response = client.seller().analyticsAPIApi().analyticsStocks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

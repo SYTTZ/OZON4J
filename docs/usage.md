@@ -32,7 +32,7 @@ long offset = 0;
 long pageSize = 1000;
 
 while (true) {
-    var response = client.fbsApi().getFbsPostingUnfulfilledList(
+    var response = client.seller().fbsApi().getFbsPostingUnfulfilledList(
             Postingv3GetFbsPostingUnfulfilledListRequest.builder()
                     .filter(Postingv3GetFbsPostingUnfulfilledListRequestFilter.builder()
                             .cutoffFrom(OffsetDateTime.now(ZoneOffset.UTC).minusDays(30))
@@ -56,7 +56,7 @@ while (true) {
 ```java
 String cursor = null;
 do {
-    var response = client.fbsApi().postingFbsUnfulfilledList(
+    var response = client.seller().fbsApi().postingFbsUnfulfilledList(
             Postingv4PostingFbsUnfulfilledListRequest.builder()
                     .filter(filter)
                     .limit(1000L)
@@ -88,8 +88,8 @@ client.post("/v1/some/action", request);
 ## 获取子 Service
 
 ```java
-FbsApi fbs = client.fbsApi();        // 57 个访问器之一
-// client.sellerInfoApi()、client.productAPIApi()、client.deliveryFBSApi() ...
+FbsApi fbs = client.seller().fbsApi();        // 57 个访问器之一
+// client.seller().sellerInfoApi()、client.seller().productAPIApi()、client.seller().deliveryFBSApi() ...
 ```
 
 完整列表见 [接口文档索引](api/README.md)。
@@ -118,7 +118,7 @@ MultipartBody form = MultipartBody.builder()
         .file("files", "cert.pdf", pdf)          // Content-Type 按扩展名推断
         .build();
 
-client.certificationAPIApi().productCertificateCreate(form);
+client.seller().certificationAPIApi().productCertificateCreate(form);
 ```
 
 多个文件用 `addFile`：
@@ -138,7 +138,7 @@ Ozon 有 10 个接口直接返回 PDF / PNG 二进制流。生成的方法是 `b
 拿到就是原始字节，直接写文件：
 
 ```java
-byte[] label = client.fbsApi().postingFBSPackageLabel(
+byte[] label = client.seller().fbsApi().postingFBSPackageLabel(
         PostingPostingFBSPackageLabelRequest.builder()
                 .postingNumber(List.of("12345-0001-1"))
                 .build());
@@ -190,10 +190,10 @@ var limits = client.performance().campaignApi().getLimitsList();
 
 ### Seller 子类型
 
-Seller 领域 Service 同样有一个子类型入口（与直接调用门面方法等价，二者都可用）：
+Seller 领域 Service 通过 `client.seller()` 子类型访问（门面上不再直接暴露这些方法）：
 
 ```java
-client.seller().sellerInfoApi().sellerInfo();   // 或 client.sellerInfoApi().sellerInfo()
+client.seller().sellerInfoApi().sellerInfo();
 ```
 
 ### 令牌自动管理

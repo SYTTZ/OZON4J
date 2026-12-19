@@ -19,7 +19,7 @@ class SellerInfoRealTest extends RealApiTestBase {
     @Test
     @DisplayName("认证有效，能拿到卖家资料")
     void sellerInfo() throws Exception {
-        var info = client.sellerInfoApi().sellerInfo();
+        var info = client.seller().sellerInfoApi().sellerInfo();
 
         assertNotNull(info, "应返回卖家信息");
         assertNotNull(info.getCompany(), "应包含 company");
@@ -35,7 +35,7 @@ class SellerInfoRealTest extends RealApiTestBase {
     @Test
     @DisplayName("账户是跨境卖家（CNY / CHN）")
     void accountIsCrossBorder() throws Exception {
-        var company = client.sellerInfoApi().sellerInfo().getCompany();
+        var company = client.seller().sellerInfoApi().sellerInfo().getCompany();
 
         // LOTMI 是中国跨境平台，币种应为 CNY
         assertNotNull(company.getCurrency());
@@ -46,7 +46,7 @@ class SellerInfoRealTest extends RealApiTestBase {
     @Test
     @DisplayName("API Key 角色可解析")
     void apiKeyRoles() throws Exception {
-        var roles = client.apIkeyApi().rolesByToken();
+        var roles = client.seller().apIkeyApi().rolesByToken();
         assertNotNull(roles, "应返回角色信息");
         System.out.printf("[%s] API Key 角色查询成功%n", env());
     }
@@ -54,7 +54,7 @@ class SellerInfoRealTest extends RealApiTestBase {
     @Test
     @DisplayName("卖家评级可解析")
     void sellerRating() throws Exception {
-        var summary = client.sellerRatingApi().ratingSummaryV1(
+        var summary = client.seller().sellerRatingApi().ratingSummaryV1(
                 io.github.syttz.ozon4j.model.pricingstrategy.V1Empty.builder().build());
         assertNotNull(summary, "应返回评级摘要");
         System.out.printf("[%s] 评级摘要查询成功%n", env());

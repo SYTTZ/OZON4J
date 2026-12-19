@@ -1,7 +1,7 @@
 # DeliveryrFBS（rFBS 发货单）
 
 > rFBS 发货单：该服务共 **7** 个接口。
-> Java 访问器：`client.deliveryrFBSApi()`
+> Java 访问器：`client.seller().deliveryrFBSApi()`
 
 ## 接口列表
 
@@ -40,7 +40,7 @@ io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingTrackingNumberSetRequ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingTrackingNumberSet(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.seller().deliveryrFBSApi().fbsPostingTrackingNumberSet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -95,7 +95,7 @@ io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveringRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingDelivering(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.seller().deliveryrFBSApi().fbsPostingDelivering(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -150,7 +150,7 @@ io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingLastMileRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingLastMile(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.seller().deliveryrFBSApi().fbsPostingLastMile(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -205,7 +205,7 @@ io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingDeliveredRequest requ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.deliveryrFBSApi().fbsPostingDelivered(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.PostingFbsPostingMoveStatusResponse response = client.seller().deliveryrFBSApi().fbsPostingDelivered(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -260,7 +260,7 @@ io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictions
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsResponse response = client.deliveryrFBSApi().postingTimeslotChangeRestrictions(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotChangeRestrictionsResponse response = client.seller().deliveryrFBSApi().postingTimeslotChangeRestrictions(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -316,7 +316,7 @@ io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetResponse response = client.deliveryrFBSApi().setPostingTimeslot(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.V1PostingFbsTimeslotSetResponse response = client.seller().deliveryrFBSApi().setPostingTimeslot(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -373,7 +373,7 @@ io.github.syttz.ozon4j.model.deliveryrfbs.V1SetPostingCutoffRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryrfbs.V1SetPostingCutoffResponse response = client.deliveryrFBSApi().setPostingCutoff(request);
+io.github.syttz.ozon4j.model.deliveryrfbs.V1SetPostingCutoffResponse response = client.seller().deliveryrFBSApi().setPostingCutoff(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

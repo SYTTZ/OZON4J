@@ -1,7 +1,7 @@
 # Prices&StocksAPI（商品价格与库存）
 
 > 商品价格与库存：该服务共 **12** 个接口。
-> Java 访问器：`client.pricesStocksAPIApi()`
+> Java 访问器：`client.seller().pricesStocksAPIApi()`
 
 ## 接口列表
 
@@ -45,7 +45,7 @@ io.github.syttz.ozon4j.model.pricesstocks.Productv2ProductsStocksRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.Productv2ProductsStocksResponse response = client.pricesStocksAPIApi().productsStocksV2(request);
+io.github.syttz.ozon4j.model.pricesstocks.Productv2ProductsStocksResponse response = client.seller().pricesStocksAPIApi().productsStocksV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -102,7 +102,7 @@ io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksResponse response = client.pricesStocksAPIApi().getProductInfoStocks(request);
+io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksResponse response = client.seller().pricesStocksAPIApi().getProductInfoStocks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -158,7 +158,7 @@ io.github.syttz.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehou
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboResponse response = client.pricesStocksAPIApi().getProductInfoStocksByWarehouseFbo(request);
+io.github.syttz.ozon4j.model.pricesstocks.Productv1GetProductInfoStocksByWarehouseFboResponse response = client.seller().pricesStocksAPIApi().getProductInfoStocksByWarehouseFbo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -214,7 +214,7 @@ io.github.syttz.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksResponse response = client.pricesStocksAPIApi().productInfoWarehouseStocks(request);
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductInfoWarehouseStocksResponse response = client.seller().pricesStocksAPIApi().productInfoWarehouseStocks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -268,7 +268,7 @@ io.github.syttz.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWareho
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsResponse response = client.pricesStocksAPIApi().productStocksByWarehouseFbs(request);
+io.github.syttz.ozon4j.model.pricesstocks.Productsv1GetProductInfoStocksByWarehouseFbsResponse response = client.seller().pricesStocksAPIApi().productStocksByWarehouseFbs(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -327,7 +327,7 @@ io.github.syttz.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsRe
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsResponseV2 response = client.pricesStocksAPIApi().getProductInfoStocksByWarehouseFbsV2(request);
+io.github.syttz.ozon4j.model.pricesstocks.V2GetProductInfoStocksByWarehouseFbsResponseV2 response = client.seller().pricesStocksAPIApi().getProductInfoStocksByWarehouseFbsV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -385,7 +385,7 @@ io.github.syttz.ozon4j.model.pricesstocks.ProductImportProductsPricesRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.ProductImportProductsPricesResponse response = client.pricesStocksAPIApi().importProductsPrices(request);
+io.github.syttz.ozon4j.model.pricesstocks.ProductImportProductsPricesResponse response = client.seller().pricesStocksAPIApi().importProductsPrices(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -440,7 +440,7 @@ io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerUpdateRequest requ
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.pricesStocksAPIApi().actionTimerUpdate(request);
+OzonHttpClient.Empty response = client.seller().pricesStocksAPIApi().actionTimerUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -487,7 +487,7 @@ io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerStatusRequest requ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerStatusResponse response = client.pricesStocksAPIApi().actionTimerStatus(request);
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductActionTimerStatusResponse response = client.seller().pricesStocksAPIApi().actionTimerStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -540,7 +540,7 @@ io.github.syttz.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Response response = client.pricesStocksAPIApi().getProductInfoPrices(request);
+io.github.syttz.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Response response = client.seller().pricesStocksAPIApi().getProductInfoPrices(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -597,7 +597,7 @@ io.github.syttz.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedRequest requ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedResponse response = client.pricesStocksAPIApi().getProductInfoDiscounted(request);
+io.github.syttz.ozon4j.model.pricesstocks.V1GetProductInfoDiscountedResponse response = client.seller().pricesStocksAPIApi().getProductInfoDiscounted(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -653,7 +653,7 @@ io.github.syttz.ozon4j.model.pricesstocks.V1ProductUpdateDiscountRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricesstocks.V1ProductUpdateDiscountResponse response = client.pricesStocksAPIApi().productUpdateDiscount(request);
+io.github.syttz.ozon4j.model.pricesstocks.V1ProductUpdateDiscountResponse response = client.seller().pricesStocksAPIApi().productUpdateDiscount(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

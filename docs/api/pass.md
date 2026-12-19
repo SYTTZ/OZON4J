@@ -1,7 +1,7 @@
 # Pass（通行证（自提预约））
 
 > 通行证（自提预约）：该服务共 **7** 个接口。
-> Java 访问器：`client.passApi()`
+> Java 访问器：`client.seller().passApi()`
 
 ## 接口列表
 
@@ -42,7 +42,7 @@ io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassListRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassListResponse response = client.passApi().passList(request);
+io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassListResponse response = client.seller().passApi().passList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -96,7 +96,7 @@ io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateRequest reques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateResponse response = client.passApi().carriagePassCreate(request);
+io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassCreateResponse response = client.seller().passApi().carriagePassCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -149,7 +149,7 @@ io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassUpdateRequest reques
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.passApi().carriagePassUpdate(request);
+OzonHttpClient.Empty response = client.seller().passApi().carriagePassUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -198,7 +198,7 @@ io.github.syttz.ozon4j.model.pass.SellerSellerAPIArrivalPassDeleteRequest reques
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.passApi().carriagePassDelete(request);
+OzonHttpClient.Empty response = client.seller().passApi().carriagePassDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -246,7 +246,7 @@ io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassCreateRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassCreateResponse response = client.passApi().returnPassCreate(request);
+io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassCreateResponse response = client.seller().passApi().returnPassCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -297,7 +297,7 @@ io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassUpdateRequest request = 
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.passApi().returnPassUpdate(request);
+OzonHttpClient.Empty response = client.seller().passApi().returnPassUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -344,7 +344,7 @@ io.github.syttz.ozon4j.model.pass.ArrivalpassArrivalPassDeleteRequest request = 
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.passApi().returnPassDelete(request);
+OzonHttpClient.Empty response = client.seller().passApi().returnPassDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

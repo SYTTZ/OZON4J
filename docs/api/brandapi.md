@@ -1,7 +1,7 @@
 # BrandAPI（品牌证书）
 
 > 品牌证书：该服务共 **1** 个接口。
-> Java 访问器：`client.brandAPIApi()`
+> Java 访问器：`client.seller().brandAPIApi()`
 
 ## 接口列表
 
@@ -35,7 +35,7 @@ io.github.syttz.ozon4j.model.brandapi.BrandBrandCompanyCertificationListRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.brandapi.BrandBrandCompanyCertificationListResponse response = client.brandAPIApi().brandCompanyCertificationList(request);
+io.github.syttz.ozon4j.model.brandapi.BrandBrandCompanyCertificationListResponse response = client.seller().brandAPIApi().brandCompanyCertificationList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

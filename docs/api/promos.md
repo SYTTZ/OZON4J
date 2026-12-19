@@ -1,7 +1,7 @@
 # Promos（促销活动）
 
 > 促销活动：该服务共 **16** 个接口。
-> Java 访问器：`client.promosApi()`
+> Java 访问器：`client.seller().promosApi()`
 
 ## 接口列表
 
@@ -44,7 +44,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.promos.SellerapiGetSellerActionsV1Response response = client.promosApi().promos();
+io.github.syttz.ozon4j.model.promos.SellerapiGetSellerActionsV1Response response = client.seller().promosApi().promos();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -89,7 +89,7 @@ io.github.syttz.ozon4j.model.promos.SellerapiGetSellerProductV1Request request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.SellerapiGetSellerProductV1Response response = client.promosApi().promosCandidates(request);
+io.github.syttz.ozon4j.model.promos.SellerapiGetSellerProductV1Response response = client.seller().promosApi().promosCandidates(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -144,7 +144,7 @@ io.github.syttz.ozon4j.model.promos.Actionsv2ActionsCandidatesRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.Actionsv2ActionsCandidatesResponse response = client.promosApi().actionsCandidates(request);
+io.github.syttz.ozon4j.model.promos.Actionsv2ActionsCandidatesResponse response = client.seller().promosApi().actionsCandidates(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -203,7 +203,7 @@ io.github.syttz.ozon4j.model.promos.SellerapiGetSellerProductV1Request request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.SellerapiGetSellerProductV1Response response = client.promosApi().promosProducts(request);
+io.github.syttz.ozon4j.model.promos.SellerapiGetSellerProductV1Response response = client.seller().promosApi().promosProducts(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -258,7 +258,7 @@ io.github.syttz.ozon4j.model.promos.Actionsv2ActionsProductsRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.Actionsv2ActionsProductsResponse response = client.promosApi().actionsProducts(request);
+io.github.syttz.ozon4j.model.promos.Actionsv2ActionsProductsResponse response = client.seller().promosApi().actionsProducts(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -316,7 +316,7 @@ io.github.syttz.ozon4j.model.promos.SellerapiActivateProductV1Request request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.SellerapiProductV1Response response = client.promosApi().promosProductsActivate(request);
+io.github.syttz.ozon4j.model.promos.SellerapiProductV1Response response = client.seller().promosApi().promosProductsActivate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -369,7 +369,7 @@ io.github.syttz.ozon4j.model.promos.Actionsv1ActionsProductsUpdateRequest reques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.Actionsv1ActionsProductsUpdateResponse response = client.promosApi().actionsProductsUpdate(request);
+io.github.syttz.ozon4j.model.promos.Actionsv1ActionsProductsUpdateResponse response = client.seller().promosApi().actionsProductsUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -426,7 +426,7 @@ io.github.syttz.ozon4j.model.promos.SellerapiProductIDsV1Request request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.SellerapiProductV1ResponseDeactivate response = client.promosApi().promosProductsDeactivate(request);
+io.github.syttz.ozon4j.model.promos.SellerapiProductV1ResponseDeactivate response = client.seller().promosApi().promosProductsDeactivate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -479,7 +479,7 @@ io.github.syttz.ozon4j.model.promos.Actionsv2ActionsProductsDeactivateRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.Actionsv2ActionsProductsDeactivateResponse response = client.promosApi().actionsProductsDeactivate(request);
+io.github.syttz.ozon4j.model.promos.Actionsv2ActionsProductsDeactivateResponse response = client.seller().promosApi().actionsProductsDeactivate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -537,7 +537,7 @@ io.github.syttz.ozon4j.model.promos.V1GetDiscountTaskListRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.V1GetDiscountTaskListResponse response = client.promosApi().task_list(request);
+io.github.syttz.ozon4j.model.promos.V1GetDiscountTaskListResponse response = client.seller().promosApi().task_list(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -590,7 +590,7 @@ io.github.syttz.ozon4j.model.promos.V1ApproveDiscountTasksRequest request = io.g
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.V1ApproveDeclineDiscountTasksResponse response = client.promosApi().task_approve(request);
+io.github.syttz.ozon4j.model.promos.V1ApproveDeclineDiscountTasksResponse response = client.seller().promosApi().task_approve(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -641,7 +641,7 @@ io.github.syttz.ozon4j.model.promos.V1DeclineDiscountTasksRequest request = io.g
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.V1ApproveDeclineDiscountTasksResponse response = client.promosApi().task_decline(request);
+io.github.syttz.ozon4j.model.promos.V1ApproveDeclineDiscountTasksResponse response = client.seller().promosApi().task_decline(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -695,7 +695,7 @@ io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsListRequest r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsListResponse response = client.promosApi().actionsAutoAddProductsListV2(request);
+io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsListResponse response = client.seller().promosApi().actionsAutoAddProductsListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -756,7 +756,7 @@ io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsCandidatesReq
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsCandidatesResponse response = client.promosApi().actionsAutoAddProductsCandidatesV2(request);
+io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsCandidatesResponse response = client.seller().promosApi().actionsAutoAddProductsCandidatesV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -816,7 +816,7 @@ io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsDeleteRequest
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsDeleteResponse response = client.promosApi().actionsAutoAddProductsDeleteV2(request);
+io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsDeleteResponse response = client.seller().promosApi().actionsAutoAddProductsDeleteV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -875,7 +875,7 @@ io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsUpdateRequest
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsUpdateResponse response = client.promosApi().actionsAutoAddProductsUpdateV2(request);
+io.github.syttz.ozon4j.model.promos.Actionsv2ActionsAutoAddProductsUpdateResponse response = client.seller().promosApi().actionsAutoAddProductsUpdateV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

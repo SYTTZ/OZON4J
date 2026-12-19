@@ -1,7 +1,7 @@
 # FBS&rFBSMarks（FBS/rFBS 标记码）
 
 > FBS/rFBS 标记码：该服务共 **7** 个接口。
-> Java 访问器：`client.fbsrfbsMarksApi()`
+> Java 访问器：`client.seller().fbsrfbsMarksApi()`
 
 ## 接口列表
 
@@ -42,7 +42,7 @@ io.github.syttz.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Request request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Response response = client.fbsrfbsMarksApi().shipFbsPostingV4(request);
+io.github.syttz.ozon4j.model.fbsr.Fbsv4FbsPostingShipV4Response response = client.seller().fbsrfbsMarksApi().shipFbsPostingV4(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -96,7 +96,7 @@ io.github.syttz.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Request request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Response response = client.fbsrfbsMarksApi().shipFbsPostingPackage(request);
+io.github.syttz.ozon4j.model.fbsr.V4FbsPostingShipPackageV4Response response = client.seller().fbsrfbsMarksApi().shipFbsPostingPackage(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -150,7 +150,7 @@ io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarSetV6Request reques
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.fbsrfbsMarksApi().fbsPostingProductExemplarSetV6(request);
+OzonHttpClient.Empty response = client.seller().fbsrfbsMarksApi().fbsPostingProductExemplarSetV6(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -203,7 +203,7 @@ io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Reques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Response response = client.fbsrfbsMarksApi().fbsPostingProductExemplarCreateOrGetV6(request);
+io.github.syttz.ozon4j.model.fbsr.V6FbsPostingProductExemplarCreateOrGetV6Response response = client.seller().fbsrfbsMarksApi().fbsPostingProductExemplarCreateOrGetV6(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -254,7 +254,7 @@ io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Request req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Response response = client.fbsrfbsMarksApi().fbsPostingProductExemplarStatusV5(request);
+io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarStatusV5Response response = client.seller().fbsrfbsMarksApi().fbsPostingProductExemplarStatusV5(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -306,7 +306,7 @@ io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Request r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Response response = client.fbsrfbsMarksApi().fbsPostingProductExemplarValidateV5(request);
+io.github.syttz.ozon4j.model.fbsr.V5FbsPostingProductExemplarValidateV5Response response = client.seller().fbsrfbsMarksApi().fbsPostingProductExemplarValidateV5(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -358,7 +358,7 @@ io.github.syttz.ozon4j.model.fbsr.V1FbsPostingProductExemplarUpdateRequest reque
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.fbsrfbsMarksApi().fbsPostingProductExemplarUpdate(request);
+OzonHttpClient.Empty response = client.seller().fbsrfbsMarksApi().fbsPostingProductExemplarUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

@@ -120,7 +120,7 @@ public class SellerService {
     private final OzonClient client;
 
     public String companyName() throws OzonErrorException {
-        return client.sellerInfoApi().sellerInfo().getCompany().getName();
+        return client.seller().sellerInfoApi().sellerInfo().getCompany().getName();
     }
 }
 ```

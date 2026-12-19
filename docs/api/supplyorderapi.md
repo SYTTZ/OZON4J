@@ -1,7 +1,7 @@
 # SupplyOrderAPI（FBO 供货单与单据）
 
 > FBO 供货单与单据：该服务共 **4** 个接口。
-> Java 访问器：`client.supplyOrderAPIApi()`
+> Java 访问器：`client.seller().supplyOrderAPIApi()`
 
 ## 接口列表
 
@@ -37,7 +37,7 @@ io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetRe
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetResponse response = client.supplyOrderAPIApi().supplyOrderActSummaryGet(request);
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActSummaryGetResponse response = client.seller().supplyOrderAPIApi().supplyOrderActSummaryGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -92,7 +92,7 @@ io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetRe
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetResponse response = client.supplyOrderAPIApi().supplyOrderActProductGet(request);
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActProductGetResponse response = client.seller().supplyOrderAPIApi().supplyOrderActProductGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -147,7 +147,7 @@ io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptReques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptResponse response = client.supplyOrderAPIApi().supplyOrderActAccept(request);
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptResponse response = client.seller().supplyOrderAPIApi().supplyOrderActAccept(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -202,7 +202,7 @@ io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatus
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusResponse response = client.supplyOrderAPIApi().supplyOrderActAcceptStatus(request);
+io.github.syttz.ozon4j.model.supplyorder.Supplyorderv1SupplyOrderActAcceptStatusResponse response = client.seller().supplyOrderAPIApi().supplyOrderActAcceptStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

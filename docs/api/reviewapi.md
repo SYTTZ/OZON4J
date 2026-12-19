@@ -1,7 +1,7 @@
 # ReviewAPI（商品评价）
 
 > 商品评价：该服务共 **12** 个接口。
-> Java 访问器：`client.reviewAPIApi()`
+> Java 访问器：`client.seller().reviewAPIApi()`
 
 ## 接口列表
 
@@ -48,7 +48,7 @@ io.github.syttz.ozon4j.model.reviewapi.V1CommentCreateRequest request = io.githu
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapi.V1CommentCreateResponse response = client.reviewAPIApi().commentCreate(request);
+io.github.syttz.ozon4j.model.reviewapi.V1CommentCreateResponse response = client.seller().reviewAPIApi().commentCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -102,7 +102,7 @@ io.github.syttz.ozon4j.model.reviewapi.V1CommentDeleteRequest request = io.githu
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.reviewAPIApi().commentDelete(request);
+OzonHttpClient.Empty response = client.seller().reviewAPIApi().commentDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -154,7 +154,7 @@ io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewCommentDeleteV2Request requ
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.reviewAPIApi().reviewCommentDeleteV2(request);
+OzonHttpClient.Empty response = client.seller().reviewAPIApi().reviewCommentDeleteV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -209,7 +209,7 @@ io.github.syttz.ozon4j.model.reviewapi.V1CommentListRequest request = io.github.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapi.V1CommentListResponse response = client.reviewAPIApi().commentList(request);
+io.github.syttz.ozon4j.model.reviewapi.V1CommentListResponse response = client.seller().reviewAPIApi().commentList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -265,7 +265,7 @@ io.github.syttz.ozon4j.model.reviewapi.V1ReviewChangeStatusRequest request = io.
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.reviewAPIApi().reviewChangeStatus(request);
+OzonHttpClient.Empty response = client.seller().reviewAPIApi().reviewChangeStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -318,7 +318,7 @@ io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewChangeStatusV2Request reque
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.reviewAPIApi().reviewChangeStatusV2(request);
+OzonHttpClient.Empty response = client.seller().reviewAPIApi().reviewChangeStatusV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -365,7 +365,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.reviewapi.V1ReviewCountResponse response = client.reviewAPIApi().reviewCount();
+io.github.syttz.ozon4j.model.reviewapi.V1ReviewCountResponse response = client.seller().reviewAPIApi().reviewCount();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -403,7 +403,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewCountV2Response response = client.reviewAPIApi().reviewCountV2();
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewCountV2Response response = client.seller().reviewAPIApi().reviewCountV2();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -450,7 +450,7 @@ io.github.syttz.ozon4j.model.reviewapi.V1ReviewInfoRequest request = io.github.s
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapi.V1ReviewInfoResponse response = client.reviewAPIApi().reviewInfo(request);
+io.github.syttz.ozon4j.model.reviewapi.V1ReviewInfoResponse response = client.seller().reviewAPIApi().reviewInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -501,7 +501,7 @@ io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Request request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Response response = client.reviewAPIApi().reviewInfoV2(request);
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewInfoV2Response response = client.seller().reviewAPIApi().reviewInfoV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -559,7 +559,7 @@ io.github.syttz.ozon4j.model.reviewapi.V1ReviewListRequest request = io.github.s
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapi.V1ReviewListResponse response = client.reviewAPIApi().reviewList(request);
+io.github.syttz.ozon4j.model.reviewapi.V1ReviewListResponse response = client.seller().reviewAPIApi().reviewList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -616,7 +616,7 @@ io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2Request request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2Response response = client.reviewAPIApi().reviewListV2(request);
+io.github.syttz.ozon4j.model.reviewapi.Reviewv2ReviewListV2Response response = client.seller().reviewAPIApi().reviewListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

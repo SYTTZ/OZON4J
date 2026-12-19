@@ -1,7 +1,7 @@
 # SellerRating（卖家评级）
 
 > 卖家评级：该服务共 **4** 个接口。
-> Java 访问器：`client.sellerRatingApi()`
+> Java 访问器：`client.seller().sellerRatingApi()`
 
 ## 接口列表
 
@@ -32,7 +32,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.sellerrating.V1RatingSummaryV1Response response = client.sellerRatingApi().ratingSummaryV1();
+io.github.syttz.ozon4j.model.sellerrating.V1RatingSummaryV1Response response = client.seller().sellerRatingApi().ratingSummaryV1();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -78,7 +78,7 @@ io.github.syttz.ozon4j.model.sellerrating.V1RatingHistoryV1Request request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.sellerrating.V1RatingHistoryV1Response response = client.sellerRatingApi().ratingHistoryV1(request);
+io.github.syttz.ozon4j.model.sellerrating.V1RatingHistoryV1Response response = client.seller().sellerRatingApi().ratingHistoryV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -127,7 +127,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.sellerrating.V1GetFBSRatingIndexInfoV1Response response = client.sellerRatingApi().getFBSRatingIndexInfoV1();
+io.github.syttz.ozon4j.model.sellerrating.V1GetFBSRatingIndexInfoV1Response response = client.seller().sellerRatingApi().getFBSRatingIndexInfoV1();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -172,7 +172,7 @@ io.github.syttz.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Response response = client.sellerRatingApi().listFBSRatingIndexPostingsV1(request);
+io.github.syttz.ozon4j.model.sellerrating.V1ListFBSRatingIndexPostingsV1Response response = client.seller().sellerRatingApi().listFBSRatingIndexPostingsV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

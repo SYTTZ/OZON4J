@@ -1,7 +1,7 @@
 # OrderAPI（订单）
 
 > 订单：该服务共 **5** 个接口。
-> Java 访问器：`client.orderAPIApi()`
+> Java 访问器：`client.seller().orderAPIApi()`
 
 ## 接口列表
 
@@ -40,7 +40,7 @@ io.github.syttz.ozon4j.model.orderapi.V1OrderCancelRequest request = io.github.s
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderapi.V1OrderCancelResponse response = client.orderAPIApi().orderCancel(request);
+io.github.syttz.ozon4j.model.orderapi.V1OrderCancelResponse response = client.seller().orderAPIApi().orderCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -93,7 +93,7 @@ io.github.syttz.ozon4j.model.orderapi.V1OrderCancelCheckRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderapi.V1OrderCancelCheckResponse response = client.orderAPIApi().orderCancelCheck(request);
+io.github.syttz.ozon4j.model.orderapi.V1OrderCancelCheckResponse response = client.seller().orderAPIApi().orderCancelCheck(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -144,7 +144,7 @@ io.github.syttz.ozon4j.model.orderapi.V1OrderCancelStatusRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderapi.V1OrderCancelStatusResponse response = client.orderAPIApi().orderCancelStatus(request);
+io.github.syttz.ozon4j.model.orderapi.V1OrderCancelStatusResponse response = client.seller().orderAPIApi().orderCancelStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -198,7 +198,7 @@ io.github.syttz.ozon4j.model.orderapi.V1OrderCreateRequest request = io.github.s
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderapi.V1OrderCreateResponse response = client.orderAPIApi().orderCreate(request);
+io.github.syttz.ozon4j.model.orderapi.V1OrderCreateResponse response = client.seller().orderAPIApi().orderCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -253,7 +253,7 @@ io.github.syttz.ozon4j.model.orderapi.Orderv1OrderCodeGetRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderapi.Orderv1OrderCodeGetResponse response = client.orderAPIApi().orderCodeGet(request);
+io.github.syttz.ozon4j.model.orderapi.Orderv1OrderCodeGetResponse response = client.seller().orderAPIApi().orderCodeGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

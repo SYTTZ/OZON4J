@@ -214,13 +214,18 @@ public final class OzonApiSweeper {
 
     private List<Invocation> collectMethods() {
         Map<String, Invocation> uniq = new LinkedHashMap<>();
-        for (Method svcMethod : OzonClient.class.getMethods()) {
+        // 门面的领域服务已归到 seller() 子类型下，遍历 SellerClient 的方法
+        Object seller = client.seller();
+        for (Method svcMethod : seller.getClass().getMethods()) {
+            if (!svcMethod.getName().endsWith("Api")) {
+                continue;
+            }
             if (svcMethod.getParameterCount() != 0) {
                 continue;
             }
             Object svc;
             try {
-                svc = svcMethod.invoke(client);
+                svc = svcMethod.invoke(seller);
             } catch (Exception e) {
                 continue;
             }
@@ -357,7 +362,7 @@ public final class OzonApiSweeper {
     private Map<String, Object> harvest() {
         Map<String, Object> known = new LinkedHashMap<>();
         try {
-            var tree = client.categoryAPIApi().getTree(
+            var tree = client.seller().categoryAPIApi().getTree(
                     io.github.syttz.ozon4j.model.categoryapi.V1GetTreeRequest.builder().build());
             if (tree != null && tree.getResult() != null && !tree.getResult().isEmpty()) {
                 var top = tree.getResult().get(0);

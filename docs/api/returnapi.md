@@ -1,7 +1,7 @@
 # ReturnAPI（退货运输）
 
 > 退货运输：该服务共 **8** 个接口。
-> Java 访问器：`client.returnAPIApi()`
+> Java 访问器：`client.seller().returnAPIApi()`
 
 ## 接口列表
 
@@ -42,7 +42,7 @@ io.github.syttz.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoResponse response = client.returnAPIApi().returnsCompanyFBSInfo(request);
+io.github.syttz.ozon4j.model.returnapi.V1ReturnsCompanyFbsInfoResponse response = client.seller().returnAPIApi().returnsCompanyFBSInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -89,7 +89,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.returnapi.V1GiveoutIsEnabledResponse response = client.returnAPIApi().giveoutIsEnabled();
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutIsEnabledResponse response = client.seller().returnAPIApi().giveoutIsEnabled();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -133,7 +133,7 @@ io.github.syttz.ozon4j.model.returnapi.V1GiveoutListRequest request = io.github.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.returnapi.V1GiveoutListResponse response = client.returnAPIApi().giveoutList(request);
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutListResponse response = client.seller().returnAPIApi().giveoutList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -185,7 +185,7 @@ io.github.syttz.ozon4j.model.returnapi.V1GiveoutInfoRequest request = io.github.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.returnapi.V1GiveoutInfoResponse response = client.returnAPIApi().giveoutInfo(request);
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutInfoResponse response = client.seller().returnAPIApi().giveoutInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -231,7 +231,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.returnapi.V1GiveoutGetBarcodeResponse response = client.returnAPIApi().giveoutGetBarcode();
+io.github.syttz.ozon4j.model.returnapi.V1GiveoutGetBarcodeResponse response = client.seller().returnAPIApi().giveoutGetBarcode();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -269,7 +269,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-String（Base64） response = client.returnAPIApi().giveoutGetPDF();
+String（Base64） response = client.seller().returnAPIApi().giveoutGetPDF();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -307,7 +307,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-String（Base64） response = client.returnAPIApi().giveoutGetPNG();
+String（Base64） response = client.seller().returnAPIApi().giveoutGetPNG();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -345,7 +345,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-String（Base64） response = client.returnAPIApi().giveoutBarcodeReset();
+String（Base64） response = client.seller().returnAPIApi().giveoutBarcodeReset();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

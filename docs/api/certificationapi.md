@@ -1,7 +1,7 @@
 # CertificationAPI（商品质量证书）
 
 > 商品质量证书：该服务共 **19** 个接口。
-> Java 访问器：`client.certificationAPIApi()`
+> Java 访问器：`client.seller().certificationAPIApi()`
 
 ## 接口列表
 
@@ -47,7 +47,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.certificationapi.ProductProductCertificateAccordanceTypesResponse response = client.certificationAPIApi().productCertificateAccordanceTypes();
+io.github.syttz.ozon4j.model.certificationapi.ProductProductCertificateAccordanceTypesResponse response = client.seller().certificationAPIApi().productCertificateAccordanceTypes();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -89,7 +89,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.certificationapi.V2ProductCertificateAccordanceTypesResponse response = client.certificationAPIApi().certificateAccordanceTypes();
+io.github.syttz.ozon4j.model.certificationapi.V2ProductCertificateAccordanceTypesResponse response = client.seller().certificationAPIApi().certificateAccordanceTypes();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -127,7 +127,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.certificationapi.ProductProductCertificateTypesResponse response = client.certificationAPIApi().productCertificateTypes();
+io.github.syttz.ozon4j.model.certificationapi.ProductProductCertificateTypesResponse response = client.seller().certificationAPIApi().productCertificateTypes();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -175,7 +175,7 @@ io.github.syttz.ozon4j.model.certificationapi.V2ProductCertificationListRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.V2ProductCertificationListResponse response = client.certificationAPIApi().productCertificationList(request);
+io.github.syttz.ozon4j.model.certificationapi.V2ProductCertificationListResponse response = client.seller().certificationAPIApi().productCertificationList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -228,7 +228,7 @@ io.github.syttz.ozon4j.model.certificationapi.ProductProductCertificationListReq
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.ProductProductCertificationListResponse response = client.certificationAPIApi().v1ProductCertificationList(request);
+io.github.syttz.ozon4j.model.certificationapi.ProductProductCertificationListResponse response = client.seller().certificationAPIApi().v1ProductCertificationList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -279,7 +279,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateOptionsResponse response = client.certificationAPIApi().productCertificateOptions();
+io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateOptionsResponse response = client.seller().certificationAPIApi().productCertificateOptions();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -326,7 +326,7 @@ io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateParamsResponse response = client.certificationAPIApi().productCertificateParams(request);
+io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateParamsResponse response = client.seller().certificationAPIApi().productCertificateParams(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -384,7 +384,7 @@ Object request = Object.builder()
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.certificationAPIApi().productCertificateCreate(request);
+OzonHttpClient.Empty response = client.seller().certificationAPIApi().productCertificateCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -445,7 +445,7 @@ io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateC
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateCreateResponse response = client.certificationAPIApi().productCertificateCreate(request);
+io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateCreateResponse response = client.seller().certificationAPIApi().productCertificateCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -502,7 +502,7 @@ io.github.syttz.ozon4j.model.certificationapi.ProductProductCertificateBindReque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.productapi.ProductBooleanResponse response = client.certificationAPIApi().productCertificateBind(request);
+io.github.syttz.ozon4j.model.productapi.ProductBooleanResponse response = client.seller().certificationAPIApi().productCertificateBind(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -559,7 +559,7 @@ io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateDeleteRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateDeleteResponse response = client.certificationAPIApi().certificateDelete(request);
+io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateDeleteResponse response = client.seller().certificationAPIApi().certificateDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -610,7 +610,7 @@ io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateInfoRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateInfoResponse response = client.certificationAPIApi().certificateInfo(request);
+io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateInfoResponse response = client.seller().certificationAPIApi().certificateInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -664,7 +664,7 @@ io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateListRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateListResponse response = client.certificationAPIApi().certificateList(request);
+io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateListResponse response = client.seller().certificationAPIApi().certificateList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -714,7 +714,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateProductStatusListResponse response = client.certificationAPIApi().productStatusList();
+io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateProductStatusListResponse response = client.seller().certificationAPIApi().productStatusList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -760,7 +760,7 @@ io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateProductsListV2Response response = client.certificationAPIApi().productCertificateProductsListV2(request);
+io.github.syttz.ozon4j.model.certificationapi.Certificationv2ProductCertificateProductsListV2Response response = client.seller().certificationAPIApi().productCertificateProductsListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -821,7 +821,7 @@ io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateProductsListRe
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateProductsListResponse response = client.certificationAPIApi().certificateProductsList(request);
+io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateProductsListResponse response = client.seller().certificationAPIApi().certificateProductsList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -879,7 +879,7 @@ io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateUnbindRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateUnbindResponse response = client.certificationAPIApi().certificateUnbind(request);
+io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateUnbindResponse response = client.seller().certificationAPIApi().certificateUnbind(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -927,7 +927,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateRejectionReasonsListResponse response = client.certificationAPIApi().rejectionReasonsList();
+io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateRejectionReasonsListResponse response = client.seller().certificationAPIApi().rejectionReasonsList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -965,7 +965,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateStatusListResponse response = client.certificationAPIApi().certificateStatusList();
+io.github.syttz.ozon4j.model.certificationapi.V1ProductCertificateStatusListResponse response = client.seller().certificationAPIApi().certificateStatusList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

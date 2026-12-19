@@ -1,7 +1,7 @@
 # DeliveryFBP（FBP 供货）
 
 > FBP 供货：该服务共 **11** 个接口。
-> Java 访问器：`client.deliveryFBPApi()`
+> Java 访问器：`client.seller().deliveryFBPApi()`
 
 ## 接口列表
 
@@ -44,7 +44,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCreateActRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCreateActResponse response = client.deliveryFBPApi().fbpCreateAct(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCreateActResponse response = client.seller().deliveryFBPApi().fbpCreateAct(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -95,7 +95,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCheckActStateRequest request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCheckActStateResponse response = client.deliveryFBPApi().fbpCheckActState(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCheckActStateResponse response = client.seller().deliveryFBPApi().fbpCheckActState(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -146,7 +146,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCreateConsignmentNoteRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCreateConsignmentNoteResponse response = client.deliveryFBPApi().fbpCreateConsignmentNote(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCreateConsignmentNoteResponse response = client.seller().deliveryFBPApi().fbpCreateConsignmentNote(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -198,7 +198,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCheckConsignmentNoteStateRequest r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCheckConsignmentNoteStateResponse response = client.deliveryFBPApi().fbpCheckConsignmentNoteState(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCheckConsignmentNoteStateResponse response = client.seller().deliveryFBPApi().fbpCheckConsignmentNoteState(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -250,7 +250,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpArchiveGetRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpArchiveGetResponse response = client.deliveryFBPApi().fbpArchiveGet(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpArchiveGetResponse response = client.seller().deliveryFBPApi().fbpArchiveGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -302,7 +302,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpArchiveListRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpArchiveListResponse response = client.deliveryFBPApi().fbpArchiveList(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpArchiveListResponse response = client.seller().deliveryFBPApi().fbpArchiveList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -354,7 +354,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCreateLabelRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCreateLabelResponse response = client.deliveryFBPApi().fbpCreateLabel(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpCreateLabelResponse response = client.seller().deliveryFBPApi().fbpCreateLabel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -406,7 +406,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpGetLabelRequest request = io.githu
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpGetLabelResponse response = client.deliveryFBPApi().fbpGetLabel(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpGetLabelResponse response = client.seller().deliveryFBPApi().fbpGetLabel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -458,7 +458,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpOrderGetRequest request = io.githu
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpOrderGetResponse response = client.deliveryFBPApi().fbpOrderGet(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpOrderGetResponse response = client.seller().deliveryFBPApi().fbpOrderGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -510,7 +510,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.V1FbpOrderListRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.V1FbpOrderListResponse response = client.deliveryFBPApi().fbpOrderList(request);
+io.github.syttz.ozon4j.model.deliveryfbp.V1FbpOrderListResponse response = client.seller().deliveryFBPApi().fbpOrderList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -565,7 +565,7 @@ io.github.syttz.ozon4j.model.deliveryfbp.Postingv1PostingFbpListRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbp.Postingv1PostingFbpListResponse response = client.deliveryFBPApi().postingFbpList(request);
+io.github.syttz.ozon4j.model.deliveryfbp.Postingv1PostingFbpListResponse response = client.seller().deliveryFBPApi().postingFbpList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

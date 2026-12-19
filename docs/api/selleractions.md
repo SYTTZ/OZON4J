@@ -1,7 +1,7 @@
 # SellerActions（卖家活动）
 
 > 卖家活动：该服务共 **18** 个接口。
-> Java 访问器：`client.sellerActionsApi()`
+> Java 访问器：`client.seller().sellerActionsApi()`
 
 ## 接口列表
 
@@ -54,7 +54,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountResponse response = client.sellerActionsApi().sellerActionsCreateDiscount(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountResponse response = client.seller().sellerActionsApi().sellerActionsCreateDiscount(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -111,7 +111,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithCond
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionResponse response = client.sellerActionsApi().sellerActionsCreateDiscountWithCondition(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateDiscountWithConditionResponse response = client.seller().sellerActionsApi().sellerActionsCreateDiscountWithCondition(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -168,7 +168,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentReque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentResponse response = client.sellerActionsApi().sellerActionsCreateInstallment(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateInstallmentResponse response = client.seller().sellerActionsApi().sellerActionsCreateInstallment(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -223,7 +223,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscou
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountResponse response = client.sellerActionsApi().sellerActionsCreateMultiLevelDiscount(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateMultiLevelDiscountResponse response = client.seller().sellerActionsApi().sellerActionsCreateMultiLevelDiscount(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -282,7 +282,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherRequest r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherResponse response = client.sellerActionsApi().sellerActionsCreateVoucher(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsCreateVoucherResponse response = client.seller().sellerActionsApi().sellerActionsCreateVoucher(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -341,7 +341,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountRequest 
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateDiscount(request);
+OzonHttpClient.Empty response = client.seller().sellerActionsApi().sellerActionsUpdateDiscount(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -394,7 +394,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateDiscountWithCond
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateDiscountWithCondition(request);
+OzonHttpClient.Empty response = client.seller().sellerActionsApi().sellerActionsUpdateDiscountWithCondition(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -447,7 +447,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateInstallmentReque
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateInstallment(request);
+OzonHttpClient.Empty response = client.seller().sellerActionsApi().sellerActionsUpdateInstallment(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -500,7 +500,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateMultiLevelDiscou
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateMultiLevelDiscount(request);
+OzonHttpClient.Empty response = client.seller().sellerActionsApi().sellerActionsUpdateMultiLevelDiscount(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -553,7 +553,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsUpdateVoucherRequest r
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsUpdateVoucher(request);
+OzonHttpClient.Empty response = client.seller().sellerActionsApi().sellerActionsUpdateVoucher(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -606,7 +606,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsAddRequest req
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsProductsAdd(request);
+OzonHttpClient.Empty response = client.seller().sellerActionsApi().sellerActionsProductsAdd(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -656,7 +656,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesRequ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesResponse response = client.sellerActionsApi().sellerActionsProductsCandidates(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsCandidatesResponse response = client.seller().sellerActionsApi().sellerActionsProductsCandidates(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -710,7 +710,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsDeleteRequest 
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsProductsDelete(request);
+OzonHttpClient.Empty response = client.seller().sellerActionsApi().sellerActionsProductsDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -760,7 +760,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsListRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsListResponse response = client.sellerActionsApi().sellerActionsProductsList(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsProductsListResponse response = client.seller().sellerActionsApi().sellerActionsProductsList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -813,7 +813,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsArchiveRequest request
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsArchive(request);
+OzonHttpClient.Empty response = client.seller().sellerActionsApi().sellerActionsArchive(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -861,7 +861,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsChangeActivityRequest 
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.sellerActionsApi().sellerActionsChangeActivity(request);
+OzonHttpClient.Empty response = client.seller().sellerActionsApi().sellerActionsChangeActivity(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -912,7 +912,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsListRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.selleractions.V1SellerActionsListResponse response = client.sellerActionsApi().sellerActionsList(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsListResponse response = client.seller().sellerActionsApi().sellerActionsList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -968,7 +968,7 @@ io.github.syttz.ozon4j.model.selleractions.V1SellerActionsVoucherGetRequest requ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.selleractions.V1SellerActionsVoucherGetResponse response = client.sellerActionsApi().sellerActionsVoucherGet(request);
+io.github.syttz.ozon4j.model.selleractions.V1SellerActionsVoucherGetResponse response = client.seller().sellerActionsApi().sellerActionsVoucherGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

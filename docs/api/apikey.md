@@ -1,7 +1,7 @@
 # APIkey（API 密钥）
 
 > API 密钥：该服务共 **1** 个接口。
-> Java 访问器：`client.apIkeyApi()`
+> Java 访问器：`client.seller().apIkeyApi()`
 
 ## 接口列表
 
@@ -29,7 +29,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.apikey.V1RolesByTokenResponse response = client.apIkeyApi().rolesByToken();
+io.github.syttz.ozon4j.model.apikey.V1RolesByTokenResponse response = client.seller().apIkeyApi().rolesByToken();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

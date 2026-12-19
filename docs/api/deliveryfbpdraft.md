@@ -1,7 +1,7 @@
 # DeliveryFBPDraft（FBP 供货草稿）
 
 > FBP 供货草稿：该服务共 **3** 个接口。
-> Java 访问器：`client.deliveryFBPDraftApi()`
+> Java 访问器：`client.seller().deliveryFBPDraftApi()`
 
 ## 接口列表
 
@@ -31,7 +31,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpWarehouseListResponse response = client.deliveryFBPDraftApi().fbpWarehouseList();
+io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpWarehouseListResponse response = client.seller().deliveryFBPDraftApi().fbpWarehouseList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -74,7 +74,7 @@ io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetRequest request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetResponse response = client.deliveryFBPDraftApi().fbpDraftGet(request);
+io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftGetResponse response = client.seller().deliveryFBPDraftApi().fbpDraftGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -126,7 +126,7 @@ io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftListRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftListResponse response = client.deliveryFBPDraftApi().fbpDraftList(request);
+io.github.syttz.ozon4j.model.deliveryfbpdraft.V1FbpDraftListResponse response = client.seller().deliveryFBPDraftApi().fbpDraftList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

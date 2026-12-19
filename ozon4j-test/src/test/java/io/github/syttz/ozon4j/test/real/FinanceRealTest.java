@@ -31,7 +31,7 @@ class FinanceRealTest extends RealApiTestBase {
     @Test
     @DisplayName("财务应计类型可查询")
     void financeAccrualTypes() throws Exception {
-        var types = client.betaMethodApi().getFinanceAccrualTypes();
+        var types = client.seller().betaMethodApi().getFinanceAccrualTypes();
 
         assertNotNull(types, "应返回应计类型");
         System.out.printf("[%s] 应计类型查询成功%n", env());
@@ -40,7 +40,7 @@ class FinanceRealTest extends RealApiTestBase {
     @Test
     @DisplayName("报表状态可查询（含已生成的报表）")
     void reportList() throws Exception {
-        var reports = client.reportAPIApi().reportList(
+        var reports = client.seller().reportAPIApi().reportList(
                 io.github.syttz.ozon4j.model.reportapi.ReportReportListRequest.builder()
                         .page(1)
                         .pageSize(10)
@@ -58,7 +58,7 @@ class FinanceRealTest extends RealApiTestBase {
     void createCompanyProductsReport() throws Exception {
         // 只验证接口能接受请求并返回 code，不轮询等待生成
         try {
-            var report = client.reportAPIApi().createCompanyProductsReport(
+            var report = client.seller().reportAPIApi().createCompanyProductsReport(
                     io.github.syttz.ozon4j.model.reportapi.ReportCreateCompanyProductsReportRequest.builder()
                             .build());
             assertNotNull(report, "应返回报表 code");

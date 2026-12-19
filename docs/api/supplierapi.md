@@ -1,7 +1,7 @@
 # SupplierAPI（供应商）
 
 > 供应商：该服务共 **4** 个接口。
-> Java 访问器：`client.supplierAPIApi()`
+> Java 访问器：`client.seller().supplierAPIApi()`
 
 ## 接口列表
 
@@ -40,7 +40,7 @@ io.github.syttz.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Request reques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Response response = client.supplierAPIApi().invoiceCreateOrUpdateV2(request);
+io.github.syttz.ozon4j.model.supplierapi.V2InvoiceCreateOrUpdateV2Response response = client.seller().supplierAPIApi().invoiceCreateOrUpdateV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -98,7 +98,7 @@ io.github.syttz.ozon4j.model.supplierapi.V1InvoiceFileUploadRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.supplierapi.V1InvoiceFileUploadResponse response = client.supplierAPIApi().upload(request);
+io.github.syttz.ozon4j.model.supplierapi.V1InvoiceFileUploadResponse response = client.seller().supplierAPIApi().upload(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -150,7 +150,7 @@ io.github.syttz.ozon4j.model.supplierapi.V1InvoiceGetRequest request = io.github
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.supplierapi.V2InvoiceGetV2Response response = client.supplierAPIApi().getV2(request);
+io.github.syttz.ozon4j.model.supplierapi.V2InvoiceGetV2Response response = client.seller().supplierAPIApi().getV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -201,7 +201,7 @@ io.github.syttz.ozon4j.model.supplierapi.V1InvoiceDeleteRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.supplierapi.V1InvoiceDeleteResponse response = client.supplierAPIApi().delete(request);
+io.github.syttz.ozon4j.model.supplierapi.V1InvoiceDeleteResponse response = client.seller().supplierAPIApi().delete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

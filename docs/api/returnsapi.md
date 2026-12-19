@@ -1,7 +1,7 @@
 # ReturnsAPI（FBO / FBS 退货）
 
 > FBO / FBS 退货：该服务共 **4** 个接口。
-> Java 访问器：`client.returnsAPIApi()`
+> Java 访问器：`client.seller().returnsAPIApi()`
 
 ## 接口列表
 
@@ -39,7 +39,7 @@ io.github.syttz.ozon4j.model.returnsapi.V1GetReturnsListRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.returnsapi.V1GetReturnsListResponse response = client.returnsAPIApi().returnsList(request);
+io.github.syttz.ozon4j.model.returnsapi.V1GetReturnsListResponse response = client.seller().returnsAPIApi().returnsList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -87,7 +87,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.returnsapi.V1ReturnsSettingsUtilizationHistoryResponse response = client.returnsAPIApi().utilizationHistory();
+io.github.syttz.ozon4j.model.returnsapi.V1ReturnsSettingsUtilizationHistoryResponse response = client.seller().returnsAPIApi().utilizationHistory();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -125,7 +125,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.returnsapi.V1ReturnsSettingsUtilizationInfoResponse response = client.returnsAPIApi().utilizationInfo();
+io.github.syttz.ozon4j.model.returnsapi.V1ReturnsSettingsUtilizationInfoResponse response = client.seller().returnsAPIApi().utilizationInfo();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -169,7 +169,7 @@ io.github.syttz.ozon4j.model.returnsapi.V1ReturnsSettingsUtilizationUpdateReques
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.returnsAPIApi().utilizationUpdate(request);
+OzonHttpClient.Empty response = client.seller().returnsAPIApi().utilizationUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

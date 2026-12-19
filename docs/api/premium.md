@@ -1,7 +1,7 @@
 # Premium（Premium 高级方法）
 
 > Premium 高级方法：该服务共 **10** 个接口。
-> Java 访问器：`client.premiumApi()`
+> Java 访问器：`client.seller().premiumApi()`
 
 ## 接口列表
 
@@ -44,7 +44,7 @@ io.github.syttz.ozon4j.model.premium.ChatChatSendMessageRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.ChatChatSendMessageResponse response = client.premiumApi().chatSendMessage(request);
+io.github.syttz.ozon4j.model.premium.ChatChatSendMessageResponse response = client.seller().premiumApi().chatSendMessage(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -100,7 +100,7 @@ io.github.syttz.ozon4j.model.premium.ChatChatStartRequest request = io.github.sy
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.ChatChatStartResponse response = client.premiumApi().chatStart(request);
+io.github.syttz.ozon4j.model.premium.ChatChatStartResponse response = client.seller().premiumApi().chatStart(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -156,7 +156,7 @@ io.github.syttz.ozon4j.model.premium.ChatRead request = io.github.syttz.ozon4j.m
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.V2ChatReadResponse response = client.premiumApi().chatReadV2(request);
+io.github.syttz.ozon4j.model.premium.V2ChatReadResponse response = client.seller().premiumApi().chatReadV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -215,7 +215,7 @@ io.github.syttz.ozon4j.model.premium.AnalyticsAnalyticsGetDataRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.AnalyticsAnalyticsGetDataResponse response = client.premiumApi().analyticsGetData(request);
+io.github.syttz.ozon4j.model.premium.AnalyticsAnalyticsGetDataResponse response = client.seller().premiumApi().analyticsGetData(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -280,7 +280,7 @@ io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesResponse response = client.premiumApi().analyticsProductQueries(request);
+io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesResponse response = client.seller().premiumApi().analyticsProductQueries(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -344,7 +344,7 @@ io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsResponse response = client.premiumApi().analyticsProductQueriesDetails(request);
+io.github.syttz.ozon4j.model.premium.V1AnalyticsProductQueriesDetailsResponse response = client.seller().premiumApi().analyticsProductQueriesDetails(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -408,7 +408,7 @@ io.github.syttz.ozon4j.model.premium.V1GetRealizationReportByDayRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.GetRealizationReportByDayResponse response = client.premiumApi().getRealizationByDayReportV1(request);
+io.github.syttz.ozon4j.model.premium.GetRealizationReportByDayResponse response = client.seller().premiumApi().getRealizationByDayReportV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -468,7 +468,7 @@ io.github.syttz.ozon4j.model.premium.V1SearchQueriesTextRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.V1SearchQueriesTextResponse response = client.premiumApi().searchQueriesText(request);
+io.github.syttz.ozon4j.model.premium.V1SearchQueriesTextResponse response = client.seller().premiumApi().searchQueriesText(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -528,7 +528,7 @@ io.github.syttz.ozon4j.model.premium.V1SearchQueriesTopRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.V1SearchQueriesTopResponse response = client.premiumApi().searchQueriesTop(request);
+io.github.syttz.ozon4j.model.premium.V1SearchQueriesTopResponse response = client.seller().premiumApi().searchQueriesTop(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -584,7 +584,7 @@ io.github.syttz.ozon4j.model.premium.V1ProductPricesDetailsRequest request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.premium.V1ProductPricesDetailsResponse response = client.premiumApi().productPricesDetails(request);
+io.github.syttz.ozon4j.model.premium.V1ProductPricesDetailsResponse response = client.seller().premiumApi().productPricesDetails(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

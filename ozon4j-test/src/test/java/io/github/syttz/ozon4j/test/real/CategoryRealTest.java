@@ -23,7 +23,7 @@ class CategoryRealTest extends RealApiTestBase {
     @Test
     @DisplayName("类目树可解析，且层级结构正确")
     void categoryTree() throws Exception {
-        var tree = client.categoryAPIApi().getTree(V1GetTreeRequest.builder().build());
+        var tree = client.seller().categoryAPIApi().getTree(V1GetTreeRequest.builder().build());
 
         assertNotNull(tree, "应返回类目树");
         assertNotNull(tree.getResult(), "应包含 result");
@@ -44,7 +44,7 @@ class CategoryRealTest extends RealApiTestBase {
     @Test
     @DisplayName("能查到第三级类目与 type_id（创建商品的必需值）")
     void findThirdLevelCategory() throws Exception {
-        var tree = client.categoryAPIApi().getTree(V1GetTreeRequest.builder().build());
+        var tree = client.seller().categoryAPIApi().getTree(V1GetTreeRequest.builder().build());
         var top = tree.getResult().get(0);
 
         // 真实结构：顶层 → 二级（有 description_category_id）→ 三级（只有 type_id）
@@ -67,14 +67,14 @@ class CategoryRealTest extends RealApiTestBase {
     @Test
     @DisplayName("属性列表可查询（构造商品前需要）")
     void attributes() throws Exception {
-        var tree = client.categoryAPIApi().getTree(V1GetTreeRequest.builder().build());
+        var tree = client.seller().categoryAPIApi().getTree(V1GetTreeRequest.builder().build());
         var second = tree.getResult().get(0).getChildren().get(0);
 
         // category_id 用二级的，type_id 用三级的
         var typeNode = findTypeNode(second.getChildren());
         assertNotNull(typeNode, "需要 type_id");
 
-        var attributes = client.categoryAPIApi().getAttributes(
+        var attributes = client.seller().categoryAPIApi().getAttributes(
                 io.github.syttz.ozon4j.model.categoryapi.V1GetAttributesRequest.builder()
                         .descriptionCategoryId(second.getDescriptionCategoryId())
                         .typeId(typeNode.getTypeId())

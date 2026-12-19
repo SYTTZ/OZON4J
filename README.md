@@ -51,7 +51,7 @@ public class SellerService {
     private final OzonClient client;
 
     public String companyName() throws OzonErrorException {
-        return client.sellerInfoApi().sellerInfo().getCompany().getName();
+        return client.seller().sellerInfoApi().sellerInfo().getCompany().getName();
     }
 }
 ```
@@ -62,7 +62,7 @@ public class SellerService {
 
 ```java
 OzonClient client;                    // 门面，注入即可用
-client.sellerInfoApi()                // 58 个子 Service 之一
+client.seller().sellerInfoApi()                // 58 个子 Service 之一
       .sellerInfo()                   // 强类型方法
       .getCompany().getName();        // 强类型模型
 ```
@@ -71,7 +71,7 @@ client.sellerInfoApi()                // 58 个子 Service 之一
 
 ```java
 try {
-    client.productAPIApi().importProductsV3(request);
+    client.seller().productAPIApi().importProductsV3(request);
 } catch (OzonErrorException e) {
     if (e.getError().getErrorCode().isRetryable()) {
         // 限流/超时/服务不可用，可重试

@@ -1,7 +1,7 @@
 # DeliveryAPI（配送方法）
 
 > 配送方法：该服务共 **5** 个接口。
-> Java 访问器：`client.deliveryAPIApi()`
+> Java 访问器：`client.seller().deliveryAPIApi()`
 
 ## 接口列表
 
@@ -38,7 +38,7 @@ io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckResponse response = client.deliveryAPIApi().deliveryCheck(request);
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckResponse response = client.seller().deliveryAPIApi().deliveryCheck(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -92,7 +92,7 @@ io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutRequest request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutResponse response = client.deliveryAPIApi().deliveryCheckout(request);
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryCheckoutResponse response = client.seller().deliveryAPIApi().deliveryCheckout(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -147,7 +147,7 @@ io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryMapRequest request = io.githu
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryMapResponse response = client.deliveryAPIApi().deliveryMap(request);
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryMapResponse response = client.seller().deliveryAPIApi().deliveryMap(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -199,7 +199,7 @@ io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointInfoRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointInfoResponse response = client.deliveryAPIApi().deliveryPointInfo(request);
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointInfoResponse response = client.seller().deliveryAPIApi().deliveryPointInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -245,7 +245,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointListResponse response = client.deliveryAPIApi().deliveryPointList();
+io.github.syttz.ozon4j.model.deliveryapi.V1DeliveryPointListResponse response = client.seller().deliveryAPIApi().deliveryPointList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

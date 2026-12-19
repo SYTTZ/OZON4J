@@ -1,7 +1,7 @@
 # CancellationAPI（取消订单）
 
 > 取消订单：该服务共 **3** 个接口。
-> Java 访问器：`client.cancellationAPIApi()`
+> Java 访问器：`client.seller().cancellationAPIApi()`
 
 ## 接口列表
 
@@ -39,7 +39,7 @@ io.github.syttz.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2R
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Response response = client.cancellationAPIApi().getConditionalCancellationListV2(request);
+io.github.syttz.ozon4j.model.cancellationapi.V2GetConditionalCancellationListV2Response response = client.seller().cancellationAPIApi().getConditionalCancellationListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -88,7 +88,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-OzonHttpClient.Empty response = client.cancellationAPIApi().conditionalCancellationApproveV2();
+OzonHttpClient.Empty response = client.seller().cancellationAPIApi().conditionalCancellationApproveV2();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -122,7 +122,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-OzonHttpClient.Empty response = client.cancellationAPIApi().conditionalCancellationRejectV2();
+OzonHttpClient.Empty response = client.seller().cancellationAPIApi().conditionalCancellationRejectV2();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

@@ -1,7 +1,7 @@
 # Questions&Answers（商品问答）
 
 > 商品问答：该服务共 **8** 个接口。
-> Java 访问器：`client.questionsAnswersApi()`
+> Java 访问器：`client.seller().questionsAnswersApi()`
 
 ## 接口列表
 
@@ -43,7 +43,7 @@ io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerCreateRequest requ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerCreateResponse response = client.questionsAnswersApi().create(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerCreateResponse response = client.seller().questionsAnswersApi().create(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -97,7 +97,7 @@ io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerDeleteRequest requ
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.questionsAnswersApi().delete(request);
+OzonHttpClient.Empty response = client.seller().questionsAnswersApi().delete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -147,7 +147,7 @@ io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerListRequest reques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerListResponse response = client.questionsAnswersApi().list(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionAnswerListResponse response = client.seller().questionsAnswersApi().list(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -201,7 +201,7 @@ io.github.syttz.ozon4j.model.questionsanswers.V1QuestionChangeStatusRequest requ
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.questionsAnswersApi().changeStatus(request);
+OzonHttpClient.Empty response = client.seller().questionsAnswersApi().changeStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -244,7 +244,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.questionsanswers.V1QuestionCountResponse response = client.questionsAnswersApi().count();
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionCountResponse response = client.seller().questionsAnswersApi().count();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -287,7 +287,7 @@ io.github.syttz.ozon4j.model.questionsanswers.V1QuestionInfoRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.questionsanswers.V1QuestionInfoResponse response = client.questionsAnswersApi().info(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionInfoResponse response = client.seller().questionsAnswersApi().info(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -341,7 +341,7 @@ io.github.syttz.ozon4j.model.questionsanswers.V1QuestionListRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.questionsanswers.V1QuestionListResponse response = client.questionsAnswersApi().list(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionListResponse response = client.seller().questionsAnswersApi().list(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -395,7 +395,7 @@ io.github.syttz.ozon4j.model.questionsanswers.V1QuestionTopSkuRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.questionsanswers.V1QuestionTopSkuResponse response = client.questionsAnswersApi().topSku(request);
+io.github.syttz.ozon4j.model.questionsanswers.V1QuestionTopSkuResponse response = client.seller().questionsAnswersApi().topSku(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

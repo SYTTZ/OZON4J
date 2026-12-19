@@ -1,7 +1,7 @@
 # RFBSReturnsAPI（rFBS 退货）
 
 > rFBS 退货：该服务共 **3** 个接口。
-> Java 访问器：`client.rfbsReturnsAPIApi()`
+> Java 访问器：`client.seller().rfbsReturnsAPIApi()`
 
 ## 接口列表
 
@@ -38,7 +38,7 @@ io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsListRequest request = io.g
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsListResponse response = client.rfbsReturnsAPIApi().returnsRfbsListV2(request);
+io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsListResponse response = client.seller().rfbsReturnsAPIApi().returnsRfbsListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -95,7 +95,7 @@ io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetResponse response = client.rfbsReturnsAPIApi().returnsRfbsGetV2(request);
+io.github.syttz.ozon4j.model.rfbsreturns.V2ReturnsRfbsGetResponse response = client.seller().rfbsReturnsAPIApi().returnsRfbsGetV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -153,7 +153,7 @@ io.github.syttz.ozon4j.model.rfbsreturns.V1ReturnsRfbsActionSetRequest request =
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.rfbsReturnsAPIApi().returnsRfbsActionSet(request);
+OzonHttpClient.Empty response = client.seller().rfbsReturnsAPIApi().returnsRfbsActionSet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

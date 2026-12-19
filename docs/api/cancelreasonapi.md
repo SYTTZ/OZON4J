@@ -1,7 +1,7 @@
 # CancelReasonAPI（取消原因）
 
 > 取消原因：该服务共 **3** 个接口。
-> Java 访问器：`client.cancelReasonAPIApi()`
+> Java 访问器：`client.seller().cancelReasonAPIApi()`
 
 ## 接口列表
 
@@ -31,7 +31,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListResponse response = client.cancelReasonAPIApi().cancelReasonList();
+io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListResponse response = client.seller().cancelReasonAPIApi().cancelReasonList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -74,7 +74,7 @@ io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByOrderRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByOrderResponse response = client.cancelReasonAPIApi().cancelReasonListByOrder(request);
+io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByOrderResponse response = client.seller().cancelReasonAPIApi().cancelReasonListByOrder(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -125,7 +125,7 @@ io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByPostingRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByPostingResponse response = client.cancelReasonAPIApi().cancelReasonListByPosting(request);
+io.github.syttz.ozon4j.model.cancelreason.V1CancelReasonListByPostingResponse response = client.seller().cancelReasonAPIApi().cancelReasonListByPosting(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

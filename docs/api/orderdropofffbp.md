@@ -1,7 +1,7 @@
 # OrderDropOffFBP（FBP Drop-off 订单）
 
 > FBP Drop-off 订单：该服务共 **3** 个接口。
-> Java 访问器：`client.orderDropOffFBPApi()`
+> Java 访问器：`client.seller().orderDropOffFBPApi()`
 
 ## 接口列表
 
@@ -36,7 +36,7 @@ io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelResponse response = client.orderDropOffFBPApi().fbpOrderDropOffCancel(request);
+io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffCancelResponse response = client.seller().orderDropOffFBPApi().fbpOrderDropOffCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -89,7 +89,7 @@ io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditResponse response = client.orderDropOffFBPApi().fbpOrderDropOffDlvEdit(request);
+io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffDlvEditResponse response = client.seller().orderDropOffFBPApi().fbpOrderDropOffDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -144,7 +144,7 @@ io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableResponse response = client.orderDropOffFBPApi().fbpOrderDropOffTimetable(request);
+io.github.syttz.ozon4j.model.orderdrop.V1FbpOrderDropOffTimetableResponse response = client.seller().orderDropOffFBPApi().fbpOrderDropOffTimetable(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

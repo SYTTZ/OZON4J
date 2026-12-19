@@ -1,7 +1,7 @@
 # PromosBeta（促销活动（Beta））
 
 > 促销活动（Beta）：该服务共 **4** 个接口。
-> Java 访问器：`client.promosBetaApi()`
+> Java 访问器：`client.seller().promosBetaApi()`
 
 ## 接口列表
 
@@ -40,7 +40,7 @@ io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListReque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListResponse response = client.promosBetaApi().actionsAutoAddProductsList(request);
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsListResponse response = client.seller().promosBetaApi().actionsAutoAddProductsList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -101,7 +101,7 @@ io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidate
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesResponse response = client.promosBetaApi().actionsAutoAddProductsCandidates(request);
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsCandidatesResponse response = client.seller().promosBetaApi().actionsAutoAddProductsCandidates(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -161,7 +161,7 @@ io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteReq
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteResponse response = client.promosBetaApi().actionsAutoAddProductsDelete(request);
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsDeleteResponse response = client.seller().promosBetaApi().actionsAutoAddProductsDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -220,7 +220,7 @@ io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateReq
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateResponse response = client.promosBetaApi().actionsAutoAddProductsUpdate(request);
+io.github.syttz.ozon4j.model.promosbeta.Actionsv1ActionsAutoAddProductsUpdateResponse response = client.seller().promosBetaApi().actionsAutoAddProductsUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

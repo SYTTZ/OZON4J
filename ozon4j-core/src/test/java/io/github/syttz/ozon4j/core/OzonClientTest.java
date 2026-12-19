@@ -67,7 +67,7 @@ class OzonClientTest {
                 .setBody("{\"company\":{\"name\":\"ACME\"},\"rating\":[{\"name\":\"r\"}]}"));
 
         try (OzonClient client = client(kind, 0)) {
-            V1SellerInfoResponse value = client.sellerInfoApi().sellerInfo();
+            V1SellerInfoResponse value = client.seller().sellerInfoApi().sellerInfo();
             assertNotNull(value);
             assertNotNull(value.getCompany());
             assertEquals("ACME", value.getCompany().getName());
@@ -91,7 +91,7 @@ class OzonClientTest {
 
         try (OzonClient client = client(kind, 0)) {
             OzonErrorException e = assertThrows(OzonErrorException.class,
-                    () -> client.sellerInfoApi().sellerInfo());
+                    () -> client.seller().sellerInfoApi().sellerInfo());
             OzonError error = e.getError();
             assertEquals(400, e.getHttpStatus());
             assertEquals(3, e.getCode());
@@ -110,7 +110,7 @@ class OzonClientTest {
 
         try (OzonClient client = client(kind, 0)) {
             OzonErrorException e = assertThrows(OzonErrorException.class,
-                    () -> client.sellerInfoApi().sellerInfo());
+                    () -> client.seller().sellerInfoApi().sellerInfo());
             assertEquals(429, e.getHttpStatus());
             assertEquals("RESOURCE_EXHAUSTED", e.getError().getCodeName());
             assertTrue(e.getError().getMessage().contains("Retry"));
@@ -126,7 +126,7 @@ class OzonClientTest {
 
         try (OzonClient client = client(kind, 0)) {
             OzonErrorException e = assertThrows(OzonErrorException.class,
-                    () -> client.sellerInfoApi().sellerInfo());
+                    () -> client.seller().sellerInfoApi().sellerInfo());
             assertEquals("report too large", e.getError().getMessage());
             assertEquals(-1, e.getCode());
         }
@@ -140,7 +140,7 @@ class OzonClientTest {
                 .setBody("{\"company\":{\"name\":\"ACME\"}}"));
 
         try (OzonClient client = client(kind, 2)) {
-            V1SellerInfoResponse value = client.sellerInfoApi().sellerInfo();
+            V1SellerInfoResponse value = client.seller().sellerInfoApi().sellerInfo();
             assertNotNull(value);
             assertEquals(2, server.getRequestCount());
         }
@@ -153,7 +153,7 @@ class OzonClientTest {
         server.enqueue(new MockResponse().setResponseCode(200).setBody("{}"));
 
         try (OzonClient client = client(kind, 2)) {
-            assertThrows(OzonErrorException.class, () -> client.sellerInfoApi().sellerInfo());
+            assertThrows(OzonErrorException.class, () -> client.seller().sellerInfoApi().sellerInfo());
             assertEquals(1, server.getRequestCount(), "400 不应该重试");
         }
     }
@@ -165,7 +165,7 @@ class OzonClientTest {
 
         try (OzonClient client = client(kind, 0)) {
             OzonErrorException e = assertThrows(OzonErrorException.class,
-                    () -> client.sellerInfoApi().sellerInfo());
+                    () -> client.seller().sellerInfoApi().sellerInfo());
             assertTrue(e.isTransportError(), () -> "expected transport error: " + e.getError());
         }
     }
@@ -177,7 +177,7 @@ class OzonClientTest {
 
         try (OzonClient client = client(kind, 0)) {
             OzonErrorException e = assertThrows(OzonErrorException.class,
-                    () -> client.sellerInfoApi().sellerInfo());
+                    () -> client.seller().sellerInfoApi().sellerInfo());
             assertTrue(e.getError().getMessage().contains("解析失败"), e.getError().getMessage());
         }
     }
@@ -225,7 +225,7 @@ class OzonClientTest {
             // 构建时 0 次重试；运行中调大
             client.setMaxRetryTimes(2);
             client.setRetrySleepMillis(5);
-            assertNotNull(client.sellerInfoApi().sellerInfo());
+            assertNotNull(client.seller().sellerInfoApi().sellerInfo());
             assertEquals(2, server.getRequestCount());
         }
     }
@@ -433,7 +433,7 @@ class OzonClientTest {
                 .baseUrl(server.url("/").toString())      // 指向 mock，验证请求头
                 .clientId("123").apiKey("key")
                 .build())) {
-            client.sellerInfoApi().sellerInfo();
+            client.seller().sellerInfoApi().sellerInfo();
         }
 
         RecordedRequest req = server.takeRequest();

@@ -1,7 +1,7 @@
 # BarcodeAPI（商品条码）
 
 > 商品条码：该服务共 **3** 个接口。
-> Java 访问器：`client.barcodeAPIApi()`
+> Java 访问器：`client.seller().barcodeAPIApi()`
 
 ## 接口列表
 
@@ -36,7 +36,7 @@ io.github.syttz.ozon4j.model.barcodeapi.V1AddBarcodeRequest request = io.github.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.barcodeapi.V1AddBarcodeResponse response = client.barcodeAPIApi().add-barcode(request);
+io.github.syttz.ozon4j.model.barcodeapi.V1AddBarcodeResponse response = client.seller().barcodeAPIApi().add-barcode(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -87,7 +87,7 @@ io.github.syttz.ozon4j.model.barcodeapi.Barcodev1BarcodeDeleteRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.barcodeapi.Barcodev1BarcodeDeleteResponse response = client.barcodeAPIApi().barcodeDelete(request);
+io.github.syttz.ozon4j.model.barcodeapi.Barcodev1BarcodeDeleteResponse response = client.seller().barcodeAPIApi().barcodeDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -142,7 +142,7 @@ io.github.syttz.ozon4j.model.barcodeapi.V1GenerateBarcodeRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.barcodeapi.V1GenerateBarcodeResponse response = client.barcodeAPIApi().generate-barcode(request);
+io.github.syttz.ozon4j.model.barcodeapi.V1GenerateBarcodeResponse response = client.seller().barcodeAPIApi().generate-barcode(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

@@ -1,7 +1,7 @@
 # Digital（数字商品）
 
 > 数字商品：该服务共 **3** 个接口。
-> Java 访问器：`client.digitalApi()`
+> Java 访问器：`client.seller().digitalApi()`
 
 ## 接口列表
 
@@ -37,7 +37,7 @@ io.github.syttz.ozon4j.model.digital.V1UploadPostingCodesRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.digital.V1UploadPostingCodesResponse response = client.digitalApi().uploadPostingCodes(request);
+io.github.syttz.ozon4j.model.digital.V1UploadPostingCodesResponse response = client.seller().digitalApi().uploadPostingCodes(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -92,7 +92,7 @@ io.github.syttz.ozon4j.model.digital.V1ListPostingCodesRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.digital.V1ListPostingCodesResponse response = client.digitalApi().listPostingCodes(request);
+io.github.syttz.ozon4j.model.digital.V1ListPostingCodesResponse response = client.seller().digitalApi().listPostingCodes(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -147,7 +147,7 @@ io.github.syttz.ozon4j.model.digital.V1StocksImportRequest request = io.github.s
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.digital.V1StocksImportResponse response = client.digitalApi().stocksImport(request);
+io.github.syttz.ozon4j.model.digital.V1StocksImportResponse response = client.seller().digitalApi().stocksImport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

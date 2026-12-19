@@ -1,7 +1,7 @@
 # Receipt（收据）
 
 > 收据：该服务共 **3** 个接口。
-> Java 访问器：`client.receiptApi()`
+> Java 访问器：`client.seller().receiptApi()`
 
 ## 接口列表
 
@@ -36,7 +36,7 @@ io.github.syttz.ozon4j.model.receipt.V1GetReceiptRequest request = io.github.syt
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.receipt.V1GetReceiptResponse response = client.receiptApi().getReceipt(request);
+io.github.syttz.ozon4j.model.receipt.V1GetReceiptResponse response = client.seller().receiptApi().getReceipt(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -89,7 +89,7 @@ io.github.syttz.ozon4j.model.receipt.V1ReceiptsSellerListRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.receipt.V1ReceiptsSellerListResponse response = client.receiptApi().receiptsSellerList(request);
+io.github.syttz.ozon4j.model.receipt.V1ReceiptsSellerListResponse response = client.seller().receiptApi().receiptsSellerList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -145,7 +145,7 @@ io.github.syttz.ozon4j.model.receipt.V1UploadReceiptRequest request = io.github.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.receipt.V1UploadReceiptResponse response = client.receiptApi().uploadReceipt(request);
+io.github.syttz.ozon4j.model.receipt.V1UploadReceiptResponse response = client.seller().receiptApi().uploadReceipt(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

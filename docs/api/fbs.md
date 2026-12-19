@@ -1,7 +1,7 @@
 # FBS（FBS / rFBS 订单处理）
 
 > FBS / rFBS 订单处理：该服务共 **25** 个接口。
-> Java 访问器：`client.fbsApi()`
+> Java 访问器：`client.seller().fbsApi()`
 
 ## 接口列表
 
@@ -61,7 +61,7 @@ io.github.syttz.ozon4j.model.fbs.Postingv3GetFbsPostingUnfulfilledListRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.Postingv3GetFbsPostingUnfulfilledListResponse response = client.fbsApi().getFbsPostingUnfulfilledList(request);
+io.github.syttz.ozon4j.model.fbs.Postingv3GetFbsPostingUnfulfilledListResponse response = client.seller().fbsApi().getFbsPostingUnfulfilledList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -123,7 +123,7 @@ io.github.syttz.ozon4j.model.fbs.Postingv4PostingFbsUnfulfilledListRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.Postingv4PostingFbsUnfulfilledListResponse response = client.fbsApi().postingFbsUnfulfilledList(request);
+io.github.syttz.ozon4j.model.fbs.Postingv4PostingFbsUnfulfilledListResponse response = client.seller().fbsApi().postingFbsUnfulfilledList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -186,7 +186,7 @@ io.github.syttz.ozon4j.model.fbs.Postingv3GetFbsPostingListRequest request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V3GetFbsPostingListResponseV3 response = client.fbsApi().getFbsPostingListV3(request);
+io.github.syttz.ozon4j.model.fbs.V3GetFbsPostingListResponseV3 response = client.seller().fbsApi().getFbsPostingListV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -248,7 +248,7 @@ io.github.syttz.ozon4j.model.fbs.Postingv4PostingFbsListRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.Postingv4PostingFbsListResponse response = client.fbsApi().postingFbsList(request);
+io.github.syttz.ozon4j.model.fbs.Postingv4PostingFbsListResponse response = client.seller().fbsApi().postingFbsList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -309,7 +309,7 @@ io.github.syttz.ozon4j.model.fbs.Postingv3GetFbsPostingRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V3GetFbsPostingResponseV3 response = client.fbsApi().getFbsPostingV3(request);
+io.github.syttz.ozon4j.model.fbs.V3GetFbsPostingResponseV3 response = client.seller().fbsApi().getFbsPostingV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -365,7 +365,7 @@ io.github.syttz.ozon4j.model.fbs.PostingGetFbsPostingByBarcodeRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V2FbsPostingResponse response = client.fbsApi().getFbsPostingByBarcode(request);
+io.github.syttz.ozon4j.model.fbs.V2FbsPostingResponse response = client.seller().fbsApi().getFbsPostingByBarcode(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -421,7 +421,7 @@ io.github.syttz.ozon4j.model.fbs.Postingv3PostingMultiBoxQtySetV3Request request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.Postingv3PostingMultiBoxQtySetV3Response response = client.fbsApi().postingMultiBoxQtySetV3(request);
+io.github.syttz.ozon4j.model.fbs.Postingv3PostingMultiBoxQtySetV3Response response = client.seller().fbsApi().postingMultiBoxQtySetV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -477,7 +477,7 @@ io.github.syttz.ozon4j.model.fbs.V2FbsPostingProductCountryListRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V2FbsPostingProductCountryListResponse response = client.fbsApi().listCountryProductFbsPostingV2(request);
+io.github.syttz.ozon4j.model.fbs.V2FbsPostingProductCountryListResponse response = client.seller().fbsApi().listCountryProductFbsPostingV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -530,7 +530,7 @@ io.github.syttz.ozon4j.model.fbs.V2FbsPostingProductCountrySetRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V2FbsPostingProductCountrySetResponse response = client.fbsApi().setCountryProductFbsPostingV2(request);
+io.github.syttz.ozon4j.model.fbs.V2FbsPostingProductCountrySetResponse response = client.seller().fbsApi().setCountryProductFbsPostingV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -583,7 +583,7 @@ io.github.syttz.ozon4j.model.fbs.V1GetRestrictionsRequest request = io.github.sy
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V1GetRestrictionsResponse response = client.fbsApi().getRestrictions(request);
+io.github.syttz.ozon4j.model.fbs.V1GetRestrictionsResponse response = client.seller().fbsApi().getRestrictions(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -638,7 +638,7 @@ io.github.syttz.ozon4j.model.fbs.PostingPostingFBSPackageLabelRequest request = 
         .build();
 
 // 3) 调用
-String（Base64） response = client.fbsApi().postingFBSPackageLabel(request);
+String（Base64） response = client.seller().fbsApi().postingFBSPackageLabel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -693,7 +693,7 @@ io.github.syttz.ozon4j.model.fbs.V1CreateLabelBatchRequest request = io.github.s
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V1CreateLabelBatchResponse response = client.fbsApi().createLabelBatch(request);
+io.github.syttz.ozon4j.model.fbs.V1CreateLabelBatchResponse response = client.seller().fbsApi().createLabelBatch(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -748,7 +748,7 @@ io.github.syttz.ozon4j.model.fbs.V1CreateLabelBatchRequest request = io.github.s
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V2CreateLabelBatchResponse response = client.fbsApi().createLabelBatchV2(request);
+io.github.syttz.ozon4j.model.fbs.V2CreateLabelBatchResponse response = client.seller().fbsApi().createLabelBatchV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -803,7 +803,7 @@ io.github.syttz.ozon4j.model.fbs.Postingv3PostingFbsPackageLabelCreateRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.Postingv3PostingFbsPackageLabelCreateResponse response = client.fbsApi().postingFbsPackageLabelCreate(request);
+io.github.syttz.ozon4j.model.fbs.Postingv3PostingFbsPackageLabelCreateResponse response = client.seller().fbsApi().postingFbsPackageLabelCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -858,7 +858,7 @@ io.github.syttz.ozon4j.model.fbs.V1GetLabelBatchRequest request = io.github.sytt
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V1GetLabelBatchResponse response = client.fbsApi().getLabelBatch(request);
+io.github.syttz.ozon4j.model.fbs.V1GetLabelBatchResponse response = client.seller().fbsApi().getLabelBatch(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -913,7 +913,7 @@ io.github.syttz.ozon4j.model.fbs.Postingv2PostingFbsPackageLabelGetRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.Postingv2PostingFbsPackageLabelGetResponse response = client.fbsApi().postingFbsPackageLabelGet(request);
+io.github.syttz.ozon4j.model.fbs.Postingv2PostingFbsPackageLabelGetResponse response = client.seller().fbsApi().postingFbsPackageLabelGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -968,7 +968,7 @@ io.github.syttz.ozon4j.model.fbs.PostingCancelReasonRequest request = io.github.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.PostingCancelReasonResponse response = client.fbsApi().getPostingFbsCancelReasonV1(request);
+io.github.syttz.ozon4j.model.fbs.PostingCancelReasonResponse response = client.seller().fbsApi().getPostingFbsCancelReasonV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1018,7 +1018,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.fbs.PostingCancelReasonListResponse response = client.fbsApi().getPostingFbsCancelReasonList();
+io.github.syttz.ozon4j.model.fbs.PostingCancelReasonListResponse response = client.seller().fbsApi().getPostingFbsCancelReasonList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1068,7 +1068,7 @@ io.github.syttz.ozon4j.model.fbs.PostingPostingProductCancelRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.PostingPostingProductCancelResponse response = client.fbsApi().cancelFbsPostingProduct(request);
+io.github.syttz.ozon4j.model.fbs.PostingPostingProductCancelResponse response = client.seller().fbsApi().cancelFbsPostingProduct(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1128,7 +1128,7 @@ io.github.syttz.ozon4j.model.fbs.PostingCancelFbsPostingRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.PostingBooleanResponse response = client.fbsApi().cancelFbsPosting(request);
+io.github.syttz.ozon4j.model.fbs.PostingBooleanResponse response = client.seller().fbsApi().cancelFbsPosting(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1185,7 +1185,7 @@ io.github.syttz.ozon4j.model.fbs.PostingMovePostingRequest request = io.github.s
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.PostingBooleanResponse response = client.fbsApi().moveFbsPostingToArbitration(request);
+io.github.syttz.ozon4j.model.fbs.PostingBooleanResponse response = client.seller().fbsApi().moveFbsPostingToArbitration(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1240,7 +1240,7 @@ io.github.syttz.ozon4j.model.fbs.V2MovePostingToAwaitingDeliveryRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.PostingBooleanResponse response = client.fbsApi().moveFbsPostingToAwaitingDelivery(request);
+io.github.syttz.ozon4j.model.fbs.PostingBooleanResponse response = client.seller().fbsApi().moveFbsPostingToAwaitingDelivery(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1296,7 +1296,7 @@ io.github.syttz.ozon4j.model.fbs.V1PostingFBSPickupCodeVerifyRequest request = i
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V1PostingFBSPickupCodeVerifyResponse response = client.fbsApi().postingFBSPickupCodeVerify(request);
+io.github.syttz.ozon4j.model.fbs.V1PostingFBSPickupCodeVerifyResponse response = client.seller().fbsApi().postingFBSPickupCodeVerify(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1348,7 +1348,7 @@ io.github.syttz.ozon4j.model.fbs.V1GetEtgbRequest request = io.github.syttz.ozon
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V1GetEtgbResponse response = client.fbsApi().getEtgb(request);
+io.github.syttz.ozon4j.model.fbs.V1GetEtgbResponse response = client.seller().fbsApi().getEtgb(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1404,7 +1404,7 @@ io.github.syttz.ozon4j.model.fbs.V1PostingUnpaidLegalProductListRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbs.V1PostingUnpaidLegalProductListResponse response = client.fbsApi().unpaidLegalProductList(request);
+io.github.syttz.ozon4j.model.fbs.V1PostingUnpaidLegalProductListResponse response = client.seller().fbsApi().unpaidLegalProductList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

@@ -14,7 +14,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 调用示例（详见各服务文档）
-V1SellerInfoResponse info = client.sellerInfoApi().sellerInfo();
+V1SellerInfoResponse info = client.seller().sellerInfoApi().sellerInfo();
 ```
 
 ## 服务列表

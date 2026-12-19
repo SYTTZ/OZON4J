@@ -1,7 +1,7 @@
 # OrderDirectFBP（FBP 直发订单）
 
 > FBP 直发订单：该服务共 **5** 个接口。
-> Java 访问器：`client.orderDirectFBPApi()`
+> Java 访问器：`client.seller().orderDirectFBPApi()`
 
 ## 接口列表
 
@@ -38,7 +38,7 @@ io.github.syttz.ozon4j.model.orderdirect.V1FbpOrderDirectCancelRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderdirect.V1FbpOrderDirectCancelResponse response = client.orderDirectFBPApi().fbpOrderDirectCancel(request);
+io.github.syttz.ozon4j.model.orderdirect.V1FbpOrderDirectCancelResponse response = client.seller().orderDirectFBPApi().fbpOrderDirectCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -92,7 +92,7 @@ io.github.syttz.ozon4j.model.orderdirect.V1FbpOrderDirectSellerDlvEditRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderdirect.V1FbpOrderDirectSellerDlvEditResponse response = client.orderDirectFBPApi().fbpOrderDirectSellerDlvEdit(request);
+io.github.syttz.ozon4j.model.orderdirect.V1FbpOrderDirectSellerDlvEditResponse response = client.seller().orderDirectFBPApi().fbpOrderDirectSellerDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -150,7 +150,7 @@ io.github.syttz.ozon4j.model.orderdirect.Fbpv1FbpOrderDirectTplDlvEditRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderdirect.Fbpv1FbpOrderDirectTplDlvEditResponse response = client.orderDirectFBPApi().fbpOrderDirectTplDlvEdit(request);
+io.github.syttz.ozon4j.model.orderdirect.Fbpv1FbpOrderDirectTplDlvEditResponse response = client.seller().orderDirectFBPApi().fbpOrderDirectTplDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -206,7 +206,7 @@ io.github.syttz.ozon4j.model.orderdirect.V1FbpEditTimeslotRequest request = io.g
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderdirect.V1FbpEditTimeslotResponse response = client.orderDirectFBPApi().fbpEditTimeslot(request);
+io.github.syttz.ozon4j.model.orderdirect.V1FbpEditTimeslotResponse response = client.seller().orderDirectFBPApi().fbpEditTimeslot(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -261,7 +261,7 @@ io.github.syttz.ozon4j.model.orderdirect.V1FbpAvailableTimeslotListRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderdirect.V1FbpAvailableTimeslotListResponse response = client.orderDirectFBPApi().fbpAvailableTimeslotList(request);
+io.github.syttz.ozon4j.model.orderdirect.V1FbpAvailableTimeslotListResponse response = client.seller().orderDirectFBPApi().fbpAvailableTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

@@ -1,7 +1,7 @@
 # BetaMethod（其他方法）
 
 > 其他方法：该服务共 **28** 个接口。
-> Java 访问器：`client.betaMethodApi()`
+> Java 访问器：`client.seller().betaMethodApi()`
 
 ## 接口列表
 
@@ -63,7 +63,7 @@ io.github.syttz.ozon4j.model.betamethod.V1AnalyticsManageStocksRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.V1AnalyticsManageStocksResponse response = client.betaMethodApi().manageStocks(request);
+io.github.syttz.ozon4j.model.betamethod.V1AnalyticsManageStocksResponse response = client.seller().betaMethodApi().manageStocks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -123,7 +123,7 @@ io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsR
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsResponse response = client.betaMethodApi().analyticsDecommissionedGoods(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsDecommissionedGoodsResponse response = client.seller().betaMethodApi().analyticsDecommissionedGoods(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -181,7 +181,7 @@ io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonRe
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonResponse response = client.betaMethodApi().analyticsCategoryComparison(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsCategoryComparisonResponse response = client.seller().betaMethodApi().analyticsCategoryComparison(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -245,7 +245,7 @@ io.github.syttz.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportRequest r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportResponse response = client.betaMethodApi().getSupplyReturnsSummaryReport(request);
+io.github.syttz.ozon4j.model.betamethod.V1GetSupplyReturnsSummaryReportResponse response = client.seller().betaMethodApi().getSupplyReturnsSummaryReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -302,7 +302,7 @@ io.github.syttz.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportRequest
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportResponse response = client.betaMethodApi().getSupplierReturnsSummaryReport(request);
+io.github.syttz.ozon4j.model.betamethod.V1GetSupplierReturnsSummaryReportResponse response = client.seller().betaMethodApi().getSupplierReturnsSummaryReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -357,7 +357,7 @@ io.github.syttz.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityRe
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityResponse response = client.betaMethodApi().setProductStairwayDiscountByQuantity(request);
+io.github.syttz.ozon4j.model.betamethod.V1SetProductStairwayDiscountByQuantityResponse response = client.seller().betaMethodApi().setProductStairwayDiscountByQuantity(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -413,7 +413,7 @@ io.github.syttz.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityRe
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityResponse response = client.betaMethodApi().getProductStairwayDiscountByQuantity(request);
+io.github.syttz.ozon4j.model.betamethod.V1GetProductStairwayDiscountByQuantityResponse response = client.seller().betaMethodApi().getProductStairwayDiscountByQuantity(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -469,7 +469,7 @@ io.github.syttz.ozon4j.model.betamethod.V1GetFinanceBalanceV1Request request = i
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.V1GetFinanceBalanceV1Response response = client.betaMethodApi().getFinanceBalanceV1(request);
+io.github.syttz.ozon4j.model.betamethod.V1GetFinanceBalanceV1Response response = client.seller().betaMethodApi().getFinanceBalanceV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -523,7 +523,7 @@ io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2Request request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2Response response = client.betaMethodApi().getDiscountTaskListV2(request);
+io.github.syttz.ozon4j.model.betamethod.V2GetDiscountTaskListV2Response response = client.seller().betaMethodApi().getDiscountTaskListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -576,7 +576,7 @@ io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilitySetRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilitySetResponse response = client.betaMethodApi().productVisibilitySet(request);
+io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilitySetResponse response = client.seller().betaMethodApi().productVisibilitySet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -630,7 +630,7 @@ io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListResponse response = client.betaMethodApi().postingDigitalList(request);
+io.github.syttz.ozon4j.model.betamethod.Postingv2PostingDigitalListResponse response = client.seller().betaMethodApi().postingDigitalList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -689,7 +689,7 @@ io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsReques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsResponse response = client.betaMethodApi().getFinanceAccrualPostings(request);
+io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualPostingsResponse response = client.seller().betaMethodApi().getFinanceAccrualPostings(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -735,7 +735,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualTypesResponse response = client.betaMethodApi().getFinanceAccrualTypes();
+io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualTypesResponse response = client.seller().betaMethodApi().getFinanceAccrualTypes();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -779,7 +779,7 @@ io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayRequest r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayResponse response = client.betaMethodApi().getFinanceAccrualByDay(request);
+io.github.syttz.ozon4j.model.betamethod.Financev1GetFinanceAccrualByDayResponse response = client.seller().betaMethodApi().getFinanceAccrualByDay(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -831,7 +831,7 @@ io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilityInfoRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilityInfoResponse response = client.betaMethodApi().productVisibilityInfo(request);
+io.github.syttz.ozon4j.model.betamethod.Productv1ProductVisibilityInfoResponse response = client.seller().betaMethodApi().productVisibilityInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -882,7 +882,7 @@ io.github.syttz.ozon4j.model.betamethod.Postingv1GetFbpPostingRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Postingv1GetFbpPostingResponse response = client.betaMethodApi().getFbpPosting(request);
+io.github.syttz.ozon4j.model.betamethod.Postingv1GetFbpPostingResponse response = client.seller().betaMethodApi().getFbpPosting(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -934,7 +934,7 @@ io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategory
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesResponse response = client.betaMethodApi().descriptionCategoryDependentAttributes(request);
+io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesResponse response = client.seller().betaMethodApi().descriptionCategoryDependentAttributes(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -993,7 +993,7 @@ io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategory
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesResponse response = client.betaMethodApi().descriptionCategoryDependentAttributesValues(request);
+io.github.syttz.ozon4j.model.betamethod.Categorydescriptionv1DescriptionCategoryDependentAttributesValuesResponse response = client.seller().betaMethodApi().descriptionCategoryDependentAttributesValues(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1054,7 +1054,7 @@ io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalReques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalResponse response = client.betaMethodApi().analyticsLocalSaleTotal(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleTotalResponse response = client.seller().betaMethodApi().analyticsLocalSaleTotal(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1113,7 +1113,7 @@ io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersIte
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoResponse response = client.betaMethodApi().analyticsLocalSaleClustersItemsInfo(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleClustersItemsInfoResponse response = client.seller().betaMethodApi().analyticsLocalSaleClustersItemsInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1175,7 +1175,7 @@ io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsCluste
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoResponse response = client.betaMethodApi().analyticsLocalSaleItemsClustersInfo(request);
+io.github.syttz.ozon4j.model.betamethod.Analyticsv1AnalyticsLocalSaleItemsClustersInfoResponse response = client.seller().betaMethodApi().analyticsLocalSaleItemsClustersInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1236,7 +1236,7 @@ io.github.syttz.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListResponse response = client.betaMethodApi().warehouseRfbsReturnPointList(request);
+io.github.syttz.ozon4j.model.betamethod.V1WarehouseRfbsReturnPointListResponse response = client.seller().betaMethodApi().warehouseRfbsReturnPointList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1288,7 +1288,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.betamethod.Supplyorderv1SupplyOrderShipmentPlanComplianceGetResponse response = client.betaMethodApi().supplyOrderShipmentPlanComplianceGet();
+io.github.syttz.ozon4j.model.betamethod.Supplyorderv1SupplyOrderShipmentPlanComplianceGetResponse response = client.seller().betaMethodApi().supplyOrderShipmentPlanComplianceGet();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1335,7 +1335,7 @@ io.github.syttz.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeResponse response = client.betaMethodApi().boxGetByBarcode(request);
+io.github.syttz.ozon4j.model.betamethod.Returnv1BoxGetByBarcodeResponse response = client.seller().betaMethodApi().boxGetByBarcode(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1386,7 +1386,7 @@ io.github.syttz.ozon4j.model.betamethod.Productv1ProductMismatchesListRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Productv1ProductMismatchesListResponse response = client.betaMethodApi().productMismatchesList(request);
+io.github.syttz.ozon4j.model.betamethod.Productv1ProductMismatchesListResponse response = client.seller().betaMethodApi().productMismatchesList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1442,7 +1442,7 @@ io.github.syttz.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListRequ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListResponse response = client.betaMethodApi().reportFinanceRealizationList(request);
+io.github.syttz.ozon4j.model.betamethod.Reportv1ReportFinanceRealizationListResponse response = client.seller().betaMethodApi().reportFinanceRealizationList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1498,7 +1498,7 @@ io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberRe
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportResponse response = client.betaMethodApi().createFinanceRealizationNumberReport(request);
+io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberReportResponse response = client.seller().betaMethodApi().createFinanceRealizationNumberReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1553,7 +1553,7 @@ io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPo
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportResponse response = client.betaMethodApi().createFinanceRealizationNumberPostingReport(request);
+io.github.syttz.ozon4j.model.betamethod.Reportv1CreateFinanceRealizationNumberPostingReportResponse response = client.seller().betaMethodApi().createFinanceRealizationNumberPostingReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

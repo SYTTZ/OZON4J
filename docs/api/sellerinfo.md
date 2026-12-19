@@ -1,7 +1,7 @@
 # SellerInfo（卖家信息）
 
 > 卖家信息：该服务共 **2** 个接口。
-> Java 访问器：`client.sellerInfoApi()`
+> Java 访问器：`client.seller().sellerInfoApi()`
 
 ## 接口列表
 
@@ -30,7 +30,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.sellerinfo.V1SellerInfoResponse response = client.sellerInfoApi().sellerInfo();
+io.github.syttz.ozon4j.model.sellerinfo.V1SellerInfoResponse response = client.seller().sellerInfoApi().sellerInfo();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -68,7 +68,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.sellerinfo.V1SellerOzonLogisticsInfoResponse response = client.sellerInfoApi().sellerOzonLogisticsInfo();
+io.github.syttz.ozon4j.model.sellerinfo.V1SellerOzonLogisticsInfoResponse response = client.seller().sellerInfoApi().sellerOzonLogisticsInfo();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

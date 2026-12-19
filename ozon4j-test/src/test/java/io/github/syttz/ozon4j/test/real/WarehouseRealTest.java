@@ -17,7 +17,7 @@ class WarehouseRealTest extends RealApiTestBase {
     @Test
     @DisplayName("仓库列表可解析（v2）")
     void warehouseListV2() throws Exception {
-        var list = client.warehouseAPIApi().warehouseListV2(
+        var list = client.seller().warehouseAPIApi().warehouseListV2(
                 io.github.syttz.ozon4j.model.warehouseapi.V2WarehouseListV2Request.builder().build());
 
         assertNotNull(list, "应返回仓库列表");
@@ -33,7 +33,7 @@ class WarehouseRealTest extends RealApiTestBase {
     @Test
     @DisplayName("配送方式列表可解析（v2）")
     void deliveryMethodListV2() throws Exception {
-        var list = client.warehouseAPIApi().deliveryMethodListV2(
+        var list = client.seller().warehouseAPIApi().deliveryMethodListV2(
                 io.github.syttz.ozon4j.model.warehouseapi.V2DeliveryMethodListV2Request.builder()
                         .limit(10L)
                         .build());
@@ -46,7 +46,7 @@ class WarehouseRealTest extends RealApiTestBase {
     @Test
     @DisplayName("无效商品仓库查询可解析")
     void warehouseWithInvalidProducts() throws Exception {
-        var list = client.warehouseAPIApi().warehouseWithInvalidProducts();
+        var list = client.seller().warehouseAPIApi().warehouseWithInvalidProducts();
         assertNotNull(list, "应返回结果");
         System.out.printf("[%s] 无效商品仓库查询成功%n", env());
     }

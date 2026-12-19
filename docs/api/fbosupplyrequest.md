@@ -1,7 +1,7 @@
 # FboSupplyRequest（FBO 供货申请）
 
 > FBO 供货申请：该服务共 **27** 个接口。
-> Java 访问器：`client.fboSupplyRequestApi()`
+> Java 访问器：`client.seller().fboSupplyRequestApi()`
 
 ## 接口列表
 
@@ -61,7 +61,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1DraftClusterListRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1DraftClusterListResponse response = client.fboSupplyRequestApi().draftClusterList(request);
+io.github.syttz.ozon4j.model.fbosupply.V1DraftClusterListResponse response = client.seller().fboSupplyRequestApi().draftClusterList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -108,7 +108,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.fbosupply.V2DraftClusterListResponse response = client.fboSupplyRequestApi().draftClusterList();
+io.github.syttz.ozon4j.model.fbosupply.V2DraftClusterListResponse response = client.seller().fboSupplyRequestApi().draftClusterList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -156,7 +156,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1DraftGetWarehouseFboListRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1DraftGetWarehouseFboListResponse response = client.fboSupplyRequestApi().draftGetWarehouseFboList(request);
+io.github.syttz.ozon4j.model.fbosupply.V1DraftGetWarehouseFboListResponse response = client.seller().fboSupplyRequestApi().draftGetWarehouseFboList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -210,7 +210,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1DraftCrossdockCreateRequest request = i
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1DraftCreateCommonResponse response = client.fboSupplyRequestApi().draftCrossdockCreate(request);
+io.github.syttz.ozon4j.model.fbosupply.V1DraftCreateCommonResponse response = client.seller().fboSupplyRequestApi().draftCrossdockCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -264,7 +264,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1DraftDirectCreateRequest request = io.g
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1DraftCreateCommonResponse response = client.fboSupplyRequestApi().draftDirectCreate(request);
+io.github.syttz.ozon4j.model.fbosupply.V1DraftCreateCommonResponse response = client.seller().fboSupplyRequestApi().draftDirectCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -318,7 +318,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1DraftMultiClusterCreateRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1DraftCreateCommonResponse response = client.fboSupplyRequestApi().draftMultiClusterCreate(request);
+io.github.syttz.ozon4j.model.fbosupply.V1DraftCreateCommonResponse response = client.seller().fboSupplyRequestApi().draftMultiClusterCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -371,7 +371,7 @@ io.github.syttz.ozon4j.model.fbosupply.V2DraftCreateInfoRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V2DraftCreateInfoResponse response = client.fboSupplyRequestApi().draftCreateInfo(request);
+io.github.syttz.ozon4j.model.fbosupply.V2DraftCreateInfoResponse response = client.seller().fboSupplyRequestApi().draftCreateInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -425,7 +425,7 @@ io.github.syttz.ozon4j.model.fbosupply.V2DraftTimeslotInfoRequest request = io.g
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V2DraftTimeslotInfoResponse response = client.fboSupplyRequestApi().draftTimeslotInfo(request);
+io.github.syttz.ozon4j.model.fbosupply.V2DraftTimeslotInfoResponse response = client.seller().fboSupplyRequestApi().draftTimeslotInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -482,7 +482,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1CargoesCreateRequest request = io.githu
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1CargoesCreateResponse response = client.fboSupplyRequestApi().cargoesCreate(request);
+io.github.syttz.ozon4j.model.fbosupply.V1CargoesCreateResponse response = client.seller().fboSupplyRequestApi().cargoesCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -535,7 +535,7 @@ io.github.syttz.ozon4j.model.fbosupply.V2CargoesCreateInfoV2Request request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V2CargoesCreateInfoV2Response response = client.fboSupplyRequestApi().cargoesCreateInfoV2(request);
+io.github.syttz.ozon4j.model.fbosupply.V2CargoesCreateInfoV2Response response = client.seller().fboSupplyRequestApi().cargoesCreateInfoV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -586,7 +586,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1CargoesGetRequest request = io.github.s
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1CargoesGetResponse response = client.fboSupplyRequestApi().cargoesGet(request);
+io.github.syttz.ozon4j.model.fbosupply.V1CargoesGetResponse response = client.seller().fboSupplyRequestApi().cargoesGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -637,7 +637,7 @@ io.github.syttz.ozon4j.model.fbosupply.Cargoesv2CargoesGetRequest request = io.g
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.Cargoesv2CargoesGetResponse response = client.fboSupplyRequestApi().cargoesGetV2(request);
+io.github.syttz.ozon4j.model.fbosupply.Cargoesv2CargoesGetResponse response = client.seller().fboSupplyRequestApi().cargoesGetV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -693,7 +693,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1CargoesDeleteRequest request = io.githu
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1CargoesDeleteResponse response = client.fboSupplyRequestApi().cargoesDelete(request);
+io.github.syttz.ozon4j.model.fbosupply.V1CargoesDeleteResponse response = client.seller().fboSupplyRequestApi().cargoesDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -748,7 +748,7 @@ io.github.syttz.ozon4j.model.fbosupply.Cargoesv2CargoesDeleteRequest request = i
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.Cargoesv2CargoesDeleteResponse response = client.fboSupplyRequestApi().cargoesDeleteV2(request);
+io.github.syttz.ozon4j.model.fbosupply.Cargoesv2CargoesDeleteResponse response = client.seller().fboSupplyRequestApi().cargoesDeleteV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -806,7 +806,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1CargoesDeleteStatusRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1CargoesDeleteStatusResponse response = client.fboSupplyRequestApi().cargoesDeleteStatus(request);
+io.github.syttz.ozon4j.model.fbosupply.V1CargoesDeleteStatusResponse response = client.seller().fboSupplyRequestApi().cargoesDeleteStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -857,7 +857,7 @@ io.github.syttz.ozon4j.model.fbosupply.Cargoesv2CargoesDeleteStatusRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.Cargoesv2CargoesDeleteStatusResponse response = client.fboSupplyRequestApi().cargoesDeleteStatusV2(request);
+io.github.syttz.ozon4j.model.fbosupply.Cargoesv2CargoesDeleteStatusResponse response = client.seller().fboSupplyRequestApi().cargoesDeleteStatusV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -912,7 +912,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1CargoesRulesGetRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1CargoesRulesGetResponse response = client.fboSupplyRequestApi().cargoesRulesGet(request);
+io.github.syttz.ozon4j.model.fbosupply.V1CargoesRulesGetResponse response = client.seller().fboSupplyRequestApi().cargoesRulesGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -964,7 +964,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1CargoesLabelCreateRequest request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1CargoesLabelCreateResponse response = client.fboSupplyRequestApi().cargoesLabelCreate(request);
+io.github.syttz.ozon4j.model.fbosupply.V1CargoesLabelCreateResponse response = client.seller().fboSupplyRequestApi().cargoesLabelCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1016,7 +1016,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1CargoesLabelGetRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1CargoesLabelGetResponse response = client.fboSupplyRequestApi().cargoesLabelGet(request);
+io.github.syttz.ozon4j.model.fbosupply.V1CargoesLabelGetResponse response = client.seller().fboSupplyRequestApi().cargoesLabelGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1067,7 +1067,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderCancelRequest request = io.g
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderCancelResponse response = client.fboSupplyRequestApi().supplyOrderCancel(request);
+io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderCancelResponse response = client.seller().fboSupplyRequestApi().supplyOrderCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1118,7 +1118,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderCancelStatusRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderCancelStatusResponse response = client.fboSupplyRequestApi().supplyOrderCancelStatus(request);
+io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderCancelStatusResponse response = client.seller().fboSupplyRequestApi().supplyOrderCancelStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1171,7 +1171,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderContentUpdateRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderContentUpdateResponse response = client.fboSupplyRequestApi().supplyOrderContentUpdate(request);
+io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderContentUpdateResponse response = client.seller().fboSupplyRequestApi().supplyOrderContentUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1224,7 +1224,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderContentUpdateStatusRequest r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderContentUpdateStatusResponse response = client.fboSupplyRequestApi().supplyOrderContentUpdateStatus(request);
+io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderContentUpdateStatusResponse response = client.seller().fboSupplyRequestApi().supplyOrderContentUpdateStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1276,7 +1276,7 @@ io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderContentUpdateValidationReque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderContentUpdateValidationResponse response = client.fboSupplyRequestApi().supplyOrderContentUpdateValidation(request);
+io.github.syttz.ozon4j.model.fbosupply.V1SupplyOrderContentUpdateValidationResponse response = client.seller().fboSupplyRequestApi().supplyOrderContentUpdateValidation(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1331,7 +1331,7 @@ io.github.syttz.ozon4j.model.fbosupply.V2DraftSupplyCreateRequest request = io.g
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V2DraftSupplyCreateResponse response = client.fboSupplyRequestApi().draftSupplyCreate(request);
+io.github.syttz.ozon4j.model.fbosupply.V2DraftSupplyCreateResponse response = client.seller().fboSupplyRequestApi().draftSupplyCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1385,7 +1385,7 @@ io.github.syttz.ozon4j.model.fbosupply.V2DraftSupplyCreateStatusRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbosupply.V2DraftSupplyCreateStatusResponse response = client.fboSupplyRequestApi().draftSupplyCreateStatus(request);
+io.github.syttz.ozon4j.model.fbosupply.V2DraftSupplyCreateStatusResponse response = client.seller().fboSupplyRequestApi().draftSupplyCreateStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -1431,7 +1431,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.fbosupply.V1WarehouseFboSellerListResponse response = client.fboSupplyRequestApi().warehouseFboSellerList();
+io.github.syttz.ozon4j.model.fbosupply.V1WarehouseFboSellerListResponse response = client.seller().fboSupplyRequestApi().warehouseFboSellerList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

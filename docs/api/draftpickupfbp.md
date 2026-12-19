@@ -1,7 +1,7 @@
 # DraftPickupFBP（FBP Pick-up 草稿）
 
 > FBP Pick-up 草稿：该服务共 **5** 个接口。
-> Java 访问器：`client.draftPickupFBPApi()`
+> Java 访问器：`client.seller().draftPickupFBPApi()`
 
 ## 接口列表
 
@@ -41,7 +41,7 @@ io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupCreateRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupCreateResponse response = client.draftPickupFBPApi().fbpDraftPickupCreate(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupCreateResponse response = client.seller().draftPickupFBPApi().fbpDraftPickupCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -95,7 +95,7 @@ io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteResponse response = client.draftPickupFBPApi().fbpDraftPickUpDelete(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpDeleteResponse response = client.seller().draftPickupFBPApi().fbpDraftPickUpDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -148,7 +148,7 @@ io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditResponse response = client.draftPickupFBPApi().fbpDraftPickupDlvEdit(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickupDlvEditResponse response = client.seller().draftPickupFBPApi().fbpDraftPickupDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -202,7 +202,7 @@ io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateResponse response = client.draftPickupFBPApi().fbpDraftPickUpProductValidate(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpProductValidateResponse response = client.seller().draftPickupFBPApi().fbpDraftPickUpProductValidate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -255,7 +255,7 @@ io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateResponse response = client.draftPickupFBPApi().fbpDraftPickUpRegistrate(request);
+io.github.syttz.ozon4j.model.draftpickup.V1FbpDraftPickUpRegistrateResponse response = client.seller().draftPickupFBPApi().fbpDraftPickUpRegistrate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

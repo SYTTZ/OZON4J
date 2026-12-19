@@ -44,8 +44,8 @@ class UnifiedClientTest {
             SellerClient seller = client.seller();
             assertNotNull(seller);
             assertNotNull(seller.sellerInfoApi());
-            // 门面方法仍然可用（向后兼容）
-            assertSame(seller.sellerInfoApi(), client.sellerInfoApi());
+            // 门面已不再直接暴露 Seller 方法，统一走 client.seller()
+            assertSame(seller, client.seller());
         }
     }
 

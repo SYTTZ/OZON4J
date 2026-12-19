@@ -1,7 +1,7 @@
 # FboPostingAPI（FBO 发货单）
 
 > FBO 发货单：该服务共 **3** 个接口。
-> Java 访问器：`client.fboPostingAPIApi()`
+> Java 访问器：`client.seller().fboPostingAPIApi()`
 
 ## 接口列表
 
@@ -38,7 +38,7 @@ io.github.syttz.ozon4j.model.fboposting.V1PostingCancelRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fboposting.V1PostingCancelResponse response = client.fboPostingAPIApi().postingCancel(request);
+io.github.syttz.ozon4j.model.fboposting.V1PostingCancelResponse response = client.seller().fboPostingAPIApi().postingCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -91,7 +91,7 @@ io.github.syttz.ozon4j.model.fboposting.V1PostingCancelStatusRequest request = i
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fboposting.V1PostingCancelStatusResponse response = client.fboPostingAPIApi().postingCancelStatus(request);
+io.github.syttz.ozon4j.model.fboposting.V1PostingCancelStatusResponse response = client.seller().fboPostingAPIApi().postingCancelStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -142,7 +142,7 @@ io.github.syttz.ozon4j.model.fboposting.V1PostingMarksRequest request = io.githu
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fboposting.V1PostingMarksResponse response = client.fboPostingAPIApi().postingMarks(request);
+io.github.syttz.ozon4j.model.fboposting.V1PostingMarksResponse response = client.seller().fboPostingAPIApi().postingMarks(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

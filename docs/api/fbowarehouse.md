@@ -1,7 +1,7 @@
 # FBOWarehouse（FBO 仓库）
 
 > FBO 仓库：该服务共 **1** 个接口。
-> Java 访问器：`client.fboWarehouseApi()`
+> Java 访问器：`client.seller().fboWarehouseApi()`
 
 ## 接口列表
 
@@ -34,7 +34,7 @@ io.github.syttz.ozon4j.model.fbowarehouse.V1WarehouseOZONListRequest request = i
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbowarehouse.V1WarehouseOZONListResponse response = client.fboWarehouseApi().warehouseOZONList(request);
+io.github.syttz.ozon4j.model.fbowarehouse.V1WarehouseOZONListResponse response = client.seller().fboWarehouseApi().warehouseOZONList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

@@ -1,7 +1,7 @@
 # WarehouseAPI（FBS / rFBS 仓库）
 
 > FBS / rFBS 仓库：该服务共 **10** 个接口。
-> Java 访问器：`client.warehouseAPIApi()`
+> Java 访问器：`client.seller().warehouseAPIApi()`
 
 ## 接口列表
 
@@ -45,7 +45,7 @@ io.github.syttz.ozon4j.model.warehouseapi.V1WarehouseListRequest request = io.gi
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.warehouseapi.WarehouseWarehouseListResponse response = client.warehouseAPIApi().warehouseList(request);
+io.github.syttz.ozon4j.model.warehouseapi.WarehouseWarehouseListResponse response = client.seller().warehouseAPIApi().warehouseList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -104,7 +104,7 @@ io.github.syttz.ozon4j.model.warehouseapi.WarehouseDeliveryMethodListRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.warehouseapi.WarehouseDeliveryMethodListResponse response = client.warehouseAPIApi().deliveryMethodList(request);
+io.github.syttz.ozon4j.model.warehouseapi.WarehouseDeliveryMethodListResponse response = client.seller().warehouseAPIApi().deliveryMethodList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -164,7 +164,7 @@ io.github.syttz.ozon4j.model.warehouseapi.V2DeliveryMethodListV2Request request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.warehouseapi.V2DeliveryMethodListV2Response response = client.warehouseAPIApi().deliveryMethodListV2(request);
+io.github.syttz.ozon4j.model.warehouseapi.V2DeliveryMethodListV2Response response = client.seller().warehouseAPIApi().deliveryMethodListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -222,7 +222,7 @@ io.github.syttz.ozon4j.model.warehouseapi.V1GetDeliveryMethodReturnSettingsV1Req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.warehouseapi.V1GetDeliveryMethodReturnSettingsV1Response response = client.warehouseAPIApi().getDeliveryMethodReturnSettingsV1(request);
+io.github.syttz.ozon4j.model.warehouseapi.V1GetDeliveryMethodReturnSettingsV1Response response = client.seller().warehouseAPIApi().getDeliveryMethodReturnSettingsV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -275,7 +275,7 @@ io.github.syttz.ozon4j.model.warehouseapi.V2WarehouseListV2Request request = io.
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.warehouseapi.V2WarehouseListV2Response response = client.warehouseAPIApi().warehouseListV2(request);
+io.github.syttz.ozon4j.model.warehouseapi.V2WarehouseListV2Response response = client.seller().warehouseAPIApi().warehouseListV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -328,7 +328,7 @@ io.github.syttz.ozon4j.model.warehouseapi.V1GetWarehouseFBSOperationStatusReques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.warehouseapi.V1GetWarehouseFBSOperationStatusResponse response = client.warehouseAPIApi().getWarehouseFBSOperationStatus(request);
+io.github.syttz.ozon4j.model.warehouseapi.V1GetWarehouseFBSOperationStatusResponse response = client.seller().warehouseAPIApi().getWarehouseFBSOperationStatus(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -381,7 +381,7 @@ io.github.syttz.ozon4j.model.warehouseapi.V1ArchiveWarehouseFBSRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.warehouseapi.V1ArchiveWarehouseFBSResponse response = client.warehouseAPIApi().archiveWarehouseFBS(request);
+io.github.syttz.ozon4j.model.warehouseapi.V1ArchiveWarehouseFBSResponse response = client.seller().warehouseAPIApi().archiveWarehouseFBS(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -435,7 +435,7 @@ io.github.syttz.ozon4j.model.warehouseapi.V1UnarchiveWarehouseFBSRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.warehouseapi.V1UnarchiveWarehouseFBSResponse response = client.warehouseAPIApi().unarchiveWarehouseFBS(request);
+io.github.syttz.ozon4j.model.warehouseapi.V1UnarchiveWarehouseFBSResponse response = client.seller().warehouseAPIApi().unarchiveWarehouseFBS(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -488,7 +488,7 @@ io.github.syttz.ozon4j.model.warehouseapi.V1WarehouseInvalidProductsGetRequest r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.warehouseapi.V1WarehouseInvalidProductsGetResponse response = client.warehouseAPIApi().warehouseInvalidProductsGet(request);
+io.github.syttz.ozon4j.model.warehouseapi.V1WarehouseInvalidProductsGetResponse response = client.seller().warehouseAPIApi().warehouseInvalidProductsGet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -535,7 +535,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.warehouseapi.V1WarehouseWithInvalidProductsResponse response = client.warehouseAPIApi().warehouseWithInvalidProducts();
+io.github.syttz.ozon4j.model.warehouseapi.V1WarehouseWithInvalidProductsResponse response = client.seller().warehouseAPIApi().warehouseWithInvalidProducts();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

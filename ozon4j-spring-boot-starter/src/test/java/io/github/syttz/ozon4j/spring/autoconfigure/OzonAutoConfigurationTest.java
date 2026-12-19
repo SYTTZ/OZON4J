@@ -25,7 +25,7 @@ class OzonAutoConfigurationTest {
                 .run(context -> {
                     assertThat(context).hasSingleBean(OzonClient.class);
                     // Seller 子服务已就绪
-                    assertThat(context.getBean(OzonClient.class).fbsApi()).isNotNull();
+                    assertThat(context.getBean(OzonClient.class).seller().fbsApi()).isNotNull();
                     assertThat(context.getBean(OzonClient.class).seller()).isNotNull();
                 });
     }

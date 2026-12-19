@@ -1,7 +1,7 @@
 # ReportAPI（报表）
 
 > 报表：该服务共 **12** 个接口。
-> Java 访问器：`client.reportAPIApi()`
+> Java 访问器：`client.seller().reportAPIApi()`
 
 ## 接口列表
 
@@ -45,7 +45,7 @@ io.github.syttz.ozon4j.model.reportapi.ReportReportInfoRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.ReportReportInfoResponse response = client.reportAPIApi().reportInfo(request);
+io.github.syttz.ozon4j.model.reportapi.ReportReportInfoResponse response = client.seller().reportAPIApi().reportInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -102,7 +102,7 @@ io.github.syttz.ozon4j.model.reportapi.ReportReportListRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.ReportReportListResponse response = client.reportAPIApi().reportList(request);
+io.github.syttz.ozon4j.model.reportapi.ReportReportListResponse response = client.seller().reportAPIApi().reportList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -162,7 +162,7 @@ io.github.syttz.ozon4j.model.reportapi.ReportCreateCompanyProductsReportRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.ReportCreateReportResponse response = client.reportAPIApi().createCompanyProductsReport(request);
+io.github.syttz.ozon4j.model.reportapi.ReportCreateReportResponse response = client.seller().reportAPIApi().createCompanyProductsReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -222,7 +222,7 @@ io.github.syttz.ozon4j.model.reportapi.V2ReportReturnsCreateRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.V2ReportReturnsCreateResponse response = client.reportAPIApi().reportReturnsCreate(request);
+io.github.syttz.ozon4j.model.reportapi.V2ReportReturnsCreateResponse response = client.seller().reportAPIApi().reportReturnsCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -280,7 +280,7 @@ io.github.syttz.ozon4j.model.reportapi.ReportCreateCompanyPostingsReportRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.ReportCreateReportResponse response = client.reportAPIApi().createCompanyPostingsReport(request);
+io.github.syttz.ozon4j.model.reportapi.ReportCreateReportResponse response = client.seller().reportAPIApi().createCompanyPostingsReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -340,7 +340,7 @@ io.github.syttz.ozon4j.model.reportapi.V3FinanceCashFlowStatementListRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.V3FinanceCashFlowStatementListResponse response = client.reportAPIApi().financeCashFlowStatementList(request);
+io.github.syttz.ozon4j.model.reportapi.V3FinanceCashFlowStatementListResponse response = client.seller().reportAPIApi().financeCashFlowStatementList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -393,7 +393,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.reportapi.ReportCreateDiscountedResponse response = client.reportAPIApi().createDiscountedReport();
+io.github.syttz.ozon4j.model.reportapi.ReportCreateDiscountedResponse response = client.seller().reportAPIApi().createDiscountedReport();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -441,7 +441,7 @@ io.github.syttz.ozon4j.model.reportapi.V1CreateStockByWarehouseReportRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.reportAPIApi().createStockByWarehouseReport(request);
+io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.seller().reportAPIApi().createStockByWarehouseReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -498,7 +498,7 @@ io.github.syttz.ozon4j.model.reportapi.V1CreatePlacementByProductsReportRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.V1CreatePlacementByProductsReportResponse response = client.reportAPIApi().createPlacementByProductsReport(request);
+io.github.syttz.ozon4j.model.reportapi.V1CreatePlacementByProductsReportResponse response = client.seller().reportAPIApi().createPlacementByProductsReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -551,7 +551,7 @@ io.github.syttz.ozon4j.model.reportapi.V1CreatePlacementBySuppliesReportRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.V1CreatePlacementBySuppliesReportResponse response = client.reportAPIApi().createPlacementBySuppliesReport(request);
+io.github.syttz.ozon4j.model.reportapi.V1CreatePlacementBySuppliesReportResponse response = client.seller().reportAPIApi().createPlacementBySuppliesReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -603,7 +603,7 @@ io.github.syttz.ozon4j.model.reportapi.V1ReportMarkedProductsSalesCreateRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.reportAPIApi().createCompanyMarkedProductsSalesReport(request);
+io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.seller().reportAPIApi().createCompanyMarkedProductsSalesReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -655,7 +655,7 @@ io.github.syttz.ozon4j.model.reportapi.Reportv1CreateCompanyFinanceRealizationPo
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.Reportv1CreateCompanyFinanceRealizationPostingReportResponse response = client.reportAPIApi().createCompanyFinanceRealizationPostingReport(request);
+io.github.syttz.ozon4j.model.reportapi.Reportv1CreateCompanyFinanceRealizationPostingReportResponse response = client.seller().reportAPIApi().createCompanyFinanceRealizationPostingReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

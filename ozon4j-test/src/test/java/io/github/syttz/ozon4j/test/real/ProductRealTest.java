@@ -19,7 +19,7 @@ class ProductRealTest extends RealApiTestBase {
     @Test
     @DisplayName("商品列表可解析（空店铺也应正常返回）")
     void productList() throws Exception {
-        var list = client.productAPIApi().getProductList(
+        var list = client.seller().productAPIApi().getProductList(
                 Productv3GetProductListRequest.builder()
                         .filter(Productv3GetProductListRequestFilter.builder()
                                 .visibility(io.github.syttz.ozon4j.model.productapi.Productv3GetProductListRequestFilterFilterVisibility.ALL)
@@ -37,7 +37,7 @@ class ProductRealTest extends RealApiTestBase {
     @Test
     @DisplayName("价格信息可查询")
     void prices() throws Exception {
-        var prices = client.pricesStocksAPIApi().getProductInfoPrices(
+        var prices = client.seller().pricesStocksAPIApi().getProductInfoPrices(
                 io.github.syttz.ozon4j.model.pricesstocks.Productv5GetProductInfoPricesV5Request.builder()
                         .filter(io.github.syttz.ozon4j.model.pricesstocks.Productv5Filter.builder()
                                 .visibility(io.github.syttz.ozon4j.model.pricesstocks
@@ -54,7 +54,7 @@ class ProductRealTest extends RealApiTestBase {
     @Test
     @DisplayName("库存信息可查询")
     void stocks() throws Exception {
-        var stocks = client.pricesStocksAPIApi().getProductInfoStocks(
+        var stocks = client.seller().pricesStocksAPIApi().getProductInfoStocks(
                 io.github.syttz.ozon4j.model.pricesstocks.V4GetProductInfoStocksRequest.builder()
                         .filter(io.github.syttz.ozon4j.model.pricesstocks
                                 .V4GetProductInfoStocksRequestFilter.builder()

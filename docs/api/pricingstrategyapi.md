@@ -1,7 +1,7 @@
 # PricingStrategyAPI（价格策略）
 
 > 价格策略：该服务共 **12** 个接口。
-> Java 访问器：`client.pricingStrategyAPIApi()`
+> Java 访问器：`client.seller().pricingStrategyAPIApi()`
 
 ## 接口列表
 
@@ -46,7 +46,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1GetCompetitorsRequest request = i
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1GetCompetitorsResponse response = client.pricingStrategyAPIApi().competitors(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetCompetitorsResponse response = client.seller().pricingStrategyAPIApi().competitors(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -99,7 +99,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyListRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyListResponse response = client.pricingStrategyAPIApi().list(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyListResponse response = client.seller().pricingStrategyAPIApi().list(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -152,7 +152,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1CreatePricingStrategyRequest requ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1CreatePricingStrategyResponse response = client.pricingStrategyAPIApi().create(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1CreatePricingStrategyResponse response = client.seller().pricingStrategyAPIApi().create(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -204,7 +204,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyResponse response = client.pricingStrategyAPIApi().info(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyResponse response = client.seller().pricingStrategyAPIApi().info(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -257,7 +257,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1UpdatePricingStrategyRequest requ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAPIApi().update(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1Empty response = client.seller().pricingStrategyAPIApi().update(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -311,7 +311,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1AddStrategyItemsRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1AddStrategyItemsResponse response = client.pricingStrategyAPIApi().items-add(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1AddStrategyItemsResponse response = client.seller().pricingStrategyAPIApi().items-add(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -363,7 +363,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1ItemIDsRequest request = io.githu
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyIDsByItemIDsResponse response = client.pricingStrategyAPIApi().ids(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyIDsByItemIDsResponse response = client.seller().pricingStrategyAPIApi().ids(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -414,7 +414,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemsResponse response = client.pricingStrategyAPIApi().items-list(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemsResponse response = client.seller().pricingStrategyAPIApi().items-list(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -465,7 +465,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoRequest reques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoResponse response = client.pricingStrategyAPIApi().items-info(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1GetStrategyItemInfoResponse response = client.seller().pricingStrategyAPIApi().items-info(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -516,7 +516,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1ItemIDsRequest request = io.githu
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1DeleteStrategyItemsResponse response = client.pricingStrategyAPIApi().items-delete(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1DeleteStrategyItemsResponse response = client.seller().pricingStrategyAPIApi().items-delete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -568,7 +568,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1UpdateStatusStrategyRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAPIApi().status(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1Empty response = client.seller().pricingStrategyAPIApi().status(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -620,7 +620,7 @@ io.github.syttz.ozon4j.model.pricingstrategy.V1StrategyRequest request = io.gith
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.pricingstrategy.V1Empty response = client.pricingStrategyAPIApi().delete(request);
+io.github.syttz.ozon4j.model.pricingstrategy.V1Empty response = client.seller().pricingStrategyAPIApi().delete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

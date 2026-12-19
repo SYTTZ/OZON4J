@@ -266,287 +266,230 @@ public class OzonClientImpl implements OzonClient {
         this.notificationApi = new NotificationApiImpl(executor);
     }
 
-    @Override
     public APIkeyApi apIkeyApi() {
         return apIkeyApi;
     }
 
-    @Override
     public SellerInfoApi sellerInfoApi() {
         return sellerInfoApi;
     }
 
-    @Override
     public CategoryAPIApi categoryAPIApi() {
         return categoryAPIApi;
     }
 
-    @Override
     public ProductAPIApi productAPIApi() {
         return productAPIApi;
     }
 
-    @Override
     public BarcodeAPIApi barcodeAPIApi() {
         return barcodeAPIApi;
     }
 
-    @Override
     public PricesStocksAPIApi pricesStocksAPIApi() {
         return pricesStocksAPIApi;
     }
 
-    @Override
     public PromosApi promosApi() {
         return promosApi;
     }
 
-    @Override
     public PricingStrategyAPIApi pricingStrategyAPIApi() {
         return pricingStrategyAPIApi;
     }
 
-    @Override
     public PassApi passApi() {
         return passApi;
     }
 
-    @Override
     public BrandAPIApi brandAPIApi() {
         return brandAPIApi;
     }
 
-    @Override
     public CertificationAPIApi certificationAPIApi() {
         return certificationAPIApi;
     }
 
-    @Override
     public WarehouseAPIApi warehouseAPIApi() {
         return warehouseAPIApi;
     }
 
-    @Override
     public FBOWarehouseApi fboWarehouseApi() {
         return fboWarehouseApi;
     }
 
-    @Override
     public PolygonAPIApi polygonAPIApi() {
         return polygonAPIApi;
     }
 
-    @Override
     public FBOApi fboApi() {
         return fboApi;
     }
 
-    @Override
     public FBOSupplyRequestApi fboSupplyRequestApi() {
         return fboSupplyRequestApi;
     }
 
-    @Override
     public FBOTransportApi fboTransportApi() {
         return fboTransportApi;
     }
 
-    @Override
     public FBSRFBSMarksApi fbsrfbsMarksApi() {
         return fbsrfbsMarksApi;
     }
 
-    @Override
     public DeliveryFBSApi deliveryFBSApi() {
         return deliveryFBSApi;
     }
 
-    @Override
     public DeliveryrFBSApi deliveryrFBSApi() {
         return deliveryrFBSApi;
     }
 
-    @Override
     public FBSApi fbsApi() {
         return fbsApi;
     }
 
-    @Override
     public RFBSReturnsAPIApi rfbsReturnsAPIApi() {
         return rfbsReturnsAPIApi;
     }
 
-    @Override
     public CancellationAPIApi cancellationAPIApi() {
         return cancellationAPIApi;
     }
 
-    @Override
     public ReturnsAPIApi returnsAPIApi() {
         return returnsAPIApi;
     }
 
-    @Override
     public ReturnAPIApi returnAPIApi() {
         return returnAPIApi;
     }
 
-    @Override
     public ChatAPIApi chatAPIApi() {
         return chatAPIApi;
     }
 
-    @Override
     public SupplierAPIApi supplierAPIApi() {
         return supplierAPIApi;
     }
 
-    @Override
     public ReportAPIApi reportAPIApi() {
         return reportAPIApi;
     }
 
-    @Override
     public AnalyticsAPIApi analyticsAPIApi() {
         return analyticsAPIApi;
     }
 
-    @Override
     public FinanceAPIApi financeAPIApi() {
         return financeAPIApi;
     }
 
-    @Override
     public ReceiptApi receiptApi() {
         return receiptApi;
     }
 
-    @Override
     public SellerRatingApi sellerRatingApi() {
         return sellerRatingApi;
     }
 
-    @Override
     public DigitalApi digitalApi() {
         return digitalApi;
     }
 
-    @Override
     public ReviewAPIApi reviewAPIApi() {
         return reviewAPIApi;
     }
 
-    @Override
     public QuestionsAnswersApi questionsAnswersApi() {
         return questionsAnswersApi;
     }
 
-    @Override
     public BetaMethodApi betaMethodApi() {
         return betaMethodApi;
     }
 
-    @Override
     public SupplyOrderAPIApi supplyOrderAPIApi() {
         return supplyOrderAPIApi;
     }
 
-    @Override
     public FBSWarehouseSetupApi fbsWarehouseSetupApi() {
         return fbsWarehouseSetupApi;
     }
 
-    @Override
     public RFBSWarehouseSetupApi rfbsWarehouseSetupApi() {
         return rfbsWarehouseSetupApi;
     }
 
-    @Override
     public SellerActionsApi sellerActionsApi() {
         return sellerActionsApi;
     }
 
-    @Override
     public PromosBetaApi promosBetaApi() {
         return promosBetaApi;
     }
 
-    @Override
     public ReviewAPIBetaApi reviewAPIBetaApi() {
         return reviewAPIBetaApi;
     }
 
-    @Override
     public DraftDirectFBPApi draftDirectFBPApi() {
         return draftDirectFBPApi;
     }
 
-    @Override
     public DraftDropOffFBPApi draftDropOffFBPApi() {
         return draftDropOffFBPApi;
     }
 
-    @Override
     public OrderDirectFBPApi orderDirectFBPApi() {
         return orderDirectFBPApi;
     }
 
-    @Override
     public DeliveryFBPApi deliveryFBPApi() {
         return deliveryFBPApi;
     }
 
-    @Override
     public DraftPickupFBPApi draftPickupFBPApi() {
         return draftPickupFBPApi;
     }
 
-    @Override
     public DeliveryFBPDraftApi deliveryFBPDraftApi() {
         return deliveryFBPDraftApi;
     }
 
-    @Override
     public OrderDropOffFBPApi orderDropOffFBPApi() {
         return orderDropOffFBPApi;
     }
 
-    @Override
     public OrderPickupFBPApi orderPickupFBPApi() {
         return orderPickupFBPApi;
     }
 
-    @Override
     public CarriageAPIApi carriageAPIApi() {
         return carriageAPIApi;
     }
 
-    @Override
     public PremiumApi premiumApi() {
         return premiumApi;
     }
 
-    @Override
     public CancelReasonAPIApi cancelReasonAPIApi() {
         return cancelReasonAPIApi;
     }
 
-    @Override
     public DeliveryAPIApi deliveryAPIApi() {
         return deliveryAPIApi;
     }
 
-    @Override
     public OrderAPIApi orderAPIApi() {
         return orderAPIApi;
     }
 
-    @Override
     public FBOPostingAPIApi fboPostingAPIApi() {
         return fboPostingAPIApi;
     }
 
-    @Override
     public NotificationApi notificationApi() {
         return notificationApi;
     }

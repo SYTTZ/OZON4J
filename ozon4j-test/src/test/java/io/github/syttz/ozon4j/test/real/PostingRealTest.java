@@ -17,7 +17,7 @@ class PostingRealTest extends RealApiTestBase {
     @Test
     @DisplayName("FBS 订单列表可解析（v4）")
     void fbsList() throws Exception {
-        var list = client.fbsApi().postingFbsList(
+        var list = client.seller().fbsApi().postingFbsList(
                 io.github.syttz.ozon4j.model.fbs.Postingv4PostingFbsListRequest.builder()
                         .sortDir(io.github.syttz.ozon4j.model.fbs.Postingv4PostingFbsListRequestSortDirEnum.ASC)
                         .filter(io.github.syttz.ozon4j.model.fbs.Postingv4PostingFbsListRequestFilter.builder()
@@ -37,7 +37,7 @@ class PostingRealTest extends RealApiTestBase {
     @Test
     @DisplayName("FBS 取消原因可查询")
     void fbsCancelReasons() throws Exception {
-        var reasons = client.fbsApi().getPostingFbsCancelReasonList();
+        var reasons = client.seller().fbsApi().getPostingFbsCancelReasonList();
         assertNotNull(reasons, "应返回取消原因");
         System.out.printf("[%s] FBS 取消原因查询成功%n", env());
     }
@@ -45,7 +45,7 @@ class PostingRealTest extends RealApiTestBase {
     @Test
     @DisplayName("FBO 订单取消原因可查询")
     void fboCancelReasons() throws Exception {
-        var reasons = client.fboApi().getPostingFboCancelReasonList();
+        var reasons = client.seller().fboApi().getPostingFboCancelReasonList();
         assertNotNull(reasons, "应返回取消原因");
         System.out.printf("[%s] FBO 取消原因查询成功%n", env());
     }
@@ -53,7 +53,7 @@ class PostingRealTest extends RealApiTestBase {
     @Test
     @DisplayName("FBP 跨境仓库列表可解析")
     void fbpWarehouseList() throws Exception {
-        var list = client.deliveryFBPDraftApi().fbpWarehouseList();
+        var list = client.seller().deliveryFBPDraftApi().fbpWarehouseList();
         assertNotNull(list, "应返回 FBP 仓库");
         System.out.printf("[%s] FBP 仓库查询成功%n", env());
     }
@@ -61,7 +61,7 @@ class PostingRealTest extends RealApiTestBase {
     @Test
     @DisplayName("未支付订单的商品列表可查询")
     void unpaidLegalProductList() throws Exception {
-        var list = client.fbsApi().unpaidLegalProductList(
+        var list = client.seller().fbsApi().unpaidLegalProductList(
                 io.github.syttz.ozon4j.model.fbs.V1PostingUnpaidLegalProductListRequest.builder()
                         .limit(10)
                         .build());

@@ -1,7 +1,7 @@
 # PolygonAPI（配送范围（多边形））
 
 > 配送范围（多边形）：该服务共 **7** 个接口。
-> Java 访问器：`client.polygonAPIApi()`
+> Java 访问器：`client.seller().polygonAPIApi()`
 
 ## 接口列表
 
@@ -40,7 +40,7 @@ io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonCreateRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonCreateResponse response = client.polygonAPIApi().createPolygon(request);
+io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonCreateResponse response = client.seller().polygonAPIApi().createPolygon(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -97,7 +97,7 @@ io.github.syttz.ozon4j.model.polygonapi.Polygonv1PolygonBindRequest request = io
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.polygonapi.Polygonv1Empty response = client.polygonAPIApi().bindPolygon(request);
+io.github.syttz.ozon4j.model.polygonapi.Polygonv1Empty response = client.seller().polygonAPIApi().bindPolygon(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -157,7 +157,7 @@ io.github.syttz.ozon4j.model.polygonapi.V2PolygonBindRequest request = io.github
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.polygonAPIApi().polygonBind(request);
+OzonHttpClient.Empty response = client.seller().polygonAPIApi().polygonBind(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -209,7 +209,7 @@ io.github.syttz.ozon4j.model.polygonapi.V1PolygonDeleteRequest request = io.gith
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.polygonAPIApi().polygonDelete(request);
+OzonHttpClient.Empty response = client.seller().polygonAPIApi().polygonDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -259,7 +259,7 @@ io.github.syttz.ozon4j.model.polygonapi.V1PolygonListRequest request = io.github
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.polygonapi.V1PolygonListResponse response = client.polygonAPIApi().polygonList(request);
+io.github.syttz.ozon4j.model.polygonapi.V1PolygonListResponse response = client.seller().polygonAPIApi().polygonList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -314,7 +314,7 @@ io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeCoordinatesUpdateRequest re
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.polygonAPIApi().polygonTimeCoordinatesUpdate(request);
+OzonHttpClient.Empty response = client.seller().polygonAPIApi().polygonTimeCoordinatesUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -367,7 +367,7 @@ io.github.syttz.ozon4j.model.polygonapi.V1PolygonTimeSetRequest request = io.git
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.polygonAPIApi().polygonTimeSet(request);
+OzonHttpClient.Empty response = client.seller().polygonAPIApi().polygonTimeSet(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

@@ -1,7 +1,7 @@
 # rFBSWarehouseSetup（rFBS Express 仓库设置）
 
 > rFBS Express 仓库设置：该服务共 **7** 个接口。
-> Java 访问器：`client.rfbsWarehouseSetupApi()`
+> Java 访问器：`client.seller().rfbsWarehouseSetupApi()`
 
 ## 接口列表
 
@@ -43,7 +43,7 @@ io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateRequest reques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSAggregatorCreate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorCreateResponse response = client.seller().rfbsWarehouseSetupApi().warehouseERFBSAggregatorCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -103,7 +103,7 @@ io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSUpdateRequest request = io.git
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSUpdateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSUpdate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSUpdateResponse response = client.seller().rfbsWarehouseSetupApi().warehouseERFBSUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -162,7 +162,7 @@ io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdate
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSAggregatorDeliveryMethodUpdate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSAggregatorDeliveryMethodUpdateResponse response = client.seller().rfbsWarehouseSetupApi().warehouseERFBSAggregatorDeliveryMethodUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -225,7 +225,7 @@ io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSNonIntegratedCreate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedCreateResponse response = client.seller().rfbsWarehouseSetupApi().warehouseERFBSNonIntegratedCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -285,7 +285,7 @@ io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpd
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateResponse response = client.rfbsWarehouseSetupApi().warehouseERFBSNonIntegratedDeliveryMethodUpdate(request);
+io.github.syttz.ozon4j.model.rfbs.V1WarehouseERFBSNonIntegratedDeliveryMethodUpdateResponse response = client.seller().rfbsWarehouseSetupApi().warehouseERFBSNonIntegratedDeliveryMethodUpdate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -341,7 +341,7 @@ io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseResponse response = client.rfbsWarehouseSetupApi().warehouseRfbsPause(request);
+io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsPauseResponse response = client.seller().rfbsWarehouseSetupApi().warehouseRfbsPause(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -396,7 +396,7 @@ io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseResponse response = client.rfbsWarehouseSetupApi().warehouseRfbsUnpause(request);
+io.github.syttz.ozon4j.model.rfbs.Warehousev1WarehouseRfbsUnpauseResponse response = client.seller().rfbsWarehouseSetupApi().warehouseRfbsUnpause(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

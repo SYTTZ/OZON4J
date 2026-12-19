@@ -1,7 +1,7 @@
 # Notification（通知）
 
 > 通知：该服务共 **7** 个接口。
-> Java 访问器：`client.notificationApi()`
+> Java 访问器：`client.seller().notificationApi()`
 
 ## 接口列表
 
@@ -41,7 +41,7 @@ io.github.syttz.ozon4j.model.notification.Notificationv1SetNotificationRequest r
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.notificationApi().setNotification(request);
+OzonHttpClient.Empty response = client.seller().notificationApi().setNotification(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -95,7 +95,7 @@ io.github.syttz.ozon4j.model.notification.Notificationv1UpdateNotificationReques
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.notificationApi().updateNotification(request);
+OzonHttpClient.Empty response = client.seller().notificationApi().updateNotification(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -148,7 +148,7 @@ io.github.syttz.ozon4j.model.notification.Notificationv1DeleteNotificationReques
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.notificationApi().deleteNotification(request);
+OzonHttpClient.Empty response = client.seller().notificationApi().deleteNotification(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -199,7 +199,7 @@ io.github.syttz.ozon4j.model.notification.Notificationv1CheckNotificationRequest
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.notification.Notificationv1CheckNotificationResponse response = client.notificationApi().checkNotification(request);
+io.github.syttz.ozon4j.model.notification.Notificationv1CheckNotificationResponse response = client.seller().notificationApi().checkNotification(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -255,7 +255,7 @@ io.github.syttz.ozon4j.model.notification.Notificationv1EnableNotificationReques
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.notificationApi().enableNotification(request);
+OzonHttpClient.Empty response = client.seller().notificationApi().enableNotification(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -310,7 +310,7 @@ io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListResponse response = client.notificationApi().notificationList(request);
+io.github.syttz.ozon4j.model.notification.Notificationv1NotificationListResponse response = client.seller().notificationApi().notificationList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -363,7 +363,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.notification.Notificationv1GetNotificationPushTypeListResponse response = client.notificationApi().getNotificationPushTypeList();
+io.github.syttz.ozon4j.model.notification.Notificationv1GetNotificationPushTypeListResponse response = client.seller().notificationApi().getNotificationPushTypeList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

@@ -1,7 +1,7 @@
 # ChatAPI（买家聊天）
 
 > 买家聊天：该服务共 **3** 个接口。
-> Java 访问器：`client.chatAPIApi()`
+> Java 访问器：`client.seller().chatAPIApi()`
 
 ## 接口列表
 
@@ -38,7 +38,7 @@ io.github.syttz.ozon4j.model.chatapi.ChatChatSendFileRequest request = io.github
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.chatapi.ChatChatSendFileResponse response = client.chatAPIApi().chatSendFile(request);
+io.github.syttz.ozon4j.model.chatapi.ChatChatSendFileResponse response = client.seller().chatAPIApi().chatSendFile(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -97,7 +97,7 @@ io.github.syttz.ozon4j.model.chatapi.V3ChatList request = io.github.syttz.ozon4j
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.chatapi.V3ChatListResponse response = client.chatAPIApi().chatListV3(request);
+io.github.syttz.ozon4j.model.chatapi.V3ChatListResponse response = client.seller().chatAPIApi().chatListV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -157,7 +157,7 @@ io.github.syttz.ozon4j.model.chatapi.V3ChatHistoryRequest request = io.github.sy
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.chatapi.V3ChatHistoryResponse response = client.chatAPIApi().chatHistoryV3(request);
+io.github.syttz.ozon4j.model.chatapi.V3ChatHistoryResponse response = client.seller().chatAPIApi().chatHistoryV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

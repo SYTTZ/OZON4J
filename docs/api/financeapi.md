@@ -1,7 +1,7 @@
 # FinanceAPI（财务）
 
 > 财务：该服务共 **10** 个接口。
-> Java 访问器：`client.financeAPIApi()`
+> Java 访问器：`client.seller().financeAPIApi()`
 
 ## 接口列表
 
@@ -44,7 +44,7 @@ io.github.syttz.ozon4j.model.financeapi.V2GetRealizationReportRequestV2 request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.financeapi.V2GetRealizationReportResponseV2 response = client.financeAPIApi().getRealizationReportV2(request);
+io.github.syttz.ozon4j.model.financeapi.V2GetRealizationReportResponseV2 response = client.seller().financeAPIApi().getRealizationReportV2(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -101,7 +101,7 @@ io.github.syttz.ozon4j.model.financeapi.V1GetRealizationReportPostingRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.financeapi.V1GetRealizationReportPostingResponse response = client.financeAPIApi().getRealizationReportV1(request);
+io.github.syttz.ozon4j.model.financeapi.V1GetRealizationReportPostingResponse response = client.seller().financeAPIApi().getRealizationReportV1(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -159,7 +159,7 @@ io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Response response = client.financeAPIApi().financeTransactionListV3(request);
+io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionListV3Response response = client.seller().financeAPIApi().financeTransactionListV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -218,7 +218,7 @@ io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Response response = client.financeAPIApi().financeTransactionTotalV3(request);
+io.github.syttz.ozon4j.model.financeapi.Financev3FinanceTransactionTotalsV3Response response = client.seller().financeAPIApi().financeTransactionTotalV3(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -276,7 +276,7 @@ io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesReportRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.financeAPIApi().createDocumentB2BSalesReport(request);
+io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.seller().financeAPIApi().createDocumentB2BSalesReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -328,7 +328,7 @@ io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportReques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportResponse response = client.financeAPIApi().createDocumentB2BSalesJSONReport(request);
+io.github.syttz.ozon4j.model.financeapi.V1CreateDocumentB2BSalesJSONReportResponse response = client.seller().financeAPIApi().createDocumentB2BSalesJSONReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -384,7 +384,7 @@ io.github.syttz.ozon4j.model.financeapi.V1CreateMutualSettlementReportRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.financeAPIApi().createMutualSettlementReport(request);
+io.github.syttz.ozon4j.model.reportapi.CommonCreateReportResponse response = client.seller().financeAPIApi().createMutualSettlementReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -437,7 +437,7 @@ io.github.syttz.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutRequest reques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutResponse response = client.financeAPIApi().getFinanceProductsBuyout(request);
+io.github.syttz.ozon4j.model.financeapi.V1GetFinanceProductsBuyoutResponse response = client.seller().financeAPIApi().getFinanceProductsBuyout(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -490,7 +490,7 @@ io.github.syttz.ozon4j.model.financeapi.V1GetCompensationReportRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.financeapi.CreateReportResponse response = client.financeAPIApi().getCompensationReport(request);
+io.github.syttz.ozon4j.model.financeapi.CreateReportResponse response = client.seller().financeAPIApi().getCompensationReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -543,7 +543,7 @@ io.github.syttz.ozon4j.model.financeapi.V1GetDecompensationReportRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.financeapi.CreateReportResponse response = client.financeAPIApi().getDecompensationReport(request);
+io.github.syttz.ozon4j.model.financeapi.CreateReportResponse response = client.seller().financeAPIApi().getDecompensationReport(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

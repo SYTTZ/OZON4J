@@ -1,7 +1,7 @@
 # DraftDirectFBP（FBP 直发草稿）
 
 > FBP 直发草稿：该服务共 **10** 个接口。
-> Java 访问器：`client.draftDirectFBPApi()`
+> Java 访问器：`client.seller().draftDirectFBPApi()`
 
 ## 接口列表
 
@@ -46,7 +46,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateResponse response = client.draftDirectFBPApi().fbpDraftDirectSellerDlvCreate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvCreateResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectSellerDlvCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -103,7 +103,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditResponse response = client.draftDirectFBPApi().fbpDraftDirectSellerDlvEdit(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectSellerDlvEditResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectSellerDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -160,7 +160,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditResponse response = client.draftDirectFBPApi().fbpDraftDirectTimeslotEdit(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTimeslotEditResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectTimeslotEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -216,7 +216,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotRequest requ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotResponse response = client.draftDirectFBPApi().fbpDraftDirectGetTimeslot(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectGetTimeslotResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectGetTimeslot(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -273,7 +273,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectCreateRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectCreateResponse response = client.draftDirectFBPApi().fbpDraftDirectCreate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectCreateResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -327,7 +327,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteResponse response = client.draftDirectFBPApi().fbpDraftDirectDelete(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectDeleteResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -379,7 +379,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateRequest 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateResponse response = client.draftDirectFBPApi().fbpDraftDirectProductValidate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectProductValidateResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectProductValidate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -432,7 +432,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateResponse response = client.draftDirectFBPApi().fbpDraftDirectRegistrate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectRegistrateResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectRegistrate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -487,7 +487,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateRequest req
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateResponse response = client.draftDirectFBPApi().fbpDraftDirectTplDlvCreate(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvCreateResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectTplDlvCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -544,7 +544,7 @@ io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditRequest reque
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditResponse response = client.draftDirectFBPApi().fbpDraftDirectTplDlvEdit(request);
+io.github.syttz.ozon4j.model.draftdirect.V1FbpDraftDirectTplDlvEditResponse response = client.seller().draftDirectFBPApi().fbpDraftDirectTplDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

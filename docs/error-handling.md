@@ -17,7 +17,7 @@ public V1SellerInfoResponse sellerInfo() throws OzonErrorException, IOException;
 
 ```java
 try {
-    client.productApiApi().importProducts(request);
+    client.seller().productApiApi().importProducts(request);
 } catch (OzonErrorException e) {
     int httpStatus = e.getHttpStatus();                  // HTTP 状态码
     OzonError error = e.getError();                      // 错误详情
@@ -105,7 +105,7 @@ client.setRetrySleepMillis(500);
 int attempts = 0;
 while (true) {
     try {
-        return client.fbsApi().getFbsPostingUnfulfilledList(request);
+        return client.seller().fbsApi().getFbsPostingUnfulfilledList(request);
     } catch (OzonErrorException e) {
         if (!e.getError().getErrorCode().isRetryable() || ++attempts >= 3) {
             throw e;

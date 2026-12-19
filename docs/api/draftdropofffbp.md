@@ -1,7 +1,7 @@
 # DraftDropOffFBP（FBP Drop-off 草稿）
 
 > FBP Drop-off 草稿：该服务共 **8** 个接口。
-> Java 访问器：`client.draftDropOffFBPApi()`
+> Java 访问器：`client.seller().draftDropOffFBPApi()`
 
 ## 接口列表
 
@@ -44,7 +44,7 @@ io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateResponse response = client.draftDropOffFBPApi().fbpDraftDropOffCreate(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffCreateResponse response = client.seller().draftDropOffFBPApi().fbpDraftDropOffCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -98,7 +98,7 @@ io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteResponse response = client.draftDropOffFBPApi().fbpDraftDropOffDelete(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDeleteResponse response = client.seller().draftDropOffFBPApi().fbpDraftDropOffDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -152,7 +152,7 @@ io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditResponse response = client.draftDropOffFBPApi().fbpDraftDropOffDlvEdit(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffDlvEditResponse response = client.seller().draftDropOffFBPApi().fbpDraftDropOffDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -208,7 +208,7 @@ io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateRequest reques
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateResponse response = client.draftDropOffFBPApi().fbpDraftDropOffRegistrate(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffRegistrateResponse response = client.seller().draftDropOffFBPApi().fbpDraftDropOffRegistrate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -260,7 +260,7 @@ io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListRequest requ
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListResponse response = client.draftDropOffFBPApi().fbpDraftDropOffProvinceList(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProvinceListResponse response = client.seller().draftDropOffFBPApi().fbpDraftDropOffProvinceList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -314,7 +314,7 @@ io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListRequest request
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListResponse response = client.draftDropOffFBPApi().fbpDraftDropOffPointList(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointListResponse response = client.seller().draftDropOffFBPApi().fbpDraftDropOffPointList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -370,7 +370,7 @@ io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableResponse response = client.draftDropOffFBPApi().fbpDraftDropOffPointTimetable(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffPointTimetableResponse response = client.seller().draftDropOffFBPApi().fbpDraftDropOffPointTimetable(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -424,7 +424,7 @@ io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateRequest r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateResponse response = client.draftDropOffFBPApi().fbpDraftDropOffProductValidate(request);
+io.github.syttz.ozon4j.model.draftdrop.V1FbpDraftDropOffProductValidateResponse response = client.seller().draftDropOffFBPApi().fbpDraftDropOffProductValidate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

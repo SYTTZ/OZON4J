@@ -1,7 +1,7 @@
 # ReviewAPIBeta（商品评价（Beta））
 
 > 商品评价（Beta）：该服务共 **8** 个接口。
-> Java 访问器：`client.reviewAPIBetaApi()`
+> Java 访问器：`client.seller().reviewAPIBetaApi()`
 
 ## 接口列表
 
@@ -41,7 +41,7 @@ io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionPlannedProductActivateResponse response = client.reviewAPIBetaApi().reviewFirstReviewsCollectionPlannedProductActivate(request);
+io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionPlannedProductActivateResponse response = client.seller().reviewAPIBetaApi().reviewFirstReviewsCollectionPlannedProductActivate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -97,7 +97,7 @@ io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductAddResponse response = client.reviewAPIBetaApi().reviewFirstReviewsCollectionProductAdd(request);
+io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductAddResponse response = client.seller().reviewAPIBetaApi().reviewFirstReviewsCollectionProductAdd(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -153,7 +153,7 @@ io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductDeleteResponse response = client.reviewAPIBetaApi().reviewFirstReviewsCollectionProductDelete(request);
+io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductDeleteResponse response = client.seller().reviewAPIBetaApi().reviewFirstReviewsCollectionProductDelete(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -209,7 +209,7 @@ io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductListResponse response = client.reviewAPIBetaApi().reviewFirstReviewsCollectionProductList(request);
+io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductListResponse response = client.seller().reviewAPIBetaApi().reviewFirstReviewsCollectionProductList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -267,7 +267,7 @@ io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductListDetailedResponse response = client.reviewAPIBetaApi().reviewFirstReviewsCollectionProductListDetailed(request);
+io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductListDetailedResponse response = client.seller().reviewAPIBetaApi().reviewFirstReviewsCollectionProductListDetailed(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -324,7 +324,7 @@ io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductRepeatResponse response = client.reviewAPIBetaApi().reviewFirstReviewsCollectionProductRepeat(request);
+io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductRepeatResponse response = client.seller().reviewAPIBetaApi().reviewFirstReviewsCollectionProductRepeat(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -380,7 +380,7 @@ io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductToggleResponse response = client.reviewAPIBetaApi().reviewFirstReviewsCollectionProductToggle(request);
+io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductToggleResponse response = client.seller().reviewAPIBetaApi().reviewFirstReviewsCollectionProductToggle(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -437,7 +437,7 @@ io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionP
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductUpdateTargetResponse response = client.reviewAPIBetaApi().reviewFirstReviewsCollectionProductUpdateTarget(request);
+io.github.syttz.ozon4j.model.reviewapibeta.Reviewv1ReviewFirstReviewsCollectionProductUpdateTargetResponse response = client.seller().reviewAPIBetaApi().reviewFirstReviewsCollectionProductUpdateTarget(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

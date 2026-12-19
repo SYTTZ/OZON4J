@@ -1,7 +1,7 @@
 # FBSWarehouseSetup（FBS 仓库设置）
 
 > FBS 仓库设置：该服务共 **17** 个接口。
-> Java 访问器：`client.fbsWarehouseSetupApi()`
+> Java 访问器：`client.seller().fbsWarehouseSetupApi()`
 
 ## 接口列表
 
@@ -53,7 +53,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehou
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseResponse response = client.fbsWarehouseSetupApi().listDropOffPointsForCreateFBSWarehouse(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForCreateFBSWarehouseResponse response = client.seller().fbsWarehouseSetupApi().listDropOffPointsForCreateFBSWarehouse(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -108,7 +108,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehou
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseResponse response = client.fbsWarehouseSetupApi().listDropOffPointsForUpdateFBSWarehouse(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1ListDropOffPointsForUpdateFBSWarehouseResponse response = client.seller().fbsWarehouseSetupApi().listDropOffPointsForUpdateFBSWarehouse(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -160,7 +160,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotLis
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsCreateDropOffTimeslotList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreateDropOffTimeslotListResponse response = client.seller().fbsWarehouseSetupApi().warehouseFbsCreateDropOffTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -212,7 +212,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotLis
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsUpdateDropOffTimeslotList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdateDropOffTimeslotListResponse response = client.seller().fbsWarehouseSetupApi().warehouseFbsUpdateDropOffTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -265,7 +265,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotList
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsCreatePickUpTimeslotList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsCreatePickUpTimeslotListResponse response = client.seller().fbsWarehouseSetupApi().warehouseFbsCreatePickUpTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -317,7 +317,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotList
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListResponse response = client.fbsWarehouseSetupApi().warehouseFbsUpdatePickUpTimeslotList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsUpdatePickUpTimeslotListResponse response = client.seller().fbsWarehouseSetupApi().warehouseFbsUpdatePickUpTimeslotList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -371,7 +371,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSRequest request = 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSResponse response = client.fbsWarehouseSetupApi().createWarehouseFBS(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1CreateWarehouseFBSResponse response = client.seller().fbsWarehouseSetupApi().createWarehouseFBS(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -436,7 +436,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSRequest request = 
         .build();
 
 // 3) 调用
-String（Base64） response = client.fbsWarehouseSetupApi().updateWarehouseFBS(request);
+String（Base64） response = client.seller().fbsWarehouseSetupApi().updateWarehouseFBS(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -495,7 +495,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1UpdateWarehouseFBSFirstMileRequest r
         .build();
 
 // 3) 调用
-String（Base64） response = client.fbsWarehouseSetupApi().updateWarehouseFBSFirstMile(request);
+String（Base64） response = client.seller().fbsWarehouseSetupApi().updateWarehouseFBSFirstMile(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -555,7 +555,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListReq
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListResponse response = client.fbsWarehouseSetupApi().warehouseFBSCreateReturnPointList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSCreateReturnPointListResponse response = client.seller().fbsWarehouseSetupApi().warehouseFBSCreateReturnPointList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -614,7 +614,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListReq
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListResponse response = client.fbsWarehouseSetupApi().warehouseFBSUpdateReturnPointList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSUpdateReturnPointListResponse response = client.seller().fbsWarehouseSetupApi().warehouseFBSUpdateReturnPointList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -670,7 +670,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoRequest re
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoResponse response = client.fbsWarehouseSetupApi().warehouseFBSReturnMileInfo(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFBSReturnMileInfoResponse response = client.seller().fbsWarehouseSetupApi().warehouseFBSReturnMileInfo(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -724,7 +724,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckRequest r
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckResponse response = client.fbsWarehouseSetupApi().warehouseFbsReturnMileCheck(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsReturnMileCheckResponse response = client.seller().fbsWarehouseSetupApi().warehouseFbsReturnMileCheck(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -778,7 +778,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCreateReque
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.fbsWarehouseSetupApi().warehouseFbsPickUpCourierCreate(request);
+OzonHttpClient.Empty response = client.seller().fbsWarehouseSetupApi().warehouseFbsPickUpCourierCreate(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -825,7 +825,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpCourierCancelReque
         .build();
 
 // 3) 调用
-OzonHttpClient.Empty response = client.fbsWarehouseSetupApi().warehouseFbsPickUpCourierCancel(request);
+OzonHttpClient.Empty response = client.seller().fbsWarehouseSetupApi().warehouseFbsPickUpCourierCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -874,7 +874,7 @@ io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListRequest
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListResponse response = client.fbsWarehouseSetupApi().warehouseFbsPickUpHistoryList(request);
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpHistoryListResponse response = client.seller().fbsWarehouseSetupApi().warehouseFbsPickUpHistoryList(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -926,7 +926,7 @@ OzonClient client = new OzonClientImpl(OzonClientConfig.builder()
         .build());
 
 // 2) 调用（无请求参数）
-io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpPlanningListResponse response = client.fbsWarehouseSetupApi().warehouseFbsPickUpPlanningList();
+io.github.syttz.ozon4j.model.fbswarehouse.V1WarehouseFbsPickUpPlanningListResponse response = client.seller().fbsWarehouseSetupApi().warehouseFbsPickUpPlanningList();
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {

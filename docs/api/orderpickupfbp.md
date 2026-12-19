@@ -1,7 +1,7 @@
 # OrderPickupFBP（FBP Pick-up 订单）
 
 > FBP Pick-up 订单：该服务共 **2** 个接口。
-> Java 访问器：`client.orderPickupFBPApi()`
+> Java 访问器：`client.seller().orderPickupFBPApi()`
 
 ## 接口列表
 
@@ -35,7 +35,7 @@ io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelRequest request =
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelResponse response = client.orderPickupFBPApi().fbpOrderPickUpCancel(request);
+io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpCancelResponse response = client.seller().orderPickupFBPApi().fbpOrderPickUpCancel(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
@@ -88,7 +88,7 @@ io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditRequest request 
         .build();
 
 // 3) 调用
-io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditResponse response = client.orderPickupFBPApi().fbpOrderPickUpDlvEdit(request);
+io.github.syttz.ozon4j.model.orderpickup.V1FbpOrderPickUpDlvEditResponse response = client.seller().orderPickupFBPApi().fbpOrderPickUpDlvEdit(request);
 
 // 失败时抛受检异常
 // try { ... } catch (OzonErrorException e) {
